@@ -8279,10 +8279,10 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
 // Preview integration with the same account, rooms and score API as 2048.
 (() => {
   const copy = {
-    ru: ['Комната друзей', 'Рекорды друзей', 'Выбери комнату', 'Войти и настроить комнаты в 2048', 'В этой комнате пока нет рекордов.', 'Не удалось загрузить рейтинг. Попробуй ещё раз.', 'Закрыть', 'Загрузка…'],
-    kk: ['Достар бөлмесі', 'Достар рекордтары', 'Бөлмені таңда', '2048-де кіріп, бөлмелерді бапта', 'Бұл бөлмеде әзірге рекорд жоқ.', 'Рейтинг жүктелмеді. Қайта көр.', 'Жабу', 'Жүктелуде…'],
-    en: ['Friends room', 'Friends leaderboard', 'Choose a room', 'Sign in and manage rooms in 2048', 'No scores in this room yet.', 'Could not load the leaderboard. Try again.', 'Close', 'Loading…'],
-    fr: ['Salon d’amis', 'Classement des amis', 'Choisir un salon', 'Se connecter et gérer les salons dans 2048', 'Aucun record dans ce salon.', 'Impossible de charger le classement. Réessayez.', 'Fermer', 'Chargement…']
+    ru: ['Комната друзей', 'Рекорды друзей', 'Выбери комнату', 'Войти и настроить комнаты', 'В этой комнате пока нет рекордов.', 'Не удалось загрузить рейтинг. Попробуй ещё раз.', 'Закрыть', 'Загрузка…'],
+    kk: ['Достар бөлмесі', 'Достар рекордтары', 'Бөлмені таңда', 'Кіру және бөлмелерді баптау', 'Бұл бөлмеде әзірге рекорд жоқ.', 'Рейтинг жүктелмеді. Қайта көр.', 'Жабу', 'Жүктелуде…'],
+    en: ['Friends room', 'Friends leaderboard', 'Choose a room', 'Sign in and manage rooms', 'No scores in this room yet.', 'Could not load the leaderboard. Try again.', 'Close', 'Loading…'],
+    fr: ['Salon d’amis', 'Classement des amis', 'Choisir un salon', 'Se connecter et gérer les salons', 'Aucun record dans ce salon.', 'Impossible de charger le classement. Réessayez.', 'Fermer', 'Chargement…']
   };
   const local = ['localhost', '127.0.0.1'].includes(location.hostname);
   const base = 'https://backend.porthub.fyi/v1';
@@ -8295,7 +8295,7 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
   };
   const roomsUrl = () => {
     const lang = copy[WG.current()] ? WG.current() : 'en';
-    return new URL(`/${lang}/games/2048/`, location.origin).href;
+    return new URL(`/${lang}/account/`, location.origin).href;
   };
   async function api(path, options) {
     if(window.PHGameCloud)return window.PHGameCloud.request(path,options);
@@ -8390,9 +8390,9 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
     const list = document.createElement('ol');
     for (const record of records) {
       const rule = games[game];
-      const value = (rule.minWins ? -record.score : record.score) / (rule.scale || 1);
-      const score = new Intl.NumberFormat(WG.current()).format(value);
-      const unit = (metricLabels[WG.current()] || metricLabels.en)[metrics.indexOf(rule.metric)];
+      const value = game==='mosdoku'?record.score/1000:(rule.minWins ? -record.score : record.score) / (rule.scale || 1);
+      const score = new Intl.NumberFormat(WG.current(),{maximumFractionDigits:2}).format(value);
+      const unit = (metricLabels[WG.current()] || metricLabels.en)[game==='mosdoku'?3:metrics.indexOf(rule.metric)];
       list.append(node('li', `${record.name} · ${score} ${unit}`));
     }
     return list;
@@ -8413,7 +8413,7 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
     panel.className = 'ph-friends-panel';
     chooser.hidden = true;
     manage.href = roomsUrl();
-    manage.dataset.ptKeepPath = '';
+    manage.dataset.ptKeepPath = '';manage.addEventListener('click',()=>{try{sessionStorage.setItem('ph.account.return',location.pathname+location.search+location.hash);}catch{}});
     panel.append(chooser, modeChooser, message, list, manage);
     let dialog, button;
     if (catalog) catalog.before(panel);
@@ -8432,7 +8432,7 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
       button.type = 'button';
       toolbar.append(button);
       button.addEventListener('click', async () => {
-        dialog.showModal();
+        localize();dialog.showModal();
         await sendPending(game, gameMode(game));
         await loadRooms();
       });
@@ -8443,6 +8443,7 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
       heading.textContent = words()[1];
       close.textContent = words()[6];
     }
+    const authWords=()=>({ru:['Аккаунт и комнаты','Вы вошли. Комнат пока нет: создайте комнату или откройте приглашение друга.','Сессия закончилась. Войдите снова — сохранения игры остаются на устройстве.','Войдите, чтобы создать комнату и видеть рекорды друзей.','Создать комнату'],kk:['Аккаунт және бөлмелер','Сіз кірдіңіз. Әзірге бөлме жоқ: бөлме жасаңыз не досыңыздың шақыруын ашыңыз.','Сессия аяқталды. Қайта кіріңіз — ойын құрылғыда сақталады.','Бөлме ашып, достар рекордын көру үшін кіріңіз.','Бөлме жасау'],en:['Account and rooms','You are signed in. No rooms yet: create one or open a friend’s invitation.','Session expired. Sign in again — saved games remain on this device.','Sign in to create a room and see friends’ records.','Create a room'],fr:['Compte et salons','Vous êtes connecté. Aucun salon : créez-en un ou ouvrez une invitation.','Session expirée. Reconnectez-vous — vos parties restent sur cet appareil.','Connectez-vous pour créer un salon et voir les records des amis.','Créer un salon']})[WG.current()]||['Account and rooms','No rooms yet','Session expired','Sign in','Create a room'];
     let records = [];
     let requestNumber = 0;
     function renderRecords() {
@@ -8483,28 +8484,29 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
           modeChooser.hidden = availableModes.length < 2 && preferred === 'classic' && game !== 'snake';
           modeChooser.value = preferred === 'classic' && game !== 'snake' && availableModes.length > 1 ? availableModes[1] : preferred;
         }
-        const result = await api(catalog ? roomPath + '/arcade-top' : `${roomPath}/arcade-board?game=${game}&mode=${encodeURIComponent(modeChooser.value)}`);
+        const result = await api(catalog ? roomPath + '/arcade-top' : `${roomPath}/arcade-board?game=${game}&mode=${encodeURIComponent(modeChooser.value)}${game==='mosdoku'?'&level='+document.querySelector('#jump-level').value:''}`);
         if (current !== requestNumber) return;
+        if(game==='mosdoku'&&dialog)dialog.querySelector('h2').textContent=words()[1]+' · '+document.querySelector('#level').textContent;
         records = result.records;
         renderRecords();
         message.textContent = records.length ? '' : words()[4];
-      } catch {
-        if (current === requestNumber) message.textContent = words()[5];
+      } catch(error) {
+        if (current === requestNumber){localize();message.textContent = error.status===401||!token()?authWords()[2]:words()[5];}
       }
     }
     async function loadRooms() {
-      if (!token()) return;
+      localize();if (!token()){chooser.hidden=true;message.textContent=authWords()[saved('ph.auth.google.v1')?2:3];return;}
       message.textContent = words()[7];
       try {
         const { rooms } = await api('/rooms');
         chooser.replaceChildren(...rooms.map(room => new Option(room.name, room.roomId)));
-        chooser.hidden = rooms.length === 0;
+        chooser.hidden = rooms.length === 0;localize();
         const preferred = localStorage.getItem(roomPreference) || saved('ph.room.v2')?.roomId;
         if (rooms.some(room => room.roomId === preferred)) chooser.value = preferred;
         if (rooms.length) await loadTop();
-        else message.textContent = '';
+        else message.textContent = authWords()[1];
       } catch (error) {
-        message.textContent = error.message === '401' ? '' : words()[5];
+        localize();message.textContent = (error.status===401||error.message==='401')?authWords()[2]:words()[5];
       }
     }
     function localize() {
@@ -8515,7 +8517,7 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
       chooser.setAttribute('aria-label', words()[2]);
       modeChooser.setAttribute('aria-label', (modeWords[WG.current()] || modeWords.en)[7]);
       for (const option of modeChooser.options) option.textContent = modeLabel(game, option.value);
-      manage.textContent = words()[3];
+      manage.textContent = token()?authWords()[chooser.options.length?0:4]:words()[3];manage.classList.toggle('ph-friends-create',!!token()&&!chooser.options.length);
       manage.href = roomsUrl();
       renderRecords();
     }
@@ -8524,6 +8526,7 @@ window.PHArcadeRules = {"mosdoku":{"metric":"wins","max":10000,"modes":["lives",
       void loadTop();
     });
     modeChooser.addEventListener('change', () => { void loadTop(true); });
+    const authRefresh=()=>{localize();if(catalog||dialog?.open)loadRooms();};window.addEventListener('storage',event=>{if(['ph.auth.session.v1','ph.auth.google.v1','ph.room.v2','ph.arcade.room'].includes(event.key))authRefresh();});window.addEventListener('ph-auth-changed',authRefresh);window.addEventListener('ph-session-expired',()=>{localize();message.textContent=authWords()[2];});
     WG.onChange(localize);
     localize();
     const profileId = saved('ph.auth.google.v1')?.id;

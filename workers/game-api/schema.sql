@@ -109,3 +109,9 @@ CREATE TABLE IF NOT EXISTS mosdoku_completions (
  PRIMARY KEY(user_id,level,mode),FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS mosdoku_level_stats ON mosdoku_completions(level,mode,errors);
+
+CREATE TABLE IF NOT EXISTS mosdoku_times (
+ user_id TEXT NOT NULL,level INTEGER NOT NULL,mode TEXT NOT NULL,best_ms INTEGER NOT NULL,best_errors INTEGER NOT NULL,perfect_ms INTEGER,updated_at INTEGER NOT NULL,
+ PRIMARY KEY(user_id,level,mode),FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS mosdoku_time_board ON mosdoku_times(level,mode,best_ms);

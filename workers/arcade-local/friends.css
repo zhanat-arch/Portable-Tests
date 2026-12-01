@@ -56,3 +56,5 @@
 
 .ph-friends-dialog::backdrop { background: #090612b8; }
 .ph-friends-dialog h2, .ph-friends-dialog > button { margin-block: 8px; }
+
+.ph-friends-panel a.ph-friends-create{display:block;text-align:center;background:#baff7c;color:#172014;border-radius:10px;padding:12px;font-weight:800;text-decoration:none}

@@ -28,7 +28,7 @@ if (gameIds.length !== 47 || new Set(gameIds).size !== 47 || gameIds.includes('2
 if (Object.keys(arcadeRules).filter(id=>id!=="mosdoku").length !== gameIds.length || gameIds.some(id => !Object.hasOwn(arcadeRules, id))) {
   throw Error('Arcade score rules do not match the catalog');
 }
-const release = '11724';
+const release = '11727';
 const directionalControls = {
   snake: 'keys', 'slide-puzzle': 'keys',
   'maze-muncher': '#pad', sokoban: '#dpad', 'cross-road': '#dpad'

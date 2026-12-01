@@ -480,3 +480,184 @@ body[data-ph-game="snake"] .icon-big {
 
 .ph-friends-dialog::backdrop { background: #090612b8; }
 .ph-friends-dialog h2, .ph-friends-dialog > button { margin-block: 8px; }
+
+.ph-friends-panel {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #705b8c;
+  border-radius: 12px;
+  background: #251c36;
+  color: #fff;
+}
+
+.ph-friends-panel select, .ph-friends-dialog > button {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #ad91ce;
+  border-radius: 8px;
+  background: #3d2c54;
+  color: #fff;
+}
+
+.ph-friends-panel a {
+  display: block;
+  padding-block: 8px;
+  color: #e1c8ff;
+}
+
+.ph-friends-panel ol, .ph-friends-top ol {
+  padding-inline-start: 1.5em;
+}
+
+.ph-friends-panel p:empty {
+  display: none;
+}
+
+.ph-friends-top {
+  align-self: stretch;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #413055;
+  color: #fff;
+  font: 600 .78rem/1.5 system-ui;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ph-friends-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 24px));
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #9277b7;
+  border-radius: 16px;
+  background: #1c152c;
+  color: #fff;
+  touch-action: pan-y;
+}
+
+.ph-friends-dialog::backdrop { background: #090612b8; }
+.ph-friends-dialog h2, .ph-friends-dialog > button { margin-block: 8px; }
+
+.ph-friends-panel {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #705b8c;
+  border-radius: 12px;
+  background: #251c36;
+  color: #fff;
+}
+
+.ph-friends-panel select, .ph-friends-dialog > button {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #ad91ce;
+  border-radius: 8px;
+  background: #3d2c54;
+  color: #fff;
+}
+
+.ph-friends-panel a {
+  display: block;
+  padding-block: 8px;
+  color: #e1c8ff;
+}
+
+.ph-friends-panel ol, .ph-friends-top ol {
+  padding-inline-start: 1.5em;
+}
+
+.ph-friends-panel p:empty {
+  display: none;
+}
+
+.ph-friends-top {
+  align-self: stretch;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #413055;
+  color: #fff;
+  font: 600 .78rem/1.5 system-ui;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ph-friends-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 24px));
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #9277b7;
+  border-radius: 16px;
+  background: #1c152c;
+  color: #fff;
+  touch-action: pan-y;
+}
+
+.ph-friends-dialog::backdrop { background: #090612b8; }
+.ph-friends-dialog h2, .ph-friends-dialog > button { margin-block: 8px; }
+
+.ph-friends-panel a.ph-friends-create{display:block;text-align:center;background:#baff7c;color:#172014;border-radius:10px;padding:12px;font-weight:800;text-decoration:none}
+
+.ph-friends-panel {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #705b8c;
+  border-radius: 12px;
+  background: #251c36;
+  color: #fff;
+}
+
+.ph-friends-panel select, .ph-friends-dialog > button {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #ad91ce;
+  border-radius: 8px;
+  background: #3d2c54;
+  color: #fff;
+}
+
+.ph-friends-panel a {
+  display: block;
+  padding-block: 8px;
+  color: #e1c8ff;
+}
+
+.ph-friends-panel ol, .ph-friends-top ol {
+  padding-inline-start: 1.5em;
+}
+
+.ph-friends-panel p:empty {
+  display: none;
+}
+
+.ph-friends-top {
+  align-self: stretch;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #413055;
+  color: #fff;
+  font: 600 .78rem/1.5 system-ui;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ph-friends-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 24px));
+  margin: auto;
+  padding: 16px;
+  border: 1px solid #9277b7;
+  border-radius: 16px;
+  background: #1c152c;
+  color: #fff;
+  touch-action: pan-y;
+}
+
+.ph-friends-dialog::backdrop { background: #090612b8; }
+.ph-friends-dialog h2, .ph-friends-dialog > button { margin-block: 8px; }
+
+.ph-friends-panel a.ph-friends-create{display:block;text-align:center;background:#baff7c;color:#172014;border-radius:10px;padding:12px;font-weight:800;text-decoration:none}

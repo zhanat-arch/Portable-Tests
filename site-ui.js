@@ -282,6 +282,7 @@ function ptRenderFooter(){
   blogLink.href=PT_CONFIG.url(`${ptLanguage()}/blog/development/`);
   blogLink.textContent={ru:'📖 Блог разработки',kk:'📖 Әзірлеу блогы',en:'📖 Development blog',fr:'📖 Blog du développement'}[ptLanguage()];
   footer.querySelector('.pt-footer-actions').prepend(blogLink);
+  const accountLink=document.createElement('a');accountLink.className='pt-footer-button';accountLink.href=PT_CONFIG.url(`${ptLanguage()}/account/`);accountLink.textContent={ru:'👤 Аккаунт и друзья',kk:'👤 Аккаунт және достар',en:'👤 Account and friends',fr:'👤 Compte et amis'}[ptLanguage()];accountLink.addEventListener('click',()=>{try{sessionStorage.setItem('ph.account.return',location.pathname+location.search+location.hash)}catch{}});footer.querySelector('.pt-footer-actions').prepend(accountLink);
   footer.querySelector('[data-pt-share]').addEventListener('click',ptShareApp);
   footer.querySelector('[data-pt-install]').addEventListener('click',ptInstallApp);
   footer.querySelector('[data-pt-update]').addEventListener('click',ptUpdateApp);

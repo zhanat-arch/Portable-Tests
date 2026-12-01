@@ -30,3 +30,5 @@ html,body{overscroll-behavior:none}.fullscreen-toggle{font-size:18px}.danger-but
 .number-card{overflow-wrap:anywhere}
 body>.pt-global-footer{display:none}
 @media(max-width:600px){.game-shell header.game-top.pt-site-header{flex-wrap:wrap}.game-top .brand-tagline{display:none!important}.game-top .top-actions{gap:5px}.game-top .back{padding:0 8px;min-height:36px}.game-top .brand-wordmark{font-size:1.1rem!important}.game-top .room-pill{display:none}.game-top .menu-button{width:30px;min-height:34px}.game-top .quick-toggle{width:30px}.game-top #lang{width:52px;font-size:12px}}
+
+.drawer .primary,.modal .primary{background:linear-gradient(135deg,#8fe8df,#baff7c);color:#121b19;border-color:transparent}.drawer .primary:disabled,.modal .primary:disabled{opacity:.6}.room-card button{min-height:46px}

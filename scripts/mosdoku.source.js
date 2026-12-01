@@ -113,14 +113,16 @@ const MOSDOKU_ARCHIVES = (() => {
   let stored;
   try { stored = JSON.parse(localStorage.getItem(key)); } catch {}
   let userPacks=[],importing=false,preparedExport=null;
-  const state = {version:2, level:0, best:1, legacy:false, cats:[], marks:[], errors:0,mode:'lives',runs:{},photo:null, source:'gallery', packStart:0,collected:[]};
+  const state = {version:2, level:0, best:1, legacy:false, cats:[], marks:[], wrongCells:[], errors:0,elapsedMs:0,started:false,timed:true,mode:'lives',runs:{},photo:null, source:'gallery', packStart:0,collected:[]};
   if (stored && Number.isSafeInteger(stored.level) && stored.level >= 0) {
     state.level = stored.source==='packs'?Math.min(stored.level,Number.MAX_SAFE_INTEGER-1):Math.min(stored.level,MOSDOKU_MAX_LEVELS-1);
     state.best = Math.max(state.level+1, Number.isSafeInteger(stored.best) ? Math.min(stored.best,MOSDOKU_MAX_LEVELS) : 1);
     state.legacy = stored.version===2 ? stored.legacy===true && state.level<CAT_LEGACY_PUZZLES.length : stored.level>0 && stored.level<CAT_LEGACY_PUZZLES.length;
     state.cats = Array.isArray(stored.cats) ? [...new Set(stored.cats)].filter(i => Number.isInteger(i) && i >= 0 && i < 81) : [];
     state.marks = Array.isArray(stored.marks) ? stored.marks.filter(i => Number.isInteger(i) && i >= 0 && i < 81) : [];
+    state.wrongCells=Array.isArray(stored.wrongCells)?[...new Set(stored.wrongCells)].filter(i=>Number.isInteger(i)&&i>=0&&i<81):[];
     state.errors=Number.isInteger(stored.errors)?Math.max(0,Math.min(3,stored.errors)):0;
+    state.elapsedMs=Number.isFinite(stored.elapsedMs)?Math.max(0,Math.min(604800000,stored.elapsedMs)):0;state.started=stored.started===true||state.cats.length>0||state.marks.length>0||state.errors>0;state.timed=stored.timed!==false&&(Number.isFinite(stored.elapsedMs)||!state.started);
     state.mode=stored.mode==='hardcore'?'hardcore':'lives';
     state.runs=stored.runs&&typeof stored.runs==='object'&&!Array.isArray(stored.runs)?stored.runs:{};
     state.photo = typeof stored.photo === 'string' ? stored.photo : null;
@@ -135,6 +137,16 @@ const MOSDOKU_ARCHIVES = (() => {
   let statsTimer;
   let currentPhoto = null, view = 'mosaic', pendingClick = null;
   const doubleClickDelay = 320;
+  let clockHandle=null,clockSince=0,lastClockSave=0;
+  const timeCopy={ru:['Время','Пауза','Время старого сохранения неизвестно','Рекорд поля: '],kk:['Уақыт','Үзіліс','Ескі сақтаудың уақыты белгісіз','Алаң рекорды: '],en:['Time','Paused','Old save has no complete timing','Board best: '],fr:['Temps','Pause','Ancienne sauvegarde sans durée complète','Record de la grille : ']};
+  function formatTime(ms){const seconds=Math.floor(ms/1000);return Math.floor(seconds/60).toString().padStart(2,'0')+':'+(seconds%60).toString().padStart(2,'0');}
+  function paintClock(){const value=timeCopy[lang][0]+' '+formatTime(state.elapsedMs);if($('elapsed').textContent!==value)$('elapsed').textContent=value;$('time-note').textContent=!state.timed?timeCopy[lang][2]:state.started&&state.cats.length<9&&livesLeft()>0&&!clockSince?timeCopy[lang][1]:'';}
+  function flushClock(){if(clockSince){const now=performance.now();state.elapsedMs=Math.min(604800000,state.elapsedMs+Math.max(0,now-clockSince));clockSince=now;}}
+  function stopClock(){flushClock();clockSince=0;if(clockHandle){clearInterval(clockHandle);clockHandle=null;}}
+  function syncClock(){const active=state.started&&!document.hidden&&!$('reward').open&&state.cats.length<9&&livesLeft()>0;if(active&&!clockSince){clockSince=performance.now();lastClockSave=clockSince;clockHandle=setInterval(()=>{flushClock();paintClock();if(performance.now()-lastClockSave>10000){lastClockSave=performance.now();save();}},1000);}else if(!active)stopClock();paintClock();}
+  function startClock(){if(!state.started){if(!beginAttempt())return false;state.started=true;state.elapsedMs=0;}syncClock();return true;}
+  document.addEventListener('visibilitychange',()=>{syncClock();save();});window.addEventListener('pagehide',()=>{stopClock();save();});$('reward').addEventListener('close',()=>{syncClock();save();});
+
   let dissolveBuffer, audio, lastDot=0, soundOn=localStorage.getItem('ph.mosdoku.sound')!=='off';
   const soundCopy={ru:['Выключить звук','Включить звук'],kk:['Дыбысты өшіру','Дыбысты қосу'],en:['Mute sound','Enable sound'],fr:['Couper le son','Activer le son']};
   function sound(kind){
@@ -170,12 +182,15 @@ const MOSDOKU_ARCHIVES = (() => {
     fr:['3 vies','Hardcore · 1 vie','Vies','Choisir un niveau','Partager le niveau','Recommencer','Plus de vies','Réessayer','Lien copié','Essaie ce niveau dans Mosdoku','Recommencer cette grille ?','Copiez ce lien']
   };
   function runKey(){return (activePack()?'pack:'+activePack().id+':cycle:'+Math.floor((state.level-state.packStart)/userPacks.length):'level:'+state.level+(state.legacy?':legacy':''))+':'+state.mode;}
-  function saveRun(){state.runs[runKey()]={cats:[...state.cats],marks:[...state.marks],errors:state.errors};}
+  function saveRun(){flushClock();state.runs[runKey()]={cats:[...state.cats],marks:[...state.marks],wrongCells:[...state.wrongCells],errors:state.errors,elapsedMs:state.elapsedMs,started:state.started,timed:state.timed};}
   function restoreRun(){
+    stopClock();
     const run=state.runs[runKey()];
     state.cats=Array.isArray(run?.cats)?[...new Set(run.cats)].filter(i=>Number.isInteger(i)&&i>=0&&i<81&&board().solution[Math.floor(i/9)]===i%9):[];
     state.marks=Array.isArray(run?.marks)?[...new Set(run.marks)].filter(i=>Number.isInteger(i)&&i>=0&&i<81&&!state.cats.includes(i)):[];
+    state.wrongCells=Array.isArray(run?.wrongCells)?[...new Set(run.wrongCells)].filter(i=>Number.isInteger(i)&&i>=0&&i<81&&board().solution[Math.floor(i/9)]!==i%9):[];
     state.errors=Number.isInteger(run?.errors)?Math.max(0,Math.min(3,run.errors)):0;
+    state.elapsedMs=Number.isFinite(run?.elapsedMs)?Math.max(0,Math.min(604800000,run.elapsedMs)):0;state.started=run?.started===true||state.cats.length>0||state.marks.length>0||state.errors>0;state.timed=run?.timed!==false&&(Number.isFinite(run?.elapsedMs)||!state.started);
   }
   const livesLeft=()=>Math.max(0,(state.mode==='hardcore'?1:3)-state.errors);
   const quickRules = {
@@ -275,7 +290,7 @@ const MOSDOKU_ARCHIVES = (() => {
     $('level-choice').replaceChildren();
     CAT_PUZZLES.forEach((p,index)=>$('level-choice').add(new Option((index+1)+' · '+progression[lang][p.difficulty||0],'level:'+index)));
     if(state.level>=CAT_PUZZLES.length)$('level-choice').add(new Option((state.level+1)+' · '+progression[lang][3],'level:'+state.level));
-    $('jump-level').value=state.level+1;$('jump-level').ariaLabel=runCopy[lang][3];$('go-level').textContent='→';$('go-level').title=runCopy[lang][3];
+    $('jump-level').value=(activePack()?.puzzle??state.level)+1;$('jump-level').ariaLabel=runCopy[lang][3];$('go-level').textContent='→';$('go-level').title=runCopy[lang][3];
     userPacks.forEach((p,index)=>$('level-choice').add(new Option(localText()[25]+' '+(index+1)+' · '+p.name,'pack:'+index)));
     $('level-choice').value=activePack()?'pack:'+userPacks.indexOf(activePack()):'level:'+state.level;
     $('rule-main').textContent = quickRules[lang][0];
@@ -301,18 +316,18 @@ const MOSDOKU_ARCHIVES = (() => {
     const regions = board().regions;
     for (let i=0; i<81; i++) {
       const cell = document.createElement('button');
-      const cat = state.cats.includes(i), marked = state.marks.includes(i);
-      cell.textContent = cat ? '🧩' : marked ? '•' : '';
+      const cat = state.cats.includes(i), wrong = state.wrongCells.includes(i), marked = state.marks.includes(i);
+      cell.textContent = cat ? '🧩' : wrong ? '×' : marked ? '•' : '';
       cell.style.background = colors[regions[i]];
       cell.classList.toggle('marked', marked);
-      cell.ariaLabel = `${Math.floor(i/9)+1}, ${i%9+1}, ${cat ? '🧩' : marked ? '•' : ''}`;
-      cell.disabled = cat || !livesLeft();
-      cell.classList.toggle("wrong",!livesLeft()&&storedWrong===i);
+      cell.ariaLabel = `${Math.floor(i/9)+1}, ${i%9+1}, ${cat ? '🧩' : wrong ? '×' : marked ? '•' : ''}`;
+      cell.disabled = cat || wrong || !livesLeft();
+      cell.classList.toggle('wrong',wrong);if(wrong)cell.title=text(9);
       // Pointer input is handled by the board; keyboard activation still uses click.
       cell.onclick = event => { if (event.detail === 0) clickCell(i, cell); };
       $('board').append(cell);
     }
-    requestAnimationFrame(fitBoard);
+    syncClock();requestAnimationFrame(fitBoard);
     clearTimeout(statsTimer);statsTimer=setTimeout(loadStats,250);
   }
   function fitBoard(){
@@ -322,7 +337,7 @@ const MOSDOKU_ARCHIVES = (() => {
     field.style.maxHeight='none';field.style.width=size+'px';
   }
   function toggleMark(i, cell) {
-    if(!livesLeft())return;
+    if(!livesLeft()||state.wrongCells.includes(i))return;
     state.marks = state.marks.includes(i) ? state.marks.filter(x=>x!==i) : [...state.marks,i];
     paintMark(i, cell);
     save();
@@ -334,7 +349,7 @@ const MOSDOKU_ARCHIVES = (() => {
     cell.classList.toggle('marked', marked);
     cell.ariaLabel = `${Math.floor(i/9)+1}, ${i%9+1}, ${marked ? '•' : ''}`;
   }
-  let stroke = null, storedWrong = null;
+  let stroke = null;
   const grid = $('board');
   function markSegment(x1, y1, x2, y2) {
     const rect = grid.getBoundingClientRect();
@@ -344,7 +359,7 @@ const MOSDOKU_ARCHIVES = (() => {
       const x=x1+(x2-x1)*n/steps, y=y1+(y2-y1)*n/steps;
       if(x<rect.left || x>=rect.right || y<rect.top || y>=rect.bottom) continue;
       const i=Math.floor((y-rect.top)/rect.height*9)*9+Math.floor((x-rect.left)/rect.width*9);
-      if(state.cats.includes(i)) continue;
+      if(state.cats.includes(i)||state.wrongCells.includes(i)) continue;
       const marked=state.marks.includes(i);
       if(marked!==stroke.erase) continue;
       if(stroke.erase) state.marks=state.marks.filter(index=>index!==i);
@@ -356,7 +371,7 @@ const MOSDOKU_ARCHIVES = (() => {
     if(stroke || !event.isPrimary || event.button!==0) return;
     const cell=event.target.closest('button');
     if(!cell || cell.disabled) return;
-    const index=[...grid.children].indexOf(cell);
+    if(!startClock())return;const index=[...grid.children].indexOf(cell);
     stroke={id:event.pointerId,index,erase:state.marks.includes(index),cell,x:event.clientX,y:event.clientY,lastX:event.clientX,lastY:event.clientY,dragging:false};
     grid.setPointerCapture(event.pointerId);
   });
@@ -382,6 +397,7 @@ const MOSDOKU_ARCHIVES = (() => {
   grid.addEventListener('lostpointercapture',endStroke);
   grid.addEventListener('contextmenu',event=>event.preventDefault());
   function clickCell(i, cell) {
+    if(!startClock())return;
     // Wait for the second mouse click or tap before committing a single-click note.
     if (pendingClick) {
       clearTimeout(pendingClick.timer);
@@ -396,16 +412,16 @@ const MOSDOKU_ARCHIVES = (() => {
     }, doubleClickDelay)};
   }
   function choose(i, cell) {
-    if(!livesLeft())return;
+    flushClock();
+    if(!livesLeft()||state.wrongCells.includes(i))return;
     if (board().solution[Math.floor(i/9)] !== i%9) {
-      storedWrong=i;sound('error');state.errors++;save();render();$('status').textContent = text(9);
-      const wrong=$('board').children[i];wrong.classList.add('wrong');if(livesLeft())setTimeout(()=>wrong.classList.remove('wrong'),600);
+      state.wrongCells.push(i);state.marks=state.marks.filter(x=>x!==i);sound('error');state.errors++;save();render();$('status').textContent = text(9);const expiredGift=exhaustedGift();if(!livesLeft()&&expiredGift)setTimeout(()=>purgeReward(expiredGift,'attempts').catch(()=>{}),700);
       return;
     }
     state.cats.push(i); state.marks = state.marks.filter(x=>x!==i);
     if ((state.cats.length===9||(activePack()?.mode==='sequence'&&activePack()?.reveal!=='complete')) && rewardId() && !state.collected.includes(rewardId())) state.collected.push(rewardId());
     if(state.cats.length===9&&activePack()?.reveal==='complete')for(const id of activePack().frames)if(!state.collected.includes(id))state.collected.push(id);
-    sound(state.cats.length===9?'win':'piece');if(state.cats.length===9)completeBoard();
+    sound(state.cats.length===9?'win':'piece');if(state.cats.length===9){stopClock();completeBoard();}
     save(); render(); if(activePack()?.reveal!=='complete'||state.cats.length===9)show('mosaic');
   }
   function fitPhoto() {
@@ -437,13 +453,14 @@ const MOSDOKU_ARCHIVES = (() => {
     shownProgress.set(progressKey,opened);if(animate)sound('dissolve');return true;
   }
   async function show(kind) {
+    stopClock();save();
     view = kind;
     const request=++mosaicRequest;
     if(!$('reward').open) { history.pushState({catDialog:true},''); $('reward').showModal(); }
     $('dialog-title').textContent = kind==='mosaic' && state.source!=='packs' && state.cats.length===9 && state.level===MOSDOKU_MAX_LEVELS-1 ? progression[lang][5] : text(kind==='help'?19:kind==='collection'?6:state.cats.length===9?10:5);
     if(kind==='failed')$('dialog-title').textContent=runCopy[lang][6];
     $('dialog-info').textContent = kind==='help' ? text(8)+' '+bc()[14]+' '+bc()[15]+' '+bc()[21] : '';
-    $('picture').hidden = true; $('gallery').replaceChildren();
+    $('picture').hidden = true;$('gift-after').textContent='';$('gift-after').hidden=true; $('gallery').replaceChildren();
     $('export-panel').hidden=kind!=='export';
     $('next').hidden = state.cats.length!==9 || kind!=='mosaic' || (state.source!=='packs' && state.level>=MOSDOKU_MAX_LEVELS-1);
     $('next').textContent=kind==='failed'?runCopy[lang][7]:text(11);
@@ -456,7 +473,7 @@ const MOSDOKU_ARCHIVES = (() => {
         const photo=await getPhoto(rewardId());
         if(request!==mosaicRequest || !$('reward').open)return;
         currentPhoto=photo;
-        if(photo){if(await paintMosaic(activePack()?.mode==='sequence')){$('dialog-info').textContent='';await beginViewing();}}
+        if(photo){if(await paintMosaic(activePack()?.mode==='sequence')){$('dialog-info').textContent='';if(state.cats.length===9&&activePack()?.encryptedMessage){$('gift-after').textContent=await openMessage(activePack().encryptedMessage);$('gift-after').hidden=!$('gift-after').textContent;}await beginViewing();}}
         else $('dialog-info').textContent=text(13);
       } catch {if(request===mosaicRequest)$('dialog-info').textContent=galleryCopy[lang][4];}
     }
@@ -491,7 +508,7 @@ const MOSDOKU_ARCHIVES = (() => {
   };
   $('collection').onclick=()=>show('collection');
   $('next').onclick=()=>{
-    if(view==='failed'){state.cats=[];state.marks=[];state.errors=0;save();render();closeDialog();return;}
+    if(view==='failed'){state.cats=[];state.marks=[];stopClock();state.errors=0;state.wrongCells=[];state.elapsedMs=0;state.started=false;state.timed=true;save();render();closeDialog();return;}
     if((state.source!=='packs'&&state.level>=MOSDOKU_MAX_LEVELS-1) || state.cats.length!==9)return;
     saveRun();state.level++;if(activePack()?.playMode)state.mode=activePack().playMode;state.best=Math.max(state.best,state.level+1);state.legacy=false;
     restoreRun();save();render();closeDialog();
@@ -504,8 +521,8 @@ const MOSDOKU_ARCHIVES = (() => {
     else{state.level=index;state.legacy=false;if(state.source==='packs')state.source='gallery';}
     state.best=Math.max(state.best,state.level+1);restoreRun();save();render();
   };
-  $('retry-level').onclick=()=>{storedWrong=null;state.cats=[];state.marks=[];state.errors=0;save();render();};
-  $('restart-level').onclick=()=>{if(confirm(runCopy[lang][10])){state.cats=[];state.marks=[];state.errors=0;save();render();}};
+  $('retry-level').onclick=()=>{state.cats=[];state.marks=[];stopClock();state.errors=0;state.wrongCells=[];state.elapsedMs=0;state.started=false;state.timed=true;save();render();};
+  $('restart-level').onclick=()=>{if(state.started&&exhaustedGift()){purgeReward(exhaustedGift(),'attempts').catch(()=>{});return;}if(confirm(runCopy[lang][10])){state.cats=[];state.marks=[];stopClock();state.errors=0;state.wrongCells=[];state.elapsedMs=0;state.started=false;state.timed=true;save();render();}};
   $('share-level').onclick=async()=>{
     const index=activePack()?activePack().puzzle:state.level;
     const url=new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/');url.searchParams.set('level',String(index+1));url.searchParams.set('mode',state.mode);
@@ -549,7 +566,8 @@ const MOSDOKU_ARCHIVES = (() => {
     $('source-note').hidden=pack?.origin!=='shared';
     $('source-note').textContent=t[23]+(pack?.author?' '+extra[1]+': '+pack.author:'');
     if(pack)$('source').selectedOptions[0].textContent=t[24]+' · '+pack.name+(pack.origin==='shared'?' ★':'');
-    $('board').inert=state.source==='packs'&&!userPacks.length;renderBuilder();
+    $('gift-message').textContent=pack?.beforeMessage||'';$('gift-message').hidden=!pack?.beforeMessage;
+    $('board').inert=state.source==='packs'&&!userPacks.length;renderBuilder();renderAttempts();
   }
   async function loadPacks(){
     const database=await db;
@@ -593,7 +611,7 @@ const MOSDOKU_ARCHIVES = (() => {
           if(!/\.(jpe?g|png|webp|avif)$/i.test(name))throw Error('image-format');
           return {name,data:entries.get(name)};
         });
-        return {name:String(level.name||file.name).slice(0,100),mode:level.mode==='mosaic'?'mosaic':'sequence',origin:'shared',author:String(level.author||'').slice(0,60),puzzle:level.puzzle,playMode:level.playMode==='hardcore'?'hardcore':'lives',reveal:level.reveal==='complete'||level.retention==='view30'?'complete':'progressive',retention:level.retention==='view30'?'view30':'keep',transferId:typeof level.transferId==='string'?level.transferId.slice(0,80):crypto.randomUUID(),blocks:validBlocks(level.blocks),revealOrder:validOrder(level.revealOrder),frames};
+        return {name:String(level.name||file.name).slice(0,100),mode:level.mode==='mosaic'?'mosaic':'sequence',origin:'shared',beforeMessage:String(level.beforeMessage||'').slice(0,500),encryptedMessage:level.encryptedMessage||null,author:String(level.author||'').slice(0,60),puzzle:level.puzzle,playMode:level.playMode==='hardcore'?'hardcore':'lives',reveal:level.reveal==='complete'||level.retention==='view30'?'complete':'progressive',retention:level.retention==='view30'?'view30':'keep',attemptLimit:attemptLimit(level.attemptLimit),transferId:typeof level.transferId==='string'?level.transferId.slice(0,80):crypto.randomUUID(),blocks:validBlocks(level.blocks),revealOrder:validOrder(level.revealOrder),frames};
       });
     }
     const groups=new Map();
@@ -625,12 +643,13 @@ const MOSDOKU_ARCHIVES = (() => {
           }
           frames.push(ids.get(frame));
         }
-        packs.push({id:crypto.randomUUID(),name:incomingPack.name,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:order++,puzzle,playMode:incomingPack.playMode==='hardcore'?'hardcore':incomingPack.playMode==='lives'?'lives':state.mode,reveal:incomingPack.reveal==='complete'?'complete':'progressive',retention:incomingPack.retention==='view30'?'view30':'keep',transferId:incomingPack.transferId||crypto.randomUUID(),blocks:validBlocks(incomingPack.blocks),revealOrder:validOrder(incomingPack.revealOrder)});
+        let encryptedMessage=incomingPack.encryptedMessage||null;if(encryptedMessage)await openMessage(encryptedMessage);else if(incomingPack.afterMessage)encryptedMessage=await sealMessage(incomingPack.afterMessage,puzzle);
+        packs.push({id:crypto.randomUUID(),name:incomingPack.name,beforeMessage:String(incomingPack.beforeMessage||'').slice(0,500),encryptedMessage,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:order++,puzzle,playMode:incomingPack.playMode==='hardcore'?'hardcore':incomingPack.playMode==='lives'?'lives':state.mode,reveal:incomingPack.reveal==='complete'?'complete':'progressive',retention:incomingPack.retention==='view30'?'view30':'keep',attemptLimit:attemptLimit(incomingPack.attemptLimit),transferId:incomingPack.transferId||crypto.randomUUID(),blocks:validBlocks(incomingPack.blocks),revealOrder:validOrder(incomingPack.revealOrder)});
       }
       const database=await db;
       await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');for(const [id,photo] of photos)tx.objectStore('photos').put(photo,id);for(const pack of packs)tx.objectStore('packs').put(pack);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
       saveRun();if(Number.isInteger(incoming[0].puzzle)){state.level=packs[0].puzzle;state.legacy=false;}state.mode=packs[0].playMode;
-      userPacks.push(...packs);state.packStart=state.level-userPacks.length+packs.length;state.source='packs';state.cats=[];state.marks=[];state.errors=0;state.photo=packs[0].frames[0];save();imported=true;
+      userPacks.push(...packs);state.packStart=state.level-userPacks.length+packs.length;state.source='packs';state.cats=[];state.marks=[];stopClock();state.errors=0;state.wrongCells=[];state.elapsedMs=0;state.started=false;state.timed=true;state.photo=packs[0].frames[0];save();imported=true;
       navigator.storage?.persist?.().catch(()=>{});$('status').textContent=localText()[16];
     }catch(error){console.error('Mosdoku import:',error.name,error.message);$('status').textContent=localText()[17];}
     finally{importing=false;render();$('photo').value='';$('archives').value='';}
@@ -667,7 +686,7 @@ const MOSDOKU_ARCHIVES = (() => {
           }
           frames.push(sharedIds.get(id));
         }
-        levels.push({name:pack.name,author:pack.author||'',mode:pack.mode,frames,puzzle:pack.puzzle,playMode:pack.playMode||state.mode,reveal:pack.reveal||'progressive',retention:pack.retention||'keep',transferId:pack.transferId,blocks:validBlocks(pack.blocks),revealOrder:validOrder(pack.revealOrder)});
+        levels.push({name:pack.name,beforeMessage:pack.beforeMessage||'',encryptedMessage:pack.encryptedMessage||null,author:pack.author||'',mode:pack.mode,frames,puzzle:pack.puzzle,playMode:pack.playMode||state.mode,reveal:pack.reveal||'progressive',retention:pack.retention||'keep',attemptLimit:attemptLimit(pack.attemptLimit),transferId:pack.transferId,blocks:validBlocks(pack.blocks),revealOrder:validOrder(pack.revealOrder)});
       }
       const encoder=new TextEncoder();entries.push({name:'mosdoku.json',data:encoder.encode(JSON.stringify({format:'mosdoku',version:2,levels,images}))});entries.push({name:'README.txt',data:encoder.encode('Mosdoku\n'+gameLink()+'\n'+localText()[26])});
       preparedExport=new File([MOSDOKU_ARCHIVES.write(entries)],'mosdoku-packs.zip',{type:'application/zip'});
@@ -696,22 +715,28 @@ const MOSDOKU_ARCHIVES = (() => {
     finally{$('offline').disabled=false;}
   };
   function completeBoard(){
-    window.ptTrack?.('level_complete',{game:'mosdoku',level:state.level+1,mode:state.mode,errors:state.errors});
+    window.ptTrack?.('level_complete',{game:'mosdoku',level:state.level+1,mode:state.mode,errors:state.errors,elapsed_ms:Math.round(state.elapsedMs)});
     if(state.legacy)return;
     const level=(activePack()?.puzzle??state.level)+1;
     const doneKey='ph.mosdoku.completed.'+state.mode;
     let done=[];try{done=JSON.parse(localStorage.getItem(doneKey))||[];}catch{}
     if(!Array.isArray(done))done=[];
     if(!done.includes(level)){done.push(level);localStorage.setItem(doneKey,JSON.stringify(done));}
-    window.PHArcadeRoom?.record('mosdoku',state.mode,done.length);
-    if(window.PHGameCloud&&localStorage.getItem('ph.auth.session.v1'))window.PHGameCloud.request('/mosdoku/completions',{method:'POST',body:JSON.stringify({level,mode:state.mode,errors:state.errors})}).then(loadStats).catch(()=>{});
+
+    queueCompletion({level,mode:state.mode,errors:state.errors,...(state.timed?{elapsedMs:Math.max(1,Math.round(state.elapsedMs))}:{})});
   }
+  let reporting=false;
+  function completionQueueKey(){try{const profile=JSON.parse(localStorage.getItem('ph.auth.google.v1'));return profile?.id&&localStorage.getItem('ph.auth.session.v1')?'ph.mosdoku.pending.'+profile.id:null;}catch{return null;}}
+  function readCompletions(key){try{const list=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(list)?list.filter(row=>Number.isInteger(row?.level)&&row.level>=1&&row.level<=10000&&['lives','hardcore'].includes(row.mode)&&Number.isInteger(row.errors)&&row.errors>=0&&row.errors<=2&&(row.elapsedMs===undefined||Number.isSafeInteger(row.elapsedMs)&&row.elapsedMs>0&&row.elapsedMs<=604800000)).slice(-200):[];}catch{return [];}}
+  function queueCompletion(result){const key=completionQueueKey();if(!key)return;try{const list=readCompletions(key);if(!list.some(row=>JSON.stringify(row)===JSON.stringify(result)))list.push(result);localStorage.setItem(key,JSON.stringify(list.slice(-200)));flushCompletions();}catch{}}
+  async function flushCompletions(){if(reporting||!window.PHGameCloud)return;const key=completionQueueKey();if(!key)return;reporting=true;try{while(key===completionQueueKey()){const list=readCompletions(key);if(!list.length)break;const row=list[0];await window.PHGameCloud.request('/mosdoku/completions',{method:'POST',body:JSON.stringify(row)});const current=readCompletions(key),index=current.findIndex(item=>JSON.stringify(item)===JSON.stringify(row));if(index>=0)current.splice(index,1);localStorage.setItem(key,JSON.stringify(current));}loadStats();}catch{}finally{reporting=false;}}
+  window.addEventListener('online',flushCompletions);setTimeout(flushCompletions,0);
   let statsSequence=0;
   async function loadStats(){
     if(!window.PHGameCloud)return;
     const sequence=++statsSequence,level=(activePack()?.puzzle??state.level)+1,mode=state.mode;
     try{const result=await window.PHGameCloud.request('/mosdoku/stats?level='+level+'&mode='+mode,{anonymous:true});if(sequence!==statsSequence)return;
-      const labels={ru:['Прошли: ',' · без ошибок: '],kk:['Өткендер: ',' · қатесіз: '],en:['Completed: ',' · without mistakes: '],fr:['Terminées : ',' · sans erreur : ']};$('stats').textContent=labels[lang][0]+result.players+labels[lang][1]+result.perfect;$('stats').title=({ru:'Уникальные игроки, вошедшие в аккаунт. Повторные прохождения не увеличивают счётчик.',kk:'Аккаунтқа кірген бірегей ойыншылар. Қайта өту санды көбейтпейді.',en:'Unique signed-in players. Repeat completions do not increase the count.',fr:'Joueurs connectés uniques. Rejouer ne fait pas augmenter le compteur.'})[lang];
+      const labels={ru:['Прошли: ',' · без ошибок: '],kk:['Өткендер: ',' · қатесіз: '],en:['Completed: ',' · without mistakes: '],fr:['Terminées : ',' · sans erreur : ']};$('stats').textContent=labels[lang][0]+result.players+labels[lang][1]+result.perfect+(result.bestMs?' · '+timeCopy[lang][3]+formatTime(result.bestMs):'');$('stats').title=({ru:'Уникальные игроки, вошедшие в аккаунт. Повторные прохождения не увеличивают счётчик.',kk:'Аккаунтқа кірген бірегей ойыншылар. Қайта өту санды көбейтпейді.',en:'Unique signed-in players. Repeat completions do not increase the count.',fr:'Joueurs connectés uniques. Rejouer ne fait pas augmenter le compteur.'})[lang];
     }catch{$('stats').textContent='';}
   }
   /* MOSDOKU_BUILDER */
