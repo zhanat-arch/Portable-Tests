@@ -15,7 +15,7 @@ globalThis.PT_CONFIG = Object.freeze({
   url(path = '') { return new URL(path, PT_ROOT).href; },
   onlineUrl(path = '') { return new URL(path, PT_ONLINE_ROOT).href; }
 });
-const PT_VERSION = '1.17.27';
+const PT_VERSION = '1.17.28';
 const PT_ANALYTICS_ONLY = document.currentScript?.hasAttribute('data-pt-analytics-only');
 const PT_GA_ID = 'G-37RB6NC78X';
 const PT_SUPPORT = { boosty:'https://boosty.to/zhanat-arch', kofi:'https://ko-fi.com/zhanat_arch' };
@@ -68,17 +68,20 @@ function ptSafePage(){
 }
 function ptTrack(eventName,parameters={}){
   if(typeof window.gtag!=='function')return;
-  const safe={module_id:ptModuleId(),language:ptAnalyticsLanguage()};
+  if(new URLSearchParams(location.hash.slice(1)).has('gift'))return;
+  const safe={module_id:ptModuleId(),language:ptAnalyticsLanguage(),page_location:ptSafePage()};
   for(const [key,value] of Object.entries(parameters))safe[key]=typeof value==='number'?value:ptSafeValue(value);
   window.gtag('event',eventName,safe);
 }
 function ptAnalyticsLanguage(){return PT_ANALYTICS_ONLY ? window.WG?.current() || ptLanguage() : ptLanguage()}
 function ptAnalytics(){
+  if(new URLSearchParams(location.hash.slice(1)).has('gift')){window['ga-disable-'+PT_GA_ID]=true;return;}
+  window.addEventListener('hashchange',()=>{if(new URLSearchParams(location.hash.slice(1)).has('gift'))window['ga-disable-'+PT_GA_ID]=true;});
   if(location.protocol!=='https:'||document.querySelector(`script[data-pt-ga="${PT_GA_ID}"]`))return;
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){window.dataLayer.push(arguments)};
   window.gtag('js',new Date());
-  window.gtag('config',PT_GA_ID,{send_page_view:false,anonymize_ip:true,allow_google_signals:false});
+  window.gtag('config',PT_GA_ID,{send_page_view:false,anonymize_ip:true,allow_google_signals:false,page_location:ptSafePage()});
   const script=document.createElement('script');script.async=true;script.dataset.ptGa=PT_GA_ID;script.src=`https://www.googletagmanager.com/gtag/js?id=${PT_GA_ID}`;document.head.appendChild(script);
   window.gtag('event','page_view',{page_title:document.title,page_location:ptSafePage(),page_path:location.pathname,module_id:ptModuleId(),language:ptAnalyticsLanguage()});
   document.addEventListener('click',event=>{
@@ -253,7 +256,7 @@ async function ptInstallApp(){
 async function ptUpdateApp(){
   const copy=ptCopy();
   try{
-    const registration=await navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11727`,{scope:PT_ROOT,updateViaCache:'none'});
+    const registration=await navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11728`,{scope:PT_ROOT,updateViaCache:'none'});
     await registration?.update();
     const installing=registration?.installing;
     if(installing&&!['installed','redundant'].includes(installing.state))await new Promise(resolve=>{
@@ -269,7 +272,7 @@ function ptEnsurePwa(){
   if(!document.querySelector('link[rel="manifest"]')){const link=document.createElement('link');link.rel='manifest';link.href=`${PT_ROOT}manifest.webmanifest`;document.head.appendChild(link)}
   if(!document.querySelector('link[rel="apple-touch-icon"]')){const link=document.createElement('link');link.rel='apple-touch-icon';link.href=`${PT_ROOT}icon-porthub-192.png`;document.head.appendChild(link)}
   if(!document.querySelector('meta[name="apple-mobile-web-app-capable"]')){const meta=document.createElement('meta');meta.name='apple-mobile-web-app-capable';meta.content='yes';document.head.appendChild(meta)}
-  navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11727`,{scope:PT_ROOT,updateViaCache:'none'}).catch(()=>{});
+  navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11728`,{scope:PT_ROOT,updateViaCache:'none'}).catch(()=>{});
 }
 
 function ptRenderFooter(){

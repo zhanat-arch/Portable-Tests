@@ -26,7 +26,7 @@ function mosdokuPuzzle(index){
 }
 
 /* Puzzle data is prepended by the local build. Each board has one solution. */
-/* Included in the single Mosdoku bundle. ZIP data never leaves the browser. */
+/* Included in the single Mosdoku bundle. ZIP processing is local; private delivery encrypts the whole archive before upload. */
 const MOSDOKU_ARCHIVES = (() => {
   const encoder=new TextEncoder(),decoder=new TextDecoder();
   const maxFile=25*1024*1024,maxTotal=160*1024*1024;
@@ -113,7 +113,7 @@ const MOSDOKU_ARCHIVES = (() => {
   let stored;
   try { stored = JSON.parse(localStorage.getItem(key)); } catch {}
   let userPacks=[],importing=false,preparedExport=null;
-  const state = {version:2, level:0, best:1, legacy:false, cats:[], marks:[], wrongCells:[], errors:0,elapsedMs:0,started:false,timed:true,mode:'lives',runs:{},photo:null, source:'gallery', packStart:0,collected:[]};
+  const state = {version:2, level:0, best:1, legacy:false, cats:[], marks:[], wrongCells:[], errors:0,elapsedMs:0,started:false,timed:true,mode:'lives',runs:{},photo:null, source:'gallery', packStart:0,collected:[],rewardHistory:{}};
   if (stored && Number.isSafeInteger(stored.level) && stored.level >= 0) {
     state.level = stored.source==='packs'?Math.min(stored.level,Number.MAX_SAFE_INTEGER-1):Math.min(stored.level,MOSDOKU_MAX_LEVELS-1);
     state.best = Math.max(state.level+1, Number.isSafeInteger(stored.best) ? Math.min(stored.best,MOSDOKU_MAX_LEVELS) : 1);
@@ -128,6 +128,7 @@ const MOSDOKU_ARCHIVES = (() => {
     state.photo = typeof stored.photo === 'string' ? stored.photo : null;
     state.source = stored.source==='packs'?'packs':stored.source==='cats' ? 'cats' : stored.source==='upload' && state.photo ? 'upload' : 'gallery';
     state.packStart=Number.isSafeInteger(stored.packStart)?stored.packStart:0;
+    state.rewardHistory=stored.rewardHistory&&typeof stored.rewardHistory==='object'&&!Array.isArray(stored.rewardHistory)?stored.rewardHistory:{};
     state.collected = Array.isArray(stored.collected) ? stored.collected.filter(x => typeof x === 'string') : [];
   }
   let lang = new URLSearchParams(location.search).get('lang') || location.pathname.split('/')[1];
@@ -144,7 +145,8 @@ const MOSDOKU_ARCHIVES = (() => {
   function flushClock(){if(clockSince){const now=performance.now();state.elapsedMs=Math.min(604800000,state.elapsedMs+Math.max(0,now-clockSince));clockSince=now;}}
   function stopClock(){flushClock();clockSince=0;if(clockHandle){clearInterval(clockHandle);clockHandle=null;}}
   function syncClock(){const active=state.started&&!document.hidden&&!$('reward').open&&state.cats.length<9&&livesLeft()>0;if(active&&!clockSince){clockSince=performance.now();lastClockSave=clockSince;clockHandle=setInterval(()=>{flushClock();paintClock();if(performance.now()-lastClockSave>10000){lastClockSave=performance.now();save();}},1000);}else if(!active)stopClock();paintClock();}
-  function startClock(){if(!state.started){if(!beginAttempt())return false;state.started=true;state.elapsedMs=0;}syncClock();return true;}
+  function boardLocked(){return state.cats.length>=9||!livesLeft();}
+  function startClock(){if(boardLocked())return false;if(!state.started){if(!beginAttempt())return false;state.started=true;state.elapsedMs=0;}syncClock();return true;}
   document.addEventListener('visibilitychange',()=>{syncClock();save();});window.addEventListener('pagehide',()=>{stopClock();save();});$('reward').addEventListener('close',()=>{syncClock();save();});
 
   let dissolveBuffer, audio, lastDot=0, soundOn=localStorage.getItem('ph.mosdoku.sound')!=='off';
@@ -209,7 +211,7 @@ const MOSDOKU_ARCHIVES = (() => {
   const rewards = ['beach','cats'].flatMap(prefix=>Array.from({length:10},(_,index)=>({
     id:prefix+'-'+String(index+1).padStart(2,'0'),
     group:prefix==='beach'?'gallery':'cats',
-    url:new URL('rewards/'+prefix+'-'+String(index+1).padStart(2,'0')+'.jpg',document.baseURI).href
+    url:new URL('rewards/'+prefix+'-'+String(index+1).padStart(2,'0')+'.jpg',document.baseURI).href,thumb:new URL('rewards/thumbs/'+prefix+'-'+String(index+1).padStart(2,'0')+'.webp',document.baseURI).href
   })));
   const photoCache = new Map();
   let mosaicRequest = 0;
@@ -297,7 +299,7 @@ const MOSDOKU_ARCHIVES = (() => {
     $('rule-controls').textContent = quickRules[lang][1];
     $('count').textContent = '🧩 ' + state.cats.length + '/9';
     $('preview').textContent = text(5);
-    $('collection').textContent = text(6) + ' · ' + state.collected.length;
+    $('collection').textContent = hc()[0] + ' · ' + state.collected.length;
     $('source-label').textContent=galleryCopy[lang][0];
     $('source').value=state.source;
     $('source').options[0].textContent=galleryCopy[lang][1];
@@ -310,7 +312,7 @@ const MOSDOKU_ARCHIVES = (() => {
     $('upload-label').textContent = text(7);
     $('next').textContent = text(11);
     $('close').ariaLabel = text(12);
-    $('help').ariaLabel = text(19);
+    $('help').ariaLabel = text(19);$('help').textContent=window.innerWidth<600?text(19):'?';
     $('board').ariaLabel = text(1) + ' 9 × 9';
     $('board').replaceChildren();
     const regions = board().regions;
@@ -321,23 +323,22 @@ const MOSDOKU_ARCHIVES = (() => {
       cell.style.background = colors[regions[i]];
       cell.classList.toggle('marked', marked);
       cell.ariaLabel = `${Math.floor(i/9)+1}, ${i%9+1}, ${cat ? '🧩' : wrong ? '×' : marked ? '•' : ''}`;
-      cell.disabled = cat || wrong || !livesLeft();
+      cell.disabled = cat || wrong || boardLocked();
       cell.classList.toggle('wrong',wrong);if(wrong)cell.title=text(9);
       // Pointer input is handled by the board; keyboard activation still uses click.
       cell.onclick = event => { if (event.detail === 0) clickCell(i, cell); };
       $('board').append(cell);
     }
-    syncClock();requestAnimationFrame(fitBoard);
+    syncClock();requestAnimationFrame(fitBoard);scheduleWarmup();
     clearTimeout(statsTimer);statsTimer=setTimeout(loadStats,250);
   }
   function fitBoard(){
-    const game=document.querySelector('.game'),field=$('board');
-    // Keep cells touch-sized; auxiliary controls may scroll below the board.
-    const size=Math.min(game.clientWidth,Math.max(288,window.innerHeight-field.getBoundingClientRect().top-12));
-    field.style.maxHeight='none';field.style.width=size+'px';
+    const game=document.querySelector('.game'),field=$('board');game.style.height=document.body.classList.contains('ph-game-focus')?Math.max(120,window.innerHeight-game.getBoundingClientRect().top-8)+'px':'';let available=window.innerHeight-field.getBoundingClientRect().top-12;
+    if(document.body.classList.contains('ph-game-focus')){let other=0;for(const element of game.children){if(element===field)continue;const style=getComputedStyle(element);if(style.display!=='none')other+=element.getBoundingClientRect().height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0);}available=window.innerHeight-game.getBoundingClientRect().top-other-8;}
+    const size=Math.min(game.clientWidth,Math.max(document.body.classList.contains('ph-game-focus')?120:288,available));field.style.maxHeight='none';field.style.width=size+'px';
   }
   function toggleMark(i, cell) {
-    if(!livesLeft()||state.wrongCells.includes(i))return;
+    if(boardLocked()||state.wrongCells.includes(i))return;
     state.marks = state.marks.includes(i) ? state.marks.filter(x=>x!==i) : [...state.marks,i];
     paintMark(i, cell);
     save();
@@ -352,6 +353,7 @@ const MOSDOKU_ARCHIVES = (() => {
   let stroke = null;
   const grid = $('board');
   function markSegment(x1, y1, x2, y2) {
+    if(boardLocked())return;
     const rect = grid.getBoundingClientRect();
     const step = Math.max(1, Math.min(rect.width, rect.height)/27);
     const steps = Math.max(1, Math.ceil(Math.hypot(x2-x1,y2-y1)/step));
@@ -412,6 +414,7 @@ const MOSDOKU_ARCHIVES = (() => {
     }, doubleClickDelay)};
   }
   function choose(i, cell) {
+    if(boardLocked()||state.cats.includes(i))return;
     flushClock();
     if(!livesLeft()||state.wrongCells.includes(i))return;
     if (board().solution[Math.floor(i/9)] !== i%9) {
@@ -421,6 +424,7 @@ const MOSDOKU_ARCHIVES = (() => {
     state.cats.push(i); state.marks = state.marks.filter(x=>x!==i);
     if ((state.cats.length===9||(activePack()?.mode==='sequence'&&activePack()?.reveal!=='complete')) && rewardId() && !state.collected.includes(rewardId())) state.collected.push(rewardId());
     if(state.cats.length===9&&activePack()?.reveal==='complete')for(const id of activePack().frames)if(!state.collected.includes(id))state.collected.push(id);
+    if(state.collected.includes(rewardId()))rememberReward(rewardId());if(state.cats.length===9&&activePack())for(const id of activePack().frames)if(state.collected.includes(id))rememberReward(id);
     sound(state.cats.length===9?'win':'piece');if(state.cats.length===9){stopClock();completeBoard();}
     save(); render(); if(activePack()?.reveal!=='complete'||state.cats.length===9)show('mosaic');
   }
@@ -428,21 +432,19 @@ const MOSDOKU_ARCHIVES = (() => {
     const ratio = Number($('image').dataset.ratio);
     if (!ratio) return;
     // Scale the whole image to the available viewport; the 3×3 mask follows its aspect ratio.
-    const maxHeight = Math.max(120, window.innerHeight-190);
+    const maxHeight = Math.max(120, window.innerHeight-250);
     const width = Math.min(480, $('reward').clientWidth-24, window.innerWidth-52, maxHeight*ratio);
     $('picture').style.width = width+'px';
-    $('picture').style.height = width/ratio+'px';
+    $('picture').style.height = width/ratio+'px';applyPhotoZoom();
   }
   let paintTicket=0;const shownProgress=new Map();
-  async function paintMosaic(complete = false, photo = currentPhoto) {
+  async function paintMosaic(complete = false, photo = currentPhoto,photoId=rewardId()) {
     const ticket=++paintTicket;$('picture').hidden=true;
-    await readyStickers(validBlocks(activePack()?.blocks));
-    if(ticket!==paintTicket)return false;
     $('image').src = photo.data;
-    await $('image').decode();if(ticket!==paintTicket||!$('reward').open)return false;
+    await Promise.all([readyStickers(validBlocks(activePack()?.blocks)),$('image').decode()]);if(ticket!==paintTicket||!$('reward').open)return false;
     $('image').dataset.ratio = photo.ratio;
     $('image').alt = text(5);
-    $('picture').hidden=false;fitPhoto(); $('covers').replaceChildren();
+    resetPhotoZoom();currentPhoto=photo;photoSaveControls(photoId);$('picture').hidden=false;fitPhoto(); $('covers').replaceChildren();
     const blocks=validBlocks(activePack()?.blocks),total=9,opened=state.cats.length,progressKey=runKey(),previous=shownProgress.get(progressKey)??Math.max(0,opened-1);let animate=false;
     for(let i=0;i<total;i++) {
       const cover=document.createElement('div'); cover.className='cover';
@@ -461,7 +463,7 @@ const MOSDOKU_ARCHIVES = (() => {
     if(kind==='failed')$('dialog-title').textContent=runCopy[lang][6];
     $('dialog-info').textContent = kind==='help' ? text(8)+' '+bc()[14]+' '+bc()[15]+' '+bc()[21] : '';
     $('picture').hidden = true;$('gift-after').textContent='';$('gift-after').hidden=true; $('gallery').replaceChildren();
-    $('export-panel').hidden=kind!=='export';
+    $('export-panel').hidden=kind!=='export';$('save-photo').hidden=true;$('history-more').hidden=true;
     $('next').hidden = state.cats.length!==9 || kind!=='mosaic' || (state.source!=='packs' && state.level>=MOSDOKU_MAX_LEVELS-1);
     $('next').textContent=kind==='failed'?runCopy[lang][7]:text(11);
     if(kind==='failed')$('next').hidden=false;
@@ -477,19 +479,7 @@ const MOSDOKU_ARCHIVES = (() => {
         else $('dialog-info').textContent=text(13);
       } catch {if(request===mosaicRequest)$('dialog-info').textContent=galleryCopy[lang][4];}
     }
-    if(kind==='collection') {
-      if(!state.collected.length) $('dialog-info').textContent=text(14);
-      for(const id of state.collected) {
-        try {
-          const photo=await getPhoto(id);
-          if(!photo || !$('reward').open || view!=='collection' || request!==mosaicRequest) continue;
-          const button=document.createElement('button'), img=document.createElement('img');
-          img.src=photo.data;img.alt=text(5);button.append(img);
-          button.onclick=()=>{paintMosaic(true,photo).catch(()=>{$('dialog-info').textContent=galleryCopy[lang][4];});};
-          $('gallery').append(button);
-        } catch { $('dialog-info').textContent=text(16); }
-      }
-    }
+    if(kind==='collection'){$('dialog-title').textContent=hc()[1];await renderHistory(true);}
   }
   function closeDialog() { if(history.state?.catDialog) history.back(); else $('reward').close(); }
   window.addEventListener('popstate',()=>{mosaicRequest++;if($('reward').open)$('reward').close();});
@@ -529,27 +519,27 @@ const MOSDOKU_ARCHIVES = (() => {
     try{if(navigator.share)await navigator.share({title:'Mosdoku · '+(index+1),text:runCopy[lang][9]+' · '+progression[lang][board().difficulty||0],url:url.href});else{await navigator.clipboard.writeText(url.href);$('status').textContent=runCopy[lang][8];}}
     catch(error){if(error.name!=='AbortError')prompt(runCopy[lang][11],url.href);}
   };
-  $('fullscreen').onclick=async()=>{
-    try { if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
-    catch { $('status').textContent=text(18); }
-  };
+  let gameFocus=false,nativeFocus=false;
+  function focusLayout(enabled){gameFocus=enabled;document.body.classList.toggle('ph-game-focus',enabled);$('fullscreen').textContent=enabled?'✕':'⛶';$('fullscreen').ariaLabel=enabled?text(12):({ru:'Режим игры на весь экран',kk:'Толық экранды ойын',en:'Fullscreen game mode',fr:'Jeu en plein écran'})[lang];requestAnimationFrame(fitBoard);}
+  $('fullscreen').onclick=async()=>{if(gameFocus){focusLayout(false);if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});nativeFocus=false;return;}focusLayout(true);try{await document.documentElement.requestFullscreen();nativeFocus=true;}catch{nativeFocus=false;}};
+  document.addEventListener('fullscreenchange',()=>{if(nativeFocus&&!document.fullscreenElement){nativeFocus=false;focusLayout(false);}});
   $('lang').addEventListener('change',()=>{lang=$('lang').value;render();});
   window.addEventListener('resize',fitPhoto);
   window.addEventListener('resize',fitBoard);
   window.addEventListener('load',fitBoard);
   document.querySelector('.local-packs').addEventListener('toggle',fitBoard);
   const packCopy={
-    ru:['Свои наборы и обмен','Одна картинка на уровень раскрывается мозаикой. Серия показывает следующий кадр за каждый пазл. ZIP 1.zip, 2.zip задают уровни; внутри — 1.jpg–9.jpg. Пропуски повторяют предыдущий доступный кадр.','Режим загрузки','Мозаика · по фото на уровень','Серия · до 9 фото на уровень','Выбрать фотографии','Загрузить ZIP-наборы','Фото хранятся только в этом браузере и не отправляются на сервер PortHub. Очистка данных браузера удалит их. Сохраните исходные ZIP. ZIP до 100 МБ; JPG, PNG, WebP, AVIF.','Поделиться своими наборами','Удалить свои наборы','Удалить все свои наборы и их изображения из этого браузера?','Я подтверждаю, что имею право делиться этими изображениями, и принимаю ответственность за содержимое ZIP-архива.','Скачать ZIP','Отправить ZIP','Пожалуйста, прочитайте условия использования','Подготовка…','Наборы сохранены в браузере','Не удалось обработать файл. Проверьте ZIP и изображения.','Сначала загрузите свои наборы','В файле нет подходящих изображений','Сохранить игру офлайн','Игра и картинки сохранены для работы без интернета','Не удалось сохранить всё офлайн. Оставьте вкладку открытой и попробуйте ещё раз.','★ Изображения предоставлены автором полученного набора и не входят в коллекции PortHub.','Мои наборы','Набор','Подготовьте ZIP и передайте его другу вместе со ссылкой ниже. Получателю нужно загрузить архив в Mosdoku.','Файл сохранён. Отправьте его вместе со ссылкой на игру.'],
-    kk:['Өз жинақтарым және бөлісу','Бір сурет деңгейде мозаика болып ашылады. Топтамада әр пазл келесі кадрды ашады. 1.zip, 2.zip — деңгейлер, ішінде 1.jpg–9.jpg. Жетіспейтін кадрдың орнына алдыңғы қолжетімдісі көрсетіледі.','Жүктеу режимі','Мозаика · әр деңгейге бір сурет','Топтама · деңгейге 9 суретке дейін','Суреттерді таңдау','ZIP жинақтарын жүктеу','Суреттер тек осы браузерде сақталады, PortHub серверіне жіберілмейді. Браузер деректерін тазалау оларды өшіреді. Бастапқы ZIP файлдарын сақтаңыз. ZIP 100 МБ дейін; JPG, PNG, WebP, AVIF.','Өз жинақтарыммен бөлісу','Өз жинақтарымды өшіру','Осы браузерден барлық өз жинақтарыңыз бен суреттерін өшіресіз бе?','Осы суреттерді бөлісуге құқығым бар екенін растаймын және ZIP мұрағатының мазмұнына жауапкершілікті қабылдаймын.','ZIP жүктеп алу','ZIP жіберу','Пайдалану шарттарын оқып шығыңыз','Дайындалуда…','Жинақтар браузерде сақталды','Файл өңделмеді. ZIP пен суреттерді тексеріңіз.','Алдымен өз жинақтарыңызды жүктеңіз','Файлда жарамды суреттер жоқ','Офлайн ойнау үшін сақтау','Ойын мен суреттер интернетсіз ойнауға сақталды','Бәрін офлайн сақтау мүмкін болмады. Бетті ашық ұстап, қайта көріңіз.','★ Суреттер алынған жинақ авторынан берілген және PortHub жинақтарына кірмейді.','Менің жинақтарым','Жинақ','ZIP дайындап, төмендегі сілтемемен бірге досыңызға жіберіңіз. Алушы мұрағатты Mosdoku ойынына жүктейді.','Файл сақталды. Оны ойын сілтемесімен бірге жіберіңіз.'],
-    en:['My packs and sharing','One image per board opens as a mosaic. A sequence reveals the next frame for each piece. 1.zip, 2.zip set the board order; inside, use 1.jpg–9.jpg. Missing frames repeat the previous available image.','Import mode','Mosaic · one photo per board','Sequence · up to 9 photos per board','Choose photos','Import ZIP packs','Photos stay in this browser and are never uploaded to PortHub. Clearing browser data deletes them. Keep your original ZIP files. ZIP up to 100 MB; JPG, PNG, WebP, AVIF.','Share my packs','Delete my packs','Delete all your packs and their images from this browser?','I confirm that I have the right to share these images and accept responsibility for the contents of the ZIP archive.','Download ZIP','Send ZIP','Please read the terms of use','Preparing…','Packs saved in this browser','Could not process the file. Check the ZIP and images.','Import your own packs first','No supported images in this file','Save game for offline play','Game and pictures saved for offline play','Could not save everything offline. Keep this tab open and try again.','★ Images were supplied by the author of this received pack and are outside the PortHub collections.','My packs','Pack','Prepare the ZIP and send it to a friend with the link below. The recipient imports the archive into Mosdoku.','File saved. Send it along with the game link.'],
-    fr:['Mes packs et partage','Une image par grille se dévoile en mosaïque. Une série révèle une image par pièce. 1.zip, 2.zip définissent les niveaux ; à l’intérieur, utilisez 1.jpg–9.jpg. Une image manquante reprend la précédente disponible.','Mode d’importation','Mosaïque · une photo par grille','Série · jusqu’à 9 photos par grille','Choisir des photos','Importer des packs ZIP','Les photos restent dans ce navigateur et ne sont jamais envoyées à PortHub. Effacer les données du navigateur les supprime. Gardez les ZIP d’origine. ZIP de 100 Mo maximum ; JPG, PNG, WebP, AVIF.','Partager mes packs','Supprimer mes packs','Supprimer tous vos packs et leurs images de ce navigateur ?','Je confirme avoir le droit de partager ces images et assumer la responsabilité du contenu de l’archive ZIP.','Télécharger le ZIP','Envoyer le ZIP','Veuillez lire les conditions d’utilisation','Préparation…','Packs enregistrés dans ce navigateur','Fichier illisible. Vérifiez le ZIP et les images.','Importez d’abord vos propres packs','Aucune image compatible dans ce fichier','Enregistrer le jeu hors connexion','Jeu et images enregistrés pour jouer hors connexion','Enregistrement incomplet. Gardez cet onglet ouvert et réessayez.','★ Ces images ont été fournies par l’auteur du pack reçu et sont extérieures aux collections PortHub.','Mes packs','Pack','Préparez le ZIP et envoyez-le avec le lien ci-dessous. Le destinataire importe l’archive dans Mosdoku.','Fichier enregistré. Envoyez-le avec le lien du jeu.']
+    ru:['Свои наборы и обмен','Одна картинка на уровень раскрывается мозаикой. Серия показывает следующий кадр за каждый пазл. ZIP 1.zip, 2.zip задают уровни; внутри — 1.jpg–9.jpg. Пропуски повторяют предыдущий доступный кадр.','Режим загрузки','Мозаика · по фото на уровень','Серия · до 9 фото на уровень','Выбрать фотографии','Загрузить ZIP-наборы','При ZIP-обмене фото остаются в браузере. Приватная ссылка загружает на сервер только зашифрованный набор максимум на трое суток. Очистка данных браузера удалит их. Сохраните исходные ZIP. ZIP до 100 МБ; JPG, PNG, WebP, AVIF.','Поделиться своими наборами','Удалить свои наборы','Удалить все свои наборы и их изображения из этого браузера?','Я подтверждаю, что имею право делиться этими изображениями, и принимаю ответственность за содержимое ZIP-архива.','Скачать ZIP','Отправить ZIP','Пожалуйста, прочитайте условия использования','Подготовка…','Наборы сохранены в браузере','Не удалось обработать файл. Проверьте ZIP и изображения.','Сначала загрузите свои наборы','В файле нет подходящих изображений','Сохранить игру офлайн','Игра и картинки сохранены для работы без интернета','Не удалось сохранить всё офлайн. Оставьте вкладку открытой и попробуйте ещё раз.','★ Изображения предоставлены автором полученного набора и не входят в коллекции PortHub.','Мои наборы','Набор','Подготовьте ZIP и передайте его другу вместе со ссылкой ниже. Получателю нужно загрузить архив в Mosdoku.','Файл сохранён. Отправьте его вместе со ссылкой на игру.'],
+    kk:['Өз жинақтарым және бөлісу','Бір сурет деңгейде мозаика болып ашылады. Топтамада әр пазл келесі кадрды ашады. 1.zip, 2.zip — деңгейлер, ішінде 1.jpg–9.jpg. Жетіспейтін кадрдың орнына алдыңғы қолжетімдісі көрсетіледі.','Жүктеу режимі','Мозаика · әр деңгейге бір сурет','Топтама · деңгейге 9 суретке дейін','Суреттерді таңдау','ZIP жинақтарын жүктеу','ZIP алмасуда суреттер браузерде қалады. Жеке сілтеме серверге тек шифрланған жинақты ең көбі үш тәулікке жүктейді. Браузер деректерін тазалау оларды өшіреді. Бастапқы ZIP файлдарын сақтаңыз. ZIP 100 МБ дейін; JPG, PNG, WebP, AVIF.','Өз жинақтарыммен бөлісу','Өз жинақтарымды өшіру','Осы браузерден барлық өз жинақтарыңыз бен суреттерін өшіресіз бе?','Осы суреттерді бөлісуге құқығым бар екенін растаймын және ZIP мұрағатының мазмұнына жауапкершілікті қабылдаймын.','ZIP жүктеп алу','ZIP жіберу','Пайдалану шарттарын оқып шығыңыз','Дайындалуда…','Жинақтар браузерде сақталды','Файл өңделмеді. ZIP пен суреттерді тексеріңіз.','Алдымен өз жинақтарыңызды жүктеңіз','Файлда жарамды суреттер жоқ','Офлайн ойнау үшін сақтау','Ойын мен суреттер интернетсіз ойнауға сақталды','Бәрін офлайн сақтау мүмкін болмады. Бетті ашық ұстап, қайта көріңіз.','★ Суреттер алынған жинақ авторынан берілген және PortHub жинақтарына кірмейді.','Менің жинақтарым','Жинақ','ZIP дайындап, төмендегі сілтемемен бірге досыңызға жіберіңіз. Алушы мұрағатты Mosdoku ойынына жүктейді.','Файл сақталды. Оны ойын сілтемесімен бірге жіберіңіз.'],
+    en:['My packs and sharing','One image per board opens as a mosaic. A sequence reveals the next frame for each piece. 1.zip, 2.zip set the board order; inside, use 1.jpg–9.jpg. Missing frames repeat the previous available image.','Import mode','Mosaic · one photo per board','Sequence · up to 9 photos per board','Choose photos','Import ZIP packs','ZIP sharing keeps photos in this browser. A private link uploads only an encrypted pack for up to three days. Clearing browser data deletes them. Keep your original ZIP files. ZIP up to 100 MB; JPG, PNG, WebP, AVIF.','Share my packs','Delete my packs','Delete all your packs and their images from this browser?','I confirm that I have the right to share these images and accept responsibility for the contents of the ZIP archive.','Download ZIP','Send ZIP','Please read the terms of use','Preparing…','Packs saved in this browser','Could not process the file. Check the ZIP and images.','Import your own packs first','No supported images in this file','Save game for offline play','Game and pictures saved for offline play','Could not save everything offline. Keep this tab open and try again.','★ Images were supplied by the author of this received pack and are outside the PortHub collections.','My packs','Pack','Prepare the ZIP and send it to a friend with the link below. The recipient imports the archive into Mosdoku.','File saved. Send it along with the game link.'],
+    fr:['Mes packs et partage','Une image par grille se dévoile en mosaïque. Une série révèle une image par pièce. 1.zip, 2.zip définissent les niveaux ; à l’intérieur, utilisez 1.jpg–9.jpg. Une image manquante reprend la précédente disponible.','Mode d’importation','Mosaïque · une photo par grille','Série · jusqu’à 9 photos par grille','Choisir des photos','Importer des packs ZIP','Le partage ZIP garde les photos dans le navigateur. Un lien privé envoie seulement un pack chiffré pour trois jours au maximum. Effacer les données du navigateur les supprime. Gardez les ZIP d’origine. ZIP de 100 Mo maximum ; JPG, PNG, WebP, AVIF.','Partager mes packs','Supprimer mes packs','Supprimer tous vos packs et leurs images de ce navigateur ?','Je confirme avoir le droit de partager ces images et assumer la responsabilité du contenu de l’archive ZIP.','Télécharger le ZIP','Envoyer le ZIP','Veuillez lire les conditions d’utilisation','Préparation…','Packs enregistrés dans ce navigateur','Fichier illisible. Vérifiez le ZIP et les images.','Importez d’abord vos propres packs','Aucune image compatible dans ce fichier','Enregistrer le jeu hors connexion','Jeu et images enregistrés pour jouer hors connexion','Enregistrement incomplet. Gardez cet onglet ouvert et réessayez.','★ Ces images ont été fournies par l’auteur du pack reçu et sont extérieures aux collections PortHub.','Mes packs','Pack','Préparez le ZIP et envoyez-le avec le lien ci-dessous. Le destinataire importe l’archive dans Mosdoku.','Fichier enregistré. Envoyez-le avec le lien du jeu.']
   };
   function localText(){return packCopy[lang];}
   const extraCopy={
-    ru:['Название набора','Отправитель (указан автором)','Сохранить название','Наборы повторяются по кругу: загрузишь три — после третьего снова первый. Прогресс каждого набора сохраняется отдельно. В серии кадры называются 1–9; пропуски заменяет предыдущий кадр, до первого — ближайший доступный. Передай ZIP и ссылку другу: он импортирует ZIP здесь. Фото остаются в базе этого браузера (IndexedDB), а не на сервере. Переименование действует только у тебя. Надеемся, ты не подглядел все картинки в ZIP заранее 😉'],
-    kk:['Жинақ атауы','Жіберуші (автор көрсеткен)','Атауын сақтау','Жинақтар кезекпен қайталанады: үшеуін жүктесең, үшіншіден кейін біріншісі басталады. Әр жинақтың ілгерілеуі бөлек сақталады. Кадрларды 1–9 деп ата; жетіспейтіні алдыңғысымен, біріншіге дейінгісі алғашқы қолжетімдімен толады. ZIP пен сілтемені досыңа жібер: ол ZIP-ті осында импорттайды. Фото серверде емес, осы браузердің IndexedDB базасында қалады. Атау тек сенде өзгереді. ZIP ішіндегі суреттерге алдын ала қарамаған шығарсың 😉'],
-    en:['Pack name','Sender (self-declared)','Save name','Packs repeat in order: import three and the first follows the third. Each pack keeps its own progress. Name sequence frames 1–9; missing frames repeat the previous image, or the earliest available before the first. Send the ZIP and game link to a friend, who imports it here. Photos stay in this browser’s IndexedDB, never on our server. Renaming only changes your local copy. We hope you didn’t peek inside the ZIP first 😉'],
-    fr:['Nom du pack','Expéditeur (nom déclaré)','Enregistrer le nom','Les packs tournent en boucle : après le troisième, le premier revient. Chaque pack garde sa progression. Nommez les images de la série de 1 à 9 ; une image manquante reprend la précédente, ou la première disponible. Envoyez le ZIP et le lien du jeu à un ami, qui l’importe ici. Les photos restent dans la base IndexedDB de ce navigateur, jamais sur notre serveur. Le nouveau nom ne change que votre copie. On espère que tu n’as pas regardé les images du ZIP avant de jouer 😉']
+    ru:['Название набора','Отправитель (указан автором)','Сохранить название','Наборы повторяются по кругу: загрузишь три — после третьего снова первый. Прогресс каждого набора сохраняется отдельно. В серии кадры называются 1–9; пропуски заменяет предыдущий кадр, до первого — ближайший доступный. Передай ZIP и ссылку другу: он импортирует ZIP здесь. Фото сохраняются в IndexedDB. Приватная ссылка передаёт на сервер только зашифрованный архив на срок до трёх суток. Переименование действует только у тебя. Надеемся, ты не подглядел все картинки в ZIP заранее 😉'],
+    kk:['Жинақ атауы','Жіберуші (автор көрсеткен)','Атауын сақтау','Жинақтар кезекпен қайталанады: үшеуін жүктесең, үшіншіден кейін біріншісі басталады. Әр жинақтың ілгерілеуі бөлек сақталады. Кадрларды 1–9 деп ата; жетіспейтіні алдыңғысымен, біріншіге дейінгісі алғашқы қолжетімдімен толады. ZIP пен сілтемені досыңа жібер: ол ZIP-ті осында импорттайды. Фото IndexedDB базасында қалады. Жеке сілтеме серверге шифрланған мұрағатты үш тәулікке дейін жібереді. Атау тек сенде өзгереді. ZIP ішіндегі суреттерге алдын ала қарамаған шығарсың 😉'],
+    en:['Pack name','Sender (self-declared)','Save name','Packs repeat in order: import three and the first follows the third. Each pack keeps its own progress. Name sequence frames 1–9; missing frames repeat the previous image, or the earliest available before the first. Send the ZIP and game link to a friend, who imports it here. Photos stay in IndexedDB. A private link uploads only an encrypted archive for up to three days. Renaming only changes your local copy. We hope you didn’t peek inside the ZIP first 😉'],
+    fr:['Nom du pack','Expéditeur (nom déclaré)','Enregistrer le nom','Les packs tournent en boucle : après le troisième, le premier revient. Chaque pack garde sa progression. Nommez les images de la série de 1 à 9 ; une image manquante reprend la précédente, ou la première disponible. Envoyez le ZIP et le lien du jeu à un ami, qui l’importe ici. Les photos restent dans IndexedDB. Un lien privé ne transmet qu’une archive chiffrée pour trois jours au maximum. Le nouveau nom ne change que votre copie. On espère que tu n’as pas regardé les images du ZIP avant de jouer 😉']
   };
   $('rename-pack').onclick=async()=>{const pack=activePack();if(!pack)return;const updated={...pack,name:$('pack-name').value.trim().slice(0,100)||pack.name,author:$('pack-author').value.trim().slice(0,60)};
     try{const database=await db;await new Promise((resolve,reject)=>{const tx=database.transaction('packs','readwrite');tx.objectStore('packs').put(updated);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});Object.assign(pack,updated);render();}catch{$('status').textContent=text(16);}
@@ -567,7 +557,7 @@ const MOSDOKU_ARCHIVES = (() => {
     $('source-note').textContent=t[23]+(pack?.author?' '+extra[1]+': '+pack.author:'');
     if(pack)$('source').selectedOptions[0].textContent=t[24]+' · '+pack.name+(pack.origin==='shared'?' ★':'');
     $('gift-message').textContent=pack?.beforeMessage||'';$('gift-message').hidden=!pack?.beforeMessage;
-    $('board').inert=state.source==='packs'&&!userPacks.length;renderBuilder();renderAttempts();
+    $('board').inert=state.source==='packs'&&!userPacks.length;renderBuilder();renderAttempts();renderPackList();
   }
   async function loadPacks(){
     const database=await db;
@@ -583,11 +573,10 @@ const MOSDOKU_ARCHIVES = (() => {
     const url=URL.createObjectURL(file),img=new Image();
     try{
       img.src=url;await img.decode();
-      const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
-      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
-      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      const data=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.86));if(!data)throw Error('image-format');
-      return {data,ratio:canvas.width/canvas.height};
+      const header=new Uint8Array(await file.slice(0,32).arrayBuffer());let mime=null;
+      if(header[0]===255&&header[1]===216&&header[2]===255)mime='image/jpeg';else if(header[0]===137&&header[1]===80&&header[2]===78&&header[3]===71)mime='image/png';else if(String.fromCharCode(...header.slice(0,4))==='RIFF'&&String.fromCharCode(...header.slice(8,12))==='WEBP')mime='image/webp';else if(String.fromCharCode(...header.slice(4,8))==='ftyp'&&/avif|avis/.test(String.fromCharCode(...header.slice(8))))mime='image/avif';
+      const thumb=await makeThumbnail(img);if(mime)return {data:new Blob([file],{type:mime}),mime,thumb,ratio:img.naturalWidth/img.naturalHeight};
+      const scale=Math.min(1,4096/Math.max(img.naturalWidth,img.naturalHeight)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const data=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));if(!data)throw Error('image-format');return {data,mime:'image/jpeg',thumb,ratio:canvas.width/canvas.height};
     }finally{URL.revokeObjectURL(url);}
   }
   function numberedFrames(entries){
@@ -618,7 +607,7 @@ const MOSDOKU_ARCHIVES = (() => {
     for(const [name,data] of entries){if(!/\.(jpe?g|png|webp|avif)$/i.test(name))continue;const folder=name.includes('/')?name.slice(0,name.lastIndexOf('/')):'';if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push({name,data});}
     return [...groups].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([folder,images])=>({name:folder||file.name.replace(/\.zip$/i,''),mode:images.length===1?'mosaic':'sequence',origin:'local',frames:numberedFrames(images)}));
   }
-  async function importFiles(files,zipped,preset=null){
+  async function importFiles(files,zipped,preset=null,delivery=null){
     if(importing||(!files.length&&!preset))return false;
     importing=true;let imported=false;render();$('status').textContent=localText()[15];
     try{
@@ -639,17 +628,20 @@ const MOSDOKU_ARCHIVES = (() => {
             // ZIP manifest frames may repeat the same entry by name.
             const duplicate=[...ids].find(([entry])=>entry.name===frame.name);
             if(duplicate)ids.set(frame,duplicate[1]);
-            else{const id=crypto.randomUUID(),blob=frame.data instanceof Blob?frame.data:new Blob([frame.data]);if(frame.encrypted){const secured={...frame.encrypted,data:blob};const checked=await preparePhoto((await openPhoto(secured)).data);photos.set(id,{...secured,ratio:checked.ratio});}else photos.set(id,await sealPhoto(await preparePhoto(blob),puzzle));ids.set(frame,id);}
+            else{const id=crypto.randomUUID(),blob=frame.data instanceof Blob?frame.data:new Blob([frame.data]);if(frame.encrypted){const secured={...frame.encrypted,data:blob};const checked=await preparePhoto((await openPhoto(secured)).data);photos.set(id,await encryptThumbnail({...secured,ratio:checked.ratio,mime:checked.mime},checked.thumb));}else photos.set(id,await sealPhoto(frame.prepared||await preparePhoto(blob),puzzle));ids.set(frame,id);}
           }
           frames.push(ids.get(frame));
         }
         let encryptedMessage=incomingPack.encryptedMessage||null;if(encryptedMessage)await openMessage(encryptedMessage);else if(incomingPack.afterMessage)encryptedMessage=await sealMessage(incomingPack.afterMessage,puzzle);
-        packs.push({id:crypto.randomUUID(),name:incomingPack.name,beforeMessage:String(incomingPack.beforeMessage||'').slice(0,500),encryptedMessage,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:order++,puzzle,playMode:incomingPack.playMode==='hardcore'?'hardcore':incomingPack.playMode==='lives'?'lives':state.mode,reveal:incomingPack.reveal==='complete'?'complete':'progressive',retention:incomingPack.retention==='view30'?'view30':'keep',attemptLimit:attemptLimit(incomingPack.attemptLimit),transferId:incomingPack.transferId||crypto.randomUUID(),blocks:validBlocks(incomingPack.blocks),revealOrder:validOrder(incomingPack.revealOrder)});
+        const previous=incomingPack.replaceId?userPacks.find(pack=>pack.id===incomingPack.replaceId):null;if(incomingPack.replaceId&&!ownPack(previous))throw Error('not_owner');
+        packs.push({id:previous?.id||crypto.randomUUID(),name:incomingPack.name,beforeMessage:String(incomingPack.beforeMessage||'').slice(0,500),encryptedMessage,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:previous?.order??order++,puzzle,cloud:delivery?{...delivery,solved:false}:null,playMode:incomingPack.playMode==='hardcore'?'hardcore':incomingPack.playMode==='lives'?'lives':state.mode,reveal:incomingPack.reveal==='complete'?'complete':'progressive',retention:incomingPack.retention==='view30'?'view30':'keep',attemptLimit:attemptLimit(incomingPack.attemptLimit),transferId:incomingPack.transferId||crypto.randomUUID(),blocks:validBlocks(incomingPack.blocks),revealOrder:validOrder(incomingPack.revealOrder)});
       }
+      const replacingIds=new Set(packs.filter(pack=>userPacks.some(old=>old.id===pack.id)).map(pack=>pack.id));
+      const oldPhotoIds=new Set(userPacks.filter(pack=>replacingIds.has(pack.id)).flatMap(pack=>pack.frames)),otherRefs=new Set(userPacks.filter(pack=>!replacingIds.has(pack.id)).flatMap(pack=>pack.frames));const discard=[...oldPhotoIds].filter(id=>!state.collected.includes(id)&&!otherRefs.has(id));
       const database=await db;
-      await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');for(const [id,photo] of photos)tx.objectStore('photos').put(photo,id);for(const pack of packs)tx.objectStore('packs').put(pack);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
+      await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');for(const id of discard)tx.objectStore('photos').delete(id);for(const [id,photo] of photos)tx.objectStore('photos').put(photo,id);for(const pack of packs)tx.objectStore('packs').put(pack);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
       saveRun();if(Number.isInteger(incoming[0].puzzle)){state.level=packs[0].puzzle;state.legacy=false;}state.mode=packs[0].playMode;
-      userPacks.push(...packs);state.packStart=state.level-userPacks.length+packs.length;state.source='packs';state.cats=[];state.marks=[];stopClock();state.errors=0;state.wrongCells=[];state.elapsedMs=0;state.started=false;state.timed=true;state.photo=packs[0].frames[0];save();imported=true;
+      userPacks=userPacks.filter(pack=>!replacingIds.has(pack.id)).concat(packs).sort((a,b)=>a.order-b.order);for(const run of Object.keys(state.runs))if([...replacingIds].some(id=>run.startsWith('pack:'+id+':')))delete state.runs[run];state.packStart=state.level-userPacks.indexOf(packs[0]);state.source='packs';state.cats=[];state.marks=[];stopClock();state.errors=0;state.wrongCells=[];state.elapsedMs=0;state.started=false;state.timed=true;state.photo=packs[0].frames[0];save();imported=true;
       navigator.storage?.persist?.().catch(()=>{});$('status').textContent=localText()[16];
     }catch(error){console.error('Mosdoku import:',error.name,error.message);$('status').textContent=localText()[17];}
     finally{importing=false;render();$('photo').value='';$('archives').value='';}
@@ -664,7 +656,7 @@ const MOSDOKU_ARCHIVES = (() => {
       await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');tx.objectStore('photos').clear();tx.objectStore('packs').clear();tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
       for(const id of ids){const photo=await photoCache.get(id);if(photo?.data?.startsWith?.('blob:'))URL.revokeObjectURL(photo.data);photoCache.delete(id);}
       state.collected=state.collected.filter(id=>!ids.has(id));if(ids.has(state.photo))state.photo=null;
-      userPacks=[];if(state.source==='packs'){state.source='gallery';state.cats=[];state.marks=[];}preparedExport=null;save();render();
+      userPacks=[];if(state.source==='packs'){state.source='gallery';state.cats=[];state.marks=[];}preparedExport=null;state.rewardHistory=Object.fromEntries(Object.entries(state.rewardHistory).filter(([id])=>state.collected.includes(id)));save();render();
     }catch{$('status').textContent=localText()[17];}
   };
   let exportLink='';
@@ -672,7 +664,7 @@ const MOSDOKU_ARCHIVES = (() => {
   async function exportPackSelection(selection){
     if(!selection.length)return;
     const url=new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/');if(selection.length===1){url.searchParams.set('level',selection[0].puzzle+1);url.searchParams.set('mode',selection[0].playMode||state.mode);}exportLink=url.href;
-    await show('export');$('dialog-title').textContent=localText()[8];$('dialog-info').textContent=localText()[15];$('export-consent').checked=false;preparedExport=null;
+    await show('export');$('dialog-title').textContent=localText()[8];$('dialog-info').textContent=localText()[15];$('export-consent').checked=false;preparedExport=null;prepareCloudExport(selection);
     $('download-packs').disabled=$('share-packs').disabled=true;$('game-link').value=gameLink();
     try{
       const entries=[],levels=[],sharedIds=new Map(),images={};
@@ -682,7 +674,7 @@ const MOSDOKU_ARCHIVES = (() => {
           if(!sharedIds.has(id)){
             let photo=await photoStore('get',id);if(!photo)throw Error('missing-photo');if(!photo.cryptoVersion){const plain=photo.data instanceof Blob?photo:await preparePhoto(await (await fetch(photo.data)).blob());photo=await sealPhoto(plain,pack.puzzle);}
             const bytes=photo.data instanceof Blob?new Uint8Array(await photo.data.arrayBuffer()):new Uint8Array(await (await fetch(photo.data)).arrayBuffer());
-            const name=(levels.length+1)+'/'+(frames.length+1)+'.bin';sharedIds.set(id,name);entries.push({name,data:bytes});images[name]={cryptoVersion:photo.cryptoVersion,puzzle:photo.puzzle,salt:photo.salt,iv:photo.iv,ratio:photo.ratio};
+            const name=(levels.length+1)+'/'+(frames.length+1)+'.bin';sharedIds.set(id,name);entries.push({name,data:bytes});images[name]={cryptoVersion:photo.cryptoVersion,puzzle:photo.puzzle,salt:photo.salt,iv:photo.iv,ratio:photo.ratio,mime:photo.mime||'image/jpeg'};
           }
           frames.push(sharedIds.get(id));
         }
@@ -695,7 +687,7 @@ const MOSDOKU_ARCHIVES = (() => {
   };
   $('export-packs').onclick=()=>exportPackSelection(userPacks);
   $('export-current').onclick=()=>exportPackSelection(activePack()?[activePack()]:[]);
-  function exportConsent(){const disabled=!preparedExport||!$('export-consent').checked;$('download-packs').disabled=$('share-packs').disabled=disabled;}
+  function exportConsent(){const disabled=!preparedExport||!$('export-consent').checked;$('download-packs').disabled=$('share-packs').disabled=disabled;cloudRenderExport();}
   $('export-consent').onchange=exportConsent;
   function downloadPacks(){if(!preparedExport||!$('export-consent').checked)return;const url=URL.createObjectURL(preparedExport),a=document.createElement('a');a.href=url;a.download=preparedExport.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('dialog-info').textContent=localText()[27];}
   $('download-packs').onclick=downloadPacks;
@@ -715,6 +707,7 @@ const MOSDOKU_ARCHIVES = (() => {
     finally{$('offline').disabled=false;}
   };
   function completeBoard(){
+    completeCloudPack(activePack());
     window.ptTrack?.('level_complete',{game:'mosdoku',level:state.level+1,mode:state.mode,errors:state.errors,elapsed_ms:Math.round(state.elapsedMs)});
     if(state.legacy)return;
     const level=(activePack()?.puzzle??state.level)+1;
@@ -739,7 +732,7 @@ const MOSDOKU_ARCHIVES = (() => {
       const labels={ru:['Прошли: ',' · без ошибок: '],kk:['Өткендер: ',' · қатесіз: '],en:['Completed: ',' · without mistakes: '],fr:['Terminées : ',' · sans erreur : ']};$('stats').textContent=labels[lang][0]+result.players+labels[lang][1]+result.perfect+(result.bestMs?' · '+timeCopy[lang][3]+formatTime(result.bestMs):'');$('stats').title=({ru:'Уникальные игроки, вошедшие в аккаунт. Повторные прохождения не увеличивают счётчик.',kk:'Аккаунтқа кірген бірегей ойыншылар. Қайта өту санды көбейтпейді.',en:'Unique signed-in players. Repeat completions do not increase the count.',fr:'Joueurs connectés uniques. Rejouer ne fait pas augmenter le compteur.'})[lang];
     }catch{$('stats').textContent='';}
   }
-  // Included inside the single game bundle; local files never leave the browser.
+  // Included inside the single game bundle; local editing and explicit encrypted delivery are separate.
 const builderCopy={
  ru:['Создать набор без ZIP','Название коллекции','Отправитель (необязательно)','Номер поля','Режим игры','Картинки','Открытие награды','Постепенно','Только за решение','Добавить фото','Сохранить набор','Порядок блоков: на открытом фото нажимай клетки по очереди. Повторный тап убирает номер. Остальные блоки откроются последними.','Сбросить номера','Выберите порядок: два быстрых нажатия на фото ставят следующий номер, повторные два убирают его. Выбирайте фото по порядку. Можно пользоваться стрелками миниатюр.','Личный сюрприз за решение: создайте мозаику из одного фото или серию до девяти кадров. Хотите, чтобы друг помучился ради подарка? Выберите поле посложнее и хардкор 😉','Фото защищены от простого просмотра базы и ZIP. Это не защита от программиста, скриншота или сохранения уже открытой картинки.','Поделиться этим набором','Сначала реши поле — потом откроется награда.','Получатель','Можно сохранить','Просмотр 30 секунд','После открытия награды она удаляется из хранилища игры через 30 секунд. Исходный ZIP, скриншоты и сторонние копии не удаляются.','Назначить номер','Убрать номер','Фото: ','Подготовка фото…','Не удалось подготовить фото. Выберите до 9 изображений.','Набор создан. Можно играть или поделиться им.','Срок просмотра: ','Награда удалена из хранилища этой игры.'],
  kk:['ZIP-сіз жинақ жасау','Жинақ атауы','Жіберуші (міндетті емес)','Алаң нөмірі','Ойын режимі','Суреттер','Сыйлықты ашу','Біртіндеп','Тек шешкеннен кейін','Фото қосу','Жинақты сақтау','Бөліктер реті: ашық фотода ұяшықтарды кезекпен бас. Қайта басу нөмірді өшіреді. Қалған бөліктер соңында ашылады.','Нөмірлерді тазалау','Ретті таңдаңыз: фотоны екі рет жылдам басу келесі нөмірді қояды, тағы екі рет басу өшіреді. Фотоларды ретімен таңдаңыз. Миниатюра жебелерін де қолдануға болады.','Шешім үшін жеке тосынсый: бір фотодан мозаика немесе тоғыз кадрға дейін топтама жасаңыз. Досыңыз сыйлық үшін біраз ойлансын десеңіз, қиынырақ алаң мен хардкорды таңдаңыз 😉','Фото база мен ZIP-ті жай ашып қараудан қорғалған. Бұл бағдарламашыдан, скриншоттан не ашылған суретті сақтаудан қорғамайды.','Осы жинақпен бөлісу','Алдымен алаңды шеш — содан кейін сыйлық ашылады.','Алушы','Сақтауға болады','30 секунд қарау','Сыйлық ашылғаннан кейін 30 секундтан соң ойын қоймасынан өшеді. Бастапқы ZIP, скриншоттар мен өзге көшірмелер өшпейді.','Нөмір қою','Нөмірді өшіру','Фото: ','Фото дайындалуда…','Фото дайындалмады. 9 суретке дейін таңдаңыз.','Жинақ жасалды. Ойнауға не бөлісуге болады.','Қарау уақыты: ','Сыйлық осы ойынның қоймасынан өшірілді.'],
@@ -752,7 +745,7 @@ const useCases={
  'Подарок за решение. Изображением может быть сертификат магазина или SPA, приглашение, подсказка о месте встречи или картинка с подарком. Всё, что видно на сертификате после открытия, получатель сможет сохранить и использовать: учитывайте это перед отправкой.',
  'Два способа загрузки. Импортируйте готовый ZIP либо откройте конструктор на телефоне. Укажите название, поле и режим: три жизни или хардкор. Одно фото становится мозаикой; до девяти фото — серией. Для нескольких мозаик каждое фото создаёт отдельный набор на последовательном поле.',
  'Настройте интригу. Постепенное открытие даёт часть мозаики или следующий кадр за каждый пазл. В режиме «Только за решение» награда появится после девятого пазла. На открытом фото нумеруйте блоки тапами. В серии два быстрых нажатия на крупную фотографию назначают следующий номер; ещё два убирают его. Остальные фото и блоки добавятся в конец.',
- 'Сохраните и отправьте. После сохранения выбирайте «Поделиться этим набором»: игра подготовит ZIP и ссылку с полем и режимом. Отправьте оба файла/ссылку другу. Он открывает игру и импортирует ZIP. Фотографии остаются в браузерах участников, не на сервере PortHub.',
+ 'Сохраните и отправьте. После сохранения выбирайте «Поделиться этим набором»: игра подготовит ZIP и ссылку с полем и режимом. Отправьте оба файла/ссылку другу. Он открывает игру и импортирует ZIP. При ZIP-обмене фотографии остаются в браузерах участников. Приватная ссылка хранит на сервере только зашифрованный архив.',
  'Настройки получателя. «Можно сохранить» оставляет набор в браузере. «Просмотр 30 секунд» скрывает всю награду до решения, затем запускает таймер и удаляет полученную копию из хранилища игры. Закрытие картинки не останавливает время. После перезапуска игра проверит срок и удалит просроченную копию. Исходный ZIP и копии вне игры остаются.',
  'После загрузки набора человек с техническими знаниями сможет разобраться в механике и расшифровать исходные данные. Обычному пользователю зашифрованные файлы не дадут просто открыть картинки из ZIP или хранилища браузера. Это препятствие любопытству, а не гарантия секретности. Можно изменить клиентский код, подставить состояние «решено» и обойти ограничения. По одной публичной ссылке на игру получить чужую коллекцию нельзя: нужен сам файл набора. Это обычный сайт: сделать скриншот можно за несколько секунд. Шифрование и удаление внутри игры не мешают получателю сохранить копию. Не отправляйте фото, документы и другие данные человеку, которому вы не доверяете. Не передавайте пароли, платёжные данные или другие секреты как игровую награду.',
  'Видео — будущая возможность. Планируется один ролик-подарок в конце или открытие заданных автором временных отрезков. Сейчас конструктор работает только с фотографиями.'
@@ -762,7 +755,7 @@ const useCases={
  'Шешім үшін сыйлық. Суретте дүкен не SPA сертификаты, шақыру, кездесуге ишара немесе сыйлық болуы мүмкін. Ашылған сертификаттағы деректерді алушы сақтап, пайдалана алатынын ескеріңіз.',
  'Екі жүктеу тәсілі. Дайын ZIP импорттаңыз немесе телефоннан конструкторды ашыңыз. Атау, алаң және үш өмір не хардкор режимін таңдаңыз. Бір фото — мозаика, тоғызға дейін фото — топтама. Бірнеше мозаикада әр фото кезекті алаңға жеке жинақ болады.',
  'Қызығын сақтаңыз. Біртіндеп ашу әр пазлға мозаика бөлігін не келесі кадрды береді. «Тек шешкеннен кейін» режимінде сыйлық тоғызыншы пазлдан соң көрінеді. Ашық фотода бөліктерді басып нөмірлеңіз. Топтамада үлкен фотоны екі рет жылдам басу келесі нөмірді қояды, тағы екі басу өшіреді. Қалғаны соңына қосылады.',
- 'Сақтап, жіберіңіз. «Осы жинақпен бөлісу» ZIP пен алаң/режім сілтемесін дайындайды. Екеуін де досыңызға жіберіңіз; ол ойында ZIP-ті импорттайды. Фото PortHub серверінде емес, қатысушылар браузерінде қалады.',
+ 'Сақтап, жіберіңіз. «Осы жинақпен бөлісу» ZIP пен алаң/режім сілтемесін дайындайды. Екеуін де досыңызға жіберіңіз; ол ойында ZIP-ті импорттайды. ZIP алмасуда фото қатысушылар браузерінде қалады. Жеке сілтеме серверде тек шифрланған мұрағатты сақтайды.',
  'Алушы баптаулары. «Сақтауға болады» жинақты браузерде қалдырады. «30 секунд қарау» сыйлықты шешімге дейін жасырады; ашылған соң таймер басталып, ойын қоймасындағы алынған көшірме өшеді. Суретті жабу таймерді тоқтатпайды. Қайта ашқанда мерзімі өткен көшірме жойылады. Бастапқы ZIP пен ойыннан тыс көшірмелер қалады.',
  'Жинақты жүктегеннен кейін техникалық білімі бар адам тетігін зерттеп, бастапқы деректерді аша алады. Шифрланған файлдар қарапайым пайдаланушыға ZIP не браузер қоймасынан суреттерді жай аша салуға мүмкіндік бермейді. Бұл қызығушылыққа кедергі, құпиялық кепілдігі емес. Клиент кодын өзгертіп, «шешілді» күйін қолдан қойып, шектеулерді айналып өтуге болады. Ойынның ашық сілтемесі бөтен жинақты бермейді: жинақ файлының өзі қажет. Бұл жай сайт: бірнеше секундта скриншот жасауға болады. Шифрлау мен ойын ішіндегі өшіру алушыға көшірме сақтауға кедергі емес. Сенбейтін адамға фото, құжат пен басқа дерек жібермеңіз. Құпиясөздер мен төлем деректерін сыйлық ретінде бермеңіз.',
  'Видео — болашақ мүмкіндік. Соңында бір сыйлық-ролик немесе автор белгілеген уақыт бөліктерін ашу жоспарланған. Қазір тек фотолар қолданылады.'
@@ -772,7 +765,7 @@ const useCases={
  'A gift earned by solving. Use an image of a shop or spa voucher, an invitation, a clue to a meeting place or a gift picture. Once revealed, a voucher and its details can be saved and used by the recipient; consider that before sending.',
  'Two ways to import. Load a ZIP or open the builder on your phone. Choose a collection name, board and three lives or hardcore. One photo becomes a mosaic; up to nine become a sequence. Multiple mosaic photos create separate packs on consecutive boards.',
  'Build the surprise. Gradual reveal opens a tile or the next picture for each piece. Solve-first hides the reward until all nine pieces are found. Tap tiles on the visible photo to number them. In a sequence, double-tap the large photo to assign the next number, and double-tap again to remove it. Unnumbered items are added last.',
- 'Save and send. Share this pack prepares a ZIP and a link with the board and mode. Send both to your friend, who imports the ZIP in the game. Photos stay in participants’ browsers, never on the PortHub server.',
+ 'Save and send. Share this pack prepares a ZIP and a link with the board and mode. Send both to your friend, who imports the ZIP in the game. ZIP sharing keeps photos in participants’ browsers. Private links store only an encrypted archive on the server.',
  'Recipient settings. May keep leaves the pack in the browser. View for 30 seconds hides the entire reward until solved, then starts a timer and deletes the received copy from the game’s storage. Closing the picture does not pause the timer. On reopening, expired copies are removed. The original ZIP and copies outside the game remain.',
  'After importing a pack, a technically skilled person can inspect the mechanism and decrypt the original data. Encrypted files prevent an ordinary user simply opening pictures from the ZIP or browser storage. This discourages casual peeking; it does not guarantee secrecy. A person can modify client code, substitute a solved state and bypass restrictions. The public game link alone cannot retrieve someone else’s collection: the pack file itself is required. This is an ordinary website: a screenshot takes just seconds. Encryption and deletion inside the game do not stop the recipient saving a copy. Do not send photos, documents or other data to someone you do not trust. Never use passwords or payment details as a reward.',
  'Video is planned. A final gift video or creator-defined time segments may be added later. The builder currently supports photos only.'
@@ -782,7 +775,7 @@ const useCases={
  'Un cadeau à gagner. Utilisez la photo d’un bon de magasin ou de SPA, une invitation, un indice de rendez-vous ou un cadeau. Après révélation, le destinataire peut conserver et utiliser les informations du bon : pensez-y avant l’envoi.',
  'Deux méthodes d’importation. Importez un ZIP ou ouvrez le constructeur sur téléphone. Choisissez un nom, une grille et trois vies ou hardcore. Une photo devient une mosaïque ; jusqu’à neuf forment une série. Plusieurs mosaïques créent des packs distincts sur des grilles consécutives.',
  'Préparez la surprise. L’ouverture progressive dévoile une case ou la photo suivante par pièce trouvée. L’autre mode cache la récompense jusqu’aux neuf pièces. Touchez les cases de la photo visible pour les numéroter. Dans une série, deux appuis rapides sur la grande photo ajoutent le prochain numéro ; deux autres le retirent. Les éléments non numérotés viennent en dernier.',
- 'Enregistrez et envoyez. Partager ce pack prépare un ZIP et un lien avec la grille et le mode. Envoyez les deux à votre ami, qui importe le ZIP dans le jeu. Les photos restent dans les navigateurs des participants, jamais sur le serveur PortHub.',
+ 'Enregistrez et envoyez. Partager ce pack prépare un ZIP et un lien avec la grille et le mode. Envoyez les deux à votre ami, qui importe le ZIP dans le jeu. Le partage ZIP conserve les photos dans les navigateurs. Les liens privés ne stockent qu’une archive chiffrée sur le serveur.',
  'Réglages du destinataire. Peut conserver garde le pack dans le navigateur. Voir pendant 30 secondes cache toute la récompense avant la résolution, puis lance un compte à rebours et efface la copie reçue du stockage du jeu. Fermer l’image ne suspend pas le délai. À la réouverture, les copies expirées sont supprimées. Le ZIP original et les copies externes restent.',
  'Après importation, une personne ayant des connaissances techniques peut étudier le mécanisme et déchiffrer les données originales. Les fichiers chiffrés empêchent une simple ouverture des images depuis le ZIP ou le stockage du navigateur. Cela décourage la curiosité, sans garantir le secret. On peut modifier le code client, simuler un état résolu et contourner les limites. Le lien public du jeu ne permet pas de récupérer une collection : son fichier est nécessaire. C’est un simple site : une capture d’écran ne prend que quelques secondes. Le chiffrement et la suppression dans le jeu n’empêchent pas de conserver une copie. N’envoyez ni photos, ni documents, ni autres données à quelqu’un en qui vous n’avez pas confiance. N’utilisez jamais des mots de passe ou données de paiement comme récompense.',
  'La vidéo est prévue pour plus tard : un film-cadeau final ou des segments temporels définis par l’auteur. Le constructeur accepte actuellement uniquement les photos.'
@@ -799,7 +792,9 @@ for(const language of ['ru','kk','en','fr'])useCases[language][1].splice(6,0,({r
 const bc=()=>builderCopy[lang];
 
 let draftPhotos=[],draftOrder=[],tileOrder=[],focusIndex=0,builderBusy=false,focusTap=0,viewTimer;
-const validOrder=value=>Array.isArray(value)&&value.length===9&&new Set(value).size===9&&value.every(n=>Number.isInteger(n)&&n>=0&&n<9)?value:Array.from({length:9},(_,i)=>i);
+const DEFAULT_REVEAL_ORDER=[6,7,8,0,2,3,5,1,4];
+let customTileOrder=false;
+const validOrder=value=>Array.isArray(value)&&value.length===9&&new Set(value).size===9&&value.every(n=>Number.isInteger(n)&&n>=0&&n<9)?value:[...DEFAULT_REVEAL_ORDER];
 const stickerIds=['smile','heart','star','gift'];
 const defaultBlocks=()=>Array.from({length:9},(_,i)=>({x:(i%3)/3,y:Math.floor(i/3)/3,w:1/3,h:1/3,shape:'rect',sticker:'smile'}));
 function validBlocks(value){if(!Array.isArray(value)||value.length!==9)return defaultBlocks();return value.map((block,index)=>{const fallback=defaultBlocks()[index];if(!block||!['x','y','w','h'].every(k=>Number.isFinite(block[k])))return fallback;const w=Math.min(1,Math.max(.06,block.w)),h=Math.min(1,Math.max(.06,block.h));return {x:Math.max(0,Math.min(1-w,block.x)),y:Math.max(0,Math.min(1-h,block.y)),w,h,shape:['rect','circle','sticker'].includes(block.shape)?block.shape:'rect',sticker:stickerIds.includes(block.sticker)?block.sticker:'smile'};});}
@@ -815,11 +810,12 @@ async function rewardKey(photo){
  return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',material),'AES-GCM',false,['encrypt','decrypt']);
 }
 async function sealPhoto(photo,puzzle){
- const metadata={cryptoVersion:1,puzzle,salt:[...crypto.getRandomValues(new Uint8Array(16))],iv:[...crypto.getRandomValues(new Uint8Array(12))],ratio:photo.ratio};
+ const metadata={cryptoVersion:1,puzzle,salt:[...crypto.getRandomValues(new Uint8Array(16))],iv:[...crypto.getRandomValues(new Uint8Array(12))],ratio:photo.ratio,mime:photo.mime||photo.data.type||'image/jpeg'};
  const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv:new Uint8Array(metadata.iv)},await rewardKey(metadata),await photo.data.arrayBuffer());
- return {...metadata,data:new Blob([encrypted],{type:'application/octet-stream'})};
+ return encryptThumbnail({...metadata,data:new Blob([encrypted],{type:'application/octet-stream'})},photo.thumb);
 }
-async function openPhoto(photo){if(!photo.cryptoVersion)return photo;const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(photo.iv)},await rewardKey(photo),await photo.data.arrayBuffer());return {data:new Blob([data],{type:'image/jpeg'}),ratio:photo.ratio};}
+async function openPhoto(photo,thumb=false){if(!photo.cryptoVersion)return photo;const useThumb=thumb&&photo.thumbData&&photo.thumbIv;const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(useThumb?photo.thumbIv:photo.iv)},await rewardKey(photo),await(useThumb?photo.thumbData:photo.data).arrayBuffer());return {data:new Blob([data],{type:useThumb?'image/webp':['image/jpeg','image/png','image/webp','image/avif'].includes(photo.mime)?photo.mime:'image/jpeg'}),ratio:photo.ratio};}
+async function encryptThumbnail(photo,thumb){if(!thumb||!photo.cryptoVersion)return photo;const thumbIv=[...crypto.getRandomValues(new Uint8Array(12))];const data=await crypto.subtle.encrypt({name:'AES-GCM',iv:new Uint8Array(thumbIv)},await rewardKey(photo),await thumb.arrayBuffer());return {...photo,thumbIv,thumbData:new Blob([data],{type:'application/octet-stream'})};}
 function orderedDraft(){return [...draftOrder.map(id=>draftPhotos.find(p=>p.id===id)).filter(Boolean),...draftPhotos.filter(p=>!draftOrder.includes(p.id))];}
 function renderBuilder(){
  const t=bc();for(const [id,index] of Object.entries({'builder-heading':0,'builder-name-label':1,'builder-author-label':2,'builder-level-label':3,'builder-play-label':4,'builder-mode-label':5,'builder-reveal-label':6,'builder-add-label':9,'builder-save':10,'builder-order-help':11,'builder-reset':12,'builder-help':14,'builder-retention-label':18}))$(id).textContent=t[index];
@@ -832,14 +828,16 @@ function renderBuilder(){
   for(const [label,delta] of [['↑',-1],['↓',1],['×',0]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.ariaLabel=label+' '+(index+1);button.disabled=builderBusy||(delta<0&&orderedDraft().indexOf(photo)===0)||(delta>0&&orderedDraft().indexOf(photo)===draftPhotos.length-1);button.onclick=()=>{if(!delta){URL.revokeObjectURL(photo.url);draftPhotos.splice(index,1);draftOrder=draftOrder.filter(id=>id!==photo.id);}else{const ordered=orderedDraft(),at=ordered.indexOf(photo),target=at+delta;if(target<0||target>=ordered.length)return;[ordered[at],ordered[target]]=[ordered[target],ordered[at]];draftPhotos=ordered;draftOrder=ordered.map(p=>p.id);}focusIndex=Math.max(0,Math.min(focusIndex,draftPhotos.length-1));renderBuilder();};actions.append(button);}
   li.append(img,badge,actions);$('builder-thumbs').append(li);
  });
+ $('builder-save').textContent=editingPackId?hc()[11]:t[10];$('builder-cancel-edit').hidden=!editingPackId;
  $('builder-focus').hidden=!draftPhotos.length;if(!draftPhotos.length){$('builder-focus-image').removeAttribute('src');$('builder-image').removeAttribute('src');}
  const focused=draftPhotos[focusIndex];if(focused){$('builder-focus-image').src=focused.url;$('builder-focus-image').alt=bc()[24]+(focusIndex+1);$('builder-number').textContent=draftOrder.includes(focused.id)?t[23]+' '+(draftOrder.indexOf(focused.id)+1):t[22]+' '+(draftOrder.length+1);}
  $('builder-order').hidden=!draftPhotos.length||$('builder-mode').value!=='mosaic'||$('builder-reveal').value!=='progressive';
  if(draftPhotos.length)$('builder-image').src=draftPhotos[0].url;
  const labels=layoutCopy[lang];$('builder-layout-label').textContent=labels[0];$('builder-layout').options[0].textContent=labels[1];$('builder-layout').options[1].textContent=labels[2];$('builder-shape-label').textContent=labels[3];['rect','circle','sticker'].forEach((_,i)=>$('builder-shape').options[i].textContent=labels[4+i]);$('builder-drag-help').textContent=labels[7];$('builder-reset-layout').textContent=labels[8];
+ $('builder-preset').textContent=({ru:'Стандартный порядок: центр последним',kk:'Қалыпты рет: ортасы соңында',en:'Default order: centre last',fr:'Ordre par défaut : centre en dernier'})[lang];
  const free=$('builder-layout').value==='free';$('builder-free-tools').hidden=!free;$('builder-shape').value=draftBlocks[selectedBlock].shape;$('builder-sticker').value=draftBlocks[selectedBlock].sticker;$('builder-sticker').hidden=draftBlocks[selectedBlock].shape!=='sticker';
- $('builder-grid').replaceChildren();for(let i=0;i<9;i++){const button=document.createElement('button');button.type='button';button.dataset.block=i;const at=tileOrder.indexOf(i),number=document.createElement('span');number.className='block-number';number.textContent=at<0?'•':String(at+1);button.append(number);button.ariaLabel=(i+1)+' · '+number.textContent;button.classList.toggle('chosen',i===selectedBlock);styleBlock(button,draftBlocks[i],true);if(free){const handle=document.createElement('span');handle.className='block-handle';handle.textContent='↘';button.append(handle);}
- button.onclick=event=>{if(event.detail===0){selectedBlock=i;tileOrder=tileOrder.includes(i)?tileOrder.filter(n=>n!==i):[...tileOrder,i];renderBuilder();}};$('builder-grid').append(button);}
+ $('builder-grid').replaceChildren();for(let i=0;i<9;i++){const button=document.createElement('button');button.type='button';button.dataset.block=i;const displayOrder=tileOrder.length||customTileOrder?tileOrder:DEFAULT_REVEAL_ORDER,at=displayOrder.indexOf(i),number=document.createElement('span');number.className='block-number';number.textContent=at<0?'•':String(at+1);button.append(number);button.ariaLabel=(i+1)+' · '+number.textContent;button.classList.toggle('chosen',i===selectedBlock);styleBlock(button,draftBlocks[i],true);if(free){const handle=document.createElement('span');handle.className='block-handle';handle.textContent='↘';button.append(handle);}
+ button.onclick=event=>{if(event.detail===0){selectedBlock=i;customTileOrder=true;tileOrder=tileOrder.includes(i)?tileOrder.filter(n=>n!==i):[...tileOrder,i];renderBuilder();}};$('builder-grid').append(button);}
 
 }
 $('builder').addEventListener('toggle',()=>{if($('builder').open&&!draftPhotos.length){$('builder-level').value=(activePack()?.puzzle??state.level)+1;$('builder-play').value=state.mode;}renderBuilder();});
@@ -849,10 +847,10 @@ $('builder-layout').onchange=()=>{if($('builder-layout').value==='grid')draftBlo
 $('builder-shape').onchange=()=>{const block=draftBlocks[selectedBlock];block.shape=$('builder-shape').value;if(block.shape==='circle'){const ratio=$('builder-image').naturalWidth/$('builder-image').naturalHeight||9/16;block.w=Math.min(block.w,(1-block.y)/ratio);block.h=block.w*ratio;}renderBuilder();};$('builder-sticker').onchange=()=>{draftBlocks[selectedBlock].sticker=$('builder-sticker').value;renderBuilder();};$('builder-reset-layout').onclick=()=>{draftBlocks=defaultBlocks();$('builder-layout').value='grid';tileOrder=[];renderBuilder();};
 $('builder-grid').onpointerdown=event=>{if(!event.isPrimary||event.button!==0||blockDrag)return;const target=event.target.closest('button[data-block]');if(!target)return;event.preventDefault();const index=Number(target.dataset.block),bounds=$('builder-grid').getBoundingClientRect();selectedBlock=index;blockDrag={id:event.pointerId,index,rect:{...draftBlocks[index]},x:event.clientX,y:event.clientY,bounds,resize:!!event.target.closest('.block-handle'),moved:false,free:$('builder-layout').value==='free'};$('builder-grid').setPointerCapture(event.pointerId);};
 $('builder-grid').onpointermove=event=>{if(!blockDrag||blockDrag.id!==event.pointerId||!blockDrag.free)return;const dx=(event.clientX-blockDrag.x)/blockDrag.bounds.width,dy=(event.clientY-blockDrag.y)/blockDrag.bounds.height;if(Math.hypot(event.clientX-blockDrag.x,event.clientY-blockDrag.y)<5&&!blockDrag.moved)return;blockDrag.moved=true;const block=draftBlocks[blockDrag.index],start=blockDrag.rect;if(blockDrag.resize){block.w=Math.max(.06,Math.min(1-start.x,start.w+dx));block.h=Math.max(.06,Math.min(1-start.y,start.h+dy));if(block.shape==='circle'){const ratio=$('builder-image').naturalWidth/$('builder-image').naturalHeight||9/16;block.w=Math.min(block.w,(1-block.y)/ratio);block.h=block.w*ratio;}}else{block.x=Math.max(0,Math.min(1-block.w,start.x+dx));block.y=Math.max(0,Math.min(1-block.h,start.y+dy));}styleBlock($('builder-grid').children[blockDrag.index],block,true);};
-function endBlockDrag(event){if(!blockDrag||blockDrag.id!==event.pointerId)return;const drag=blockDrag;blockDrag=null;if($('builder-grid').hasPointerCapture(event.pointerId))$('builder-grid').releasePointerCapture(event.pointerId);if(!drag.moved&&event.type==='pointerup')tileOrder=tileOrder.includes(drag.index)?tileOrder.filter(n=>n!==drag.index):[...tileOrder,drag.index];renderBuilder();}
+function endBlockDrag(event){if(!blockDrag||blockDrag.id!==event.pointerId)return;const drag=blockDrag;blockDrag=null;if($('builder-grid').hasPointerCapture(event.pointerId))$('builder-grid').releasePointerCapture(event.pointerId);if(!drag.moved&&event.type==='pointerup'){customTileOrder=true;tileOrder=tileOrder.includes(drag.index)?tileOrder.filter(n=>n!==drag.index):[...tileOrder,drag.index];}renderBuilder();}
 $('builder-grid').onpointerup=endBlockDrag;$('builder-grid').onpointercancel=endBlockDrag;
 
-$('builder-reset').onclick=()=>{tileOrder=[];renderBuilder();};
+$('builder-preset').onclick=()=>{tileOrder=[...DEFAULT_REVEAL_ORDER];customTileOrder=false;renderBuilder();};$('builder-reset').onclick=()=>{tileOrder=[];customTileOrder=true;renderBuilder();};
 function numberFocused(){const photo=draftPhotos[focusIndex];if(!photo)return;draftOrder=draftOrder.includes(photo.id)?draftOrder.filter(id=>id!==photo.id):[...draftOrder,photo.id];renderBuilder();}
 $('builder-number').onclick=numberFocused;
 $('builder-focus-image').onpointerup=()=>{const now=performance.now();if(now-focusTap<330){focusTap=0;numberFocused();}else focusTap=now;};
@@ -860,17 +858,18 @@ $('builder-prev').onclick=()=>{focusIndex=(focusIndex+draftPhotos.length-1)%draf
 $('builder-photos').onchange=async()=>{
  const files=[...$('builder-photos').files];if(files.length+draftPhotos.length>9){$('builder-count').textContent=bc()[26];$('builder-photos').value='';return;}
  builderBusy=true;renderBuilder();const incoming=[];
- try{for(const file of files){const photo=await preparePhoto(file);incoming.push({id:crypto.randomUUID(),file:photo.data,url:URL.createObjectURL(photo.data)});}draftPhotos.push(...incoming);}
+ try{for(const file of files){const photo=await preparePhoto(file);incoming.push({id:crypto.randomUUID(),file:photo.data,prepared:photo,url:URL.createObjectURL(photo.data)});}draftPhotos.push(...incoming);}
  catch{for(const photo of incoming)URL.revokeObjectURL(photo.url);$('status').textContent=bc()[26];}
  finally{builderBusy=false;$('builder-photos').value='';renderBuilder();}
 };
 $('builder-save').onclick=async()=>{
  const level=Number($('builder-level').value),mode=$('builder-mode').value,ordered=orderedDraft();if(!Number.isSafeInteger(level)||level<1||level>MOSDOKU_MAX_LEVELS||!ordered.length)return;
  const name=$('builder-name').value.trim().slice(0,100)||localText()[25]+' '+(userPacks.length+1),author=$('builder-author').value.trim().slice(0,60),playMode=$('builder-play').value,retention=$('builder-retention').value,reveal=retention==='view30'?'complete':$('builder-reveal').value;
- const base={name,author,beforeMessage:$('builder-before').value.trim().slice(0,500),afterMessage:$('builder-after').value.trim().slice(0,2000),playMode,reveal,retention,attemptLimit:attemptLimit(Number($('builder-attempts').value)),origin:'local',blocks:validBlocks(draftBlocks),revealOrder:validOrder([...tileOrder,...Array.from({length:9},(_,i)=>i).filter(i=>!tileOrder.includes(i))])};
- let incoming;if(mode==='sequence'){const frames=ordered.map((photo,index)=>({name:(index+1)+'.jpg',data:photo.file}));while(frames.length<9)frames.push(frames.at(-1));incoming=[{...base,mode,puzzle:level-1,frames}];}
- else incoming=ordered.map((photo,index)=>({...base,name:ordered.length===1?name:name+' · '+(index+1),mode,puzzle:Math.min(MOSDOKU_MAX_LEVELS-1,level-1+index),frames:Array(9).fill({name:'1.jpg',data:photo.file})}));
- if(await importFiles([],false,incoming)){for(const photo of draftPhotos)URL.revokeObjectURL(photo.url);draftPhotos=[];draftOrder=[];tileOrder=[];$('status').textContent=bc()[27];renderBuilder();}
+ const base={name,author,beforeMessage:$('builder-before').value.trim().slice(0,500),afterMessage:$('builder-after').value.trim().slice(0,2000),playMode,reveal,retention,attemptLimit:attemptLimit(Number($('builder-attempts').value)),origin:'local',blocks:validBlocks(draftBlocks),revealOrder:validOrder([...tileOrder,...DEFAULT_REVEAL_ORDER.filter(i=>!tileOrder.includes(i))])};
+ let incoming;if(mode==='sequence'){const frames=ordered.map((photo,index)=>({name:(index+1)+'.jpg',data:photo.file,prepared:photo.prepared}));while(frames.length<9)frames.push(frames.at(-1));incoming=[{...base,mode,puzzle:level-1,frames}];}
+ else incoming=ordered.map((photo,index)=>({...base,name:ordered.length===1?name:name+' · '+(index+1),mode,puzzle:Math.min(MOSDOKU_MAX_LEVELS-1,level-1+index),frames:Array(9).fill({name:'1.jpg',data:photo.file,prepared:photo.prepared})}));
+ if(editingPackId&&incoming.length!==1){$('status').textContent=hc()[14];return;}const replacing=editingPackId;if(replacing)incoming[0].replaceId=replacing;
+ if(await importFiles([],false,incoming)){for(const photo of draftPhotos)URL.revokeObjectURL(photo.url);draftPhotos=[];draftOrder=[];tileOrder=[];customTileOrder=false;editingPackId=null;$('status').textContent=replacing?hc()[15]:bc()[27];renderBuilder();renderPackList();}
 };
 // A viewing limit applies only to a received copy, never the creator's originals.
 function consumedTransfers(){try{const list=JSON.parse(localStorage.getItem('ph.mosdoku.consumed')||'[]');return Array.isArray(list)?list.filter(x=>typeof x==='string'):[];}catch{return [];}}
@@ -881,7 +880,8 @@ async function purgeReward(pack,reason='view'){
  const ids=new Set(pack.frames),database=await db;
  await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');for(const id of ids)tx.objectStore('photos').delete(id);tx.objectStore('packs').delete(pack.id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
  const consumed=consumedTransfers();if(!consumed.includes(pack.transferId))consumed.push(pack.transferId);localStorage.setItem('ph.mosdoku.consumed',JSON.stringify(consumed));
- for(const id of ids){const photo=await photoCache.get(id);if(photo?.data?.startsWith?.('blob:'))URL.revokeObjectURL(photo.data);photoCache.delete(id);}state.collected=state.collected.filter(id=>!ids.has(id));if(ids.has(state.photo))state.photo=null;
+ for(const id of ids){dropThumbnail(id);const photo=await photoCache.get(id);if(photo?.data?.startsWith?.('blob:'))URL.revokeObjectURL(photo.data);photoCache.delete(id);}state.collected=state.collected.filter(id=>!ids.has(id));if(ids.has(state.photo))state.photo=null;
+ queueCloudFinish(pack.cloud,reason==='attempts'?'failed':'solved');
  const current=activePack()?.id===pack.id;userPacks=userPacks.filter(item=>item.id!==pack.id);if(current){stopClock();state.source='gallery';state.level=pack.puzzle;state.legacy=false;if(reason!=='attempts'){state.cats=[];state.marks=[];state.errors=0;state.wrongCells=[];state.elapsedMs=0;state.started=false;state.timed=true;}}
  if(current&&$('reward').open)$('reward').close();if(current||!$('reward').open){$('image').removeAttribute('src');$('gift-after').textContent='';$('gift-after').hidden=true;$('gallery').replaceChildren();$('picture').hidden=true;}save();render();$('status').textContent=reason==='attempts'?attemptCopy[lang][3]:bc()[29];
 }
@@ -891,8 +891,156 @@ async function beginViewing(){
  clearInterval(viewTimer);const tick=()=>{const left=Math.max(0,Math.ceil((pack.expiresAt-Date.now())/1000));if($('reward').open)$('dialog-info').textContent=bc()[28]+left+' s';if(!left){clearInterval(viewTimer);purgeReward(pack).catch(()=>{$('status').textContent=text(16);});}};tick();viewTimer=setInterval(tick,250);
 }
 
+  const thumbnailCache=new Map();let warmupTimer;
+async function makeThumbnail(blob){
+ const owned=blob instanceof Blob,image=owned?await createImageBitmap(blob):blob,w=image.naturalWidth||image.width,h=image.naturalHeight||image.height;try{const scale=Math.min(1,240/Math.max(w,h)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);return await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',.65));}finally{if(owned)image.close();}
+}
+async function getThumbnail(id){const builtin=rewards.find(item=>item.id===id);if(builtin)return builtin.thumb;if(!thumbnailCache.has(id)){const loading=(async()=>{let stored=await photoStore('get',id);if(!stored)return null;if(!stored.cryptoVersion)return (await getPhoto(id))?.data;if(!stored.thumbData){const opened=await openPhoto(stored),thumb=await makeThumbnail(opened.data);stored=await encryptThumbnail(stored,thumb);await photoStore('put',id,stored);}const opened=await openPhoto(stored,true);return URL.createObjectURL(opened.data);})();thumbnailCache.set(id,loading);loading.catch(()=>thumbnailCache.delete(id));}return thumbnailCache.get(id);}
+function dropThumbnail(id){const pending=thumbnailCache.get(id);thumbnailCache.delete(id);if(pending)Promise.resolve(pending).then(url=>{if(url?.startsWith('blob:'))URL.revokeObjectURL(url);}).catch(()=>{});}
+function scheduleWarmup(){clearTimeout(warmupTimer);warmupTimer=setTimeout(()=>{readyStickers(validBlocks(activePack()?.blocks)).catch(()=>{});if(activePack()?.reveal==='complete'&&state.cats.length<9)return;const ids=[rewardId()],pack=activePack();if(!navigator.connection?.saveData){if(pack?.mode==='sequence')ids.push(pack.frames[Math.min(8,state.cats.length)]);else if(!pack&&['gallery','cats'].includes(state.source)){const list=rewards.filter(item=>item.group===state.source);ids.push(list[(state.level+1)%list.length]?.id);}}for(const id of new Set(ids.filter(Boolean)))getPhoto(id).catch(()=>{});},250);}
+
+  // Photo gestures scale the image and all nine covers together, including in native fullscreen.
+let photoScale=1,photoX=0,photoY=0,photoGesture=null,photoLastTap=0,photoTapPoint=null,photoPinched=false;
+const photoTouches=new Map(),photoViewport=$('picture'),photoSurface=$('photo-surface');
+function applyPhotoZoom(){const width=photoViewport.clientWidth,height=photoViewport.clientHeight;photoScale=Math.max(1,Math.min(6,photoScale));photoX=Math.max(width-width*photoScale,Math.min(0,photoX));photoY=Math.max(height-height*photoScale,Math.min(0,photoY));photoSurface.style.transform='translate('+photoX+'px,'+photoY+'px) scale('+photoScale+')';photoViewport.dataset.zoomed=String(photoScale>1.01);photoViewport.dataset.zoom=photoScale.toFixed(2);}
+function resetPhotoZoom(){photoScale=1;photoX=photoY=0;photoGesture=null;photoTouches.clear();photoPinched=false;applyPhotoZoom();}
+function zoomPhotoAt(scale,x,y){const previous=photoScale;photoScale=Math.max(1,Math.min(6,scale));photoX=x-(x-photoX)*photoScale/previous;photoY=y-(y-photoY)*photoScale/previous;applyPhotoZoom();}
+function beginPhotoGesture(){const values=[...photoTouches.values()],bounds=photoViewport.getBoundingClientRect();if(values.length>=2){const [a,b]=values;const x=(a.x+b.x)/2-bounds.left,y=(a.y+b.y)/2-bounds.top;photoGesture={kind:'pinch',distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),scale:photoScale,anchorX:(x-photoX)/photoScale,anchorY:(y-photoY)/photoScale};photoPinched=true;photoLastTap=0;}else if(values.length===1)photoGesture={kind:'pan',x:values[0].x,y:values[0].y,panX:photoX,panY:photoY,moved:false};else photoGesture=null;}
+photoViewport.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.button!==0)return;event.preventDefault();photoTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});photoViewport.setPointerCapture(event.pointerId);beginPhotoGesture();});
+photoViewport.addEventListener('pointermove',event=>{if(!photoTouches.has(event.pointerId))return;photoTouches.set(event.pointerId,{x:event.clientX,y:event.clientY});if(!photoGesture)return;const values=[...photoTouches.values()];if(photoGesture.kind==='pinch'&&values.length>=2){const [a,b]=values,bounds=photoViewport.getBoundingClientRect();photoScale=Math.max(1,Math.min(6,photoGesture.scale*Math.hypot(a.x-b.x,a.y-b.y)/photoGesture.distance));photoX=(a.x+b.x)/2-bounds.left-photoGesture.anchorX*photoScale;photoY=(a.y+b.y)/2-bounds.top-photoGesture.anchorY*photoScale;applyPhotoZoom();}else if(photoGesture.kind==='pan'){const point=values[0],dx=point.x-photoGesture.x,dy=point.y-photoGesture.y;if(Math.hypot(dx,dy)>5)photoGesture.moved=true;if(photoScale>1){photoX=photoGesture.panX+dx;photoY=photoGesture.panY+dy;applyPhotoZoom();}}});
+function endPhotoPointer(event){if(!photoTouches.has(event.pointerId))return;const tap=event.type==='pointerup'&&photoTouches.size===1&&!photoPinched&&photoGesture?.kind==='pan'&&!photoGesture.moved;photoTouches.delete(event.pointerId);if(photoViewport.hasPointerCapture(event.pointerId))photoViewport.releasePointerCapture(event.pointerId);if(tap){const time=performance.now(),bounds=photoViewport.getBoundingClientRect();if(time-photoLastTap<330&&photoTapPoint&&Math.hypot(event.clientX-photoTapPoint.x,event.clientY-photoTapPoint.y)<35){zoomPhotoAt(photoScale>1?1:2,event.clientX-bounds.left,event.clientY-bounds.top);photoLastTap=0;}else{photoLastTap=time;photoTapPoint={x:event.clientX,y:event.clientY};}}if(!photoTouches.size)photoPinched=false;beginPhotoGesture();}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])photoViewport.addEventListener(type,endPhotoPointer);
+photoViewport.addEventListener('wheel',event=>{if(event.ctrlKey)return;const next=Math.max(1,Math.min(6,photoScale*(event.deltaY<0?1.15:1/1.15)));if(next===photoScale)return;event.preventDefault();const bounds=photoViewport.getBoundingClientRect();zoomPhotoAt(next,event.clientX-bounds.left,event.clientY-bounds.top);},{passive:false});
+
+photoViewport.addEventListener('contextmenu',event=>{if(!maySavePhoto(visiblePhotoId))event.preventDefault();});
+
+  const historyCopy={
+ru:['История','Открытые награды','Сохранить фото','Удалить из истории','Точно удалить эту награду из истории? Сам набор останется в игре.','Ещё награды','Нажмите на миниатюру, чтобы снова открыть фото и поздравление. Здесь остаются награды, которые разрешено хранить на устройстве.','Удалить набор','Точно удалить этот набор, его фото и награды с устройства? Остальные наборы останутся.','Редактировать','Выбрать','Сохранить изменения','Отменить редактирование','Заменить несохранённый черновик выбранным набором?','Для редактируемой мозаики оставьте одно фото. Для нескольких кадров выберите серию.','Изменения сохранены. Уже отправленные копии не изменились — создайте новую ссылку.','Стикеры и блоки перетаскиваются на открытом фото.'],
+kk:['Тарих','Ашылған сыйлықтар','Фотоны сақтау','Тарихтан өшіру','Бұл сыйлықты тарихтан өшіресіз бе? Жинақ ойында қалады.','Тағы сыйлықтар','Фото мен құттықтауды қайта ашу үшін миниатюраны басыңыз. Мұнда құрылғыда сақтауға рұқсат етілген сыйлықтар қалады.','Жинақты өшіру','Осы жинақ, оның фотосы мен сыйлықтарын құрылғыдан өшіресіз бе? Басқа жинақтар қалады.','Өңдеу','Таңдау','Өзгерістерді сақтау','Өңдеуден бас тарту','Сақталмаған нобайды таңдалған жинақпен ауыстырасыз ба?','Өңделетін мозаикаға бір фото қалдырыңыз. Бірнеше кадр үшін топтаманы таңдаңыз.','Өзгерістер сақталды. Жіберілген көшірмелер өзгермеді — жаңа сілтеме жасаңыз.','Стикерлер мен бөліктерді ашық фотода сүйреуге болады.'],
+en:['History','Unlocked rewards','Save photo','Remove from history','Remove this reward from history? The pack itself will remain in the game.','More rewards','Tap a thumbnail to reopen the photo and greeting. Rewards that may be kept on this device stay here.','Delete pack','Delete this pack, its photos and rewards from this device? Other packs will remain.','Edit','Select','Save changes','Cancel editing','Replace the unsaved draft with this pack?','Keep one photo for an edited mosaic, or choose sequence for several frames.','Changes saved. Copies already sent are unchanged — create a new link.','Drag stickers and covers on the visible photo.'],
+fr:['Historique','Récompenses dévoilées','Enregistrer la photo','Retirer de l’historique','Retirer cette récompense de l’historique ? Le pack restera dans le jeu.','Autres récompenses','Touchez une miniature pour revoir la photo et le message. Les récompenses autorisées à rester sur cet appareil sont conservées ici.','Supprimer le pack','Supprimer ce pack, ses photos et récompenses de cet appareil ? Les autres packs resteront.','Modifier','Choisir','Enregistrer les modifications','Annuler la modification','Remplacer le brouillon non enregistré par ce pack ?','Gardez une photo pour une mosaïque modifiée, ou choisissez une série pour plusieurs images.','Modifications enregistrées. Les copies déjà envoyées restent inchangées : créez un nouveau lien.','Déplacez les autocollants et caches sur la photo visible.']
+};
+const hc=()=>historyCopy[lang];
+let visiblePhotoId=null,historyOffset=0,editingPackId=null;
+function rewardRecord(id){if(state.rewardHistory[id])return state.rewardHistory[id];const pack=userPacks.find(item=>item.frames.includes(id));if(!pack)return null;const completed=(activePack()?.id===pack.id&&state.cats.length===9)||Object.entries(state.runs).some(([key,run])=>key.startsWith('pack:'+pack.id+':')&&run?.cats?.length===9);const record={packId:pack.id,title:pack.name,level:pack.puzzle+1,openedAt:Date.now(),retention:pack.retention||'keep',origin:pack.origin,encryptedMessage:completed?pack.encryptedMessage:null};state.rewardHistory[id]=record;return record;}
+function rememberReward(id){
+ if(!id)return;const pack=activePack();state.rewardHistory[id]={packId:pack?.id||null,title:pack?.name||'',level:(pack?.puzzle??state.level)+1,openedAt:state.rewardHistory[id]?.openedAt||Date.now(),retention:pack?.retention||'keep',origin:pack?.origin||'gallery',encryptedMessage:state.cats.length===9?pack?.encryptedMessage||null:state.rewardHistory[id]?.encryptedMessage||null};
+}
+function maySavePhoto(id){if(!id)return false;const record=rewardRecord(id),pack=userPacks.find(p=>p.frames.includes(id));if((record?.origin==='shared'&&record.retention==='view30')||(pack?.origin==='shared'&&pack.retention==='view30'))return false;return state.collected.includes(id)||(id===rewardId()&&state.cats.length===9);}
+function photoSaveControls(id){visiblePhotoId=id;$('save-photo').textContent=hc()[2];$('save-photo').hidden=!maySavePhoto(id);}
+async function saveRewardPhoto(id){if(!maySavePhoto(id))return;try{const photo=await getPhoto(id);if(!photo)return;const response=await fetch(photo.data);if(!response.ok)throw Error('photo');const blob=await response.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;const ext=blob.type.includes('png')?'png':blob.type.includes('webp')?'webp':blob.type.includes('avif')?'avif':'jpg';a.download='mosdoku-'+(rewardRecord(id)?.level||state.level+1)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);}catch{$('dialog-info').textContent=galleryCopy[lang][4];}}
+$('save-photo').onclick=()=>saveRewardPhoto(visiblePhotoId);
+async function removeRewardHistory(id){if(!confirm(hc()[4]))return;state.collected=state.collected.filter(item=>item!==id);delete state.rewardHistory[id];save();if(visiblePhotoId===id){$('picture').hidden=true;$('image').removeAttribute('src');$('gift-after').hidden=true;$('gift-after').textContent='';$('save-photo').hidden=true;visiblePhotoId=null;}await renderHistory(true);}
+async function renderHistory(reset=false){
+ if(reset){historyOffset=0;$('gallery').replaceChildren();$('picture').hidden=true;$('save-photo').hidden=true;$('gift-after').hidden=true;$('gift-after').textContent='';}
+ const ids=[...state.collected].reverse(),page=ids.slice(historyOffset,historyOffset+24);historyOffset+=page.length;$('history-more').hidden=historyOffset>=ids.length;$('history-more').textContent=hc()[5];$('dialog-info').textContent=ids.length?hc()[6]:text(14);
+ for(const id of page){try{const thumb=await getThumbnail(id);if(!thumb||view!=='collection'||!$('reward').open)return;const card=document.createElement('article');card.className='history-card';const open=document.createElement('button'),img=document.createElement('img'),label=document.createElement('small');img.src=thumb;img.loading='lazy';img.decoding='async';img.alt=hc()[1];const record=rewardRecord(id);label.textContent=record?.title||(record?.level?text(1)+' '+record.level:hc()[1]);open.append(img,label);open.onclick=async()=>{try{const photo=await getPhoto(id);if(photo&&await paintMosaic(true,photo,id)){const message=record?.encryptedMessage;const value=message?await openMessage(message):'';$('gift-after').textContent=value;$('gift-after').hidden=!value;}}catch{$('dialog-info').textContent=galleryCopy[lang][4];}};const actions=document.createElement('div');actions.className='history-actions';if(maySavePhoto(id)){const download=document.createElement('button');download.textContent=hc()[2];download.onclick=()=>saveRewardPhoto(id);actions.append(download);}const remove=document.createElement('button');remove.textContent=hc()[3];remove.onclick=()=>removeRewardHistory(id);actions.append(remove);card.append(open,actions);$('gallery').append(card);}catch{}}
+}
+$('history-more').onclick=()=>renderHistory();
+function ownPack(pack){return !!pack&&pack.origin!=='shared';}
+function renderPackList(){
+ $('pack-list').replaceChildren();for(const pack of userPacks){const row=document.createElement('article');row.className='pack-list-row';const title=document.createElement('strong');title.textContent=pack.name;const buttons=document.createElement('div');buttons.className='actions';const select=document.createElement('button');select.textContent=hc()[10];select.onclick=()=>{saveRun();state.level=pack.puzzle;state.packStart=state.level-userPacks.indexOf(pack);state.source='packs';state.mode=pack.playMode||state.mode;restoreRun();save();render();};buttons.append(select);if(ownPack(pack)){const edit=document.createElement('button');edit.textContent=hc()[9];edit.onclick=()=>editPack(pack);buttons.append(edit);}const remove=document.createElement('button');remove.textContent=hc()[7];remove.onclick=()=>deletePack(pack);buttons.append(remove);row.append(title,buttons);$('pack-list').append(row);}
+ $('builder-cancel-edit').textContent=hc()[12];$('builder-cancel-edit').hidden=!editingPackId;if(editingPackId)$('builder-save').textContent=hc()[11];
+}
+async function deletePack(pack){
+ stopClock();if(!confirm(hc()[8])){syncClock();return;}try{
+  const affected=new Set([...pack.frames,...Object.entries(state.rewardHistory).filter(([,record])=>record?.packId===pack.id).map(([id])=>id)]),others=userPacks.filter(p=>p.id!==pack.id),sharedIds=new Set(others.flatMap(p=>p.frames)),removeIds=[...affected].filter(id=>!sharedIds.has(id)),current=activePack()?.id===pack.id,database=await db;
+  await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');tx.objectStore('packs').delete(pack.id);for(const id of removeIds)tx.objectStore('photos').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
+  userPacks=others;state.collected=state.collected.filter(id=>!removeIds.includes(id));for(const id of removeIds){dropThumbnail(id);delete state.rewardHistory[id];const photo=await photoCache.get(id);if(photo?.data?.startsWith?.('blob:'))URL.revokeObjectURL(photo.data);photoCache.delete(id);}for(const key of Object.keys(state.runs))if(key.startsWith('pack:'+pack.id+':'))delete state.runs[key];
+  if(removeIds.includes(state.photo))state.photo=null;if(current){state.source=others.length?'packs':'gallery';state.level=others[0]?.puzzle??Math.min(state.level,MOSDOKU_MAX_LEVELS-1);state.packStart=state.level;state.cats=[];state.marks=[];state.wrongCells=[];state.errors=0;state.elapsedMs=0;state.started=false;state.timed=true;restoreRun();}
+  if(editingPackId===pack.id)clearPackDraft();if(removeIds.includes(visiblePhotoId)){$('picture').hidden=true;$('save-photo').hidden=true;$('image').removeAttribute('src');}save();render();
+ }catch{$('status').textContent=text(16);syncClock();}
+}
+function clearPackDraft(){for(const photo of draftPhotos)URL.revokeObjectURL(photo.url);draftPhotos=[];draftOrder=[];tileOrder=[];customTileOrder=false;editingPackId=null;draftBlocks=defaultBlocks();renderBuilder();renderPackList();}
+$('builder-cancel-edit').onclick=clearPackDraft;
+async function editPack(pack){
+ if(!ownPack(pack))return;if(draftPhotos.length&&!confirm(hc()[13]))return;try{
+  const ids=pack.mode==='mosaic'?[pack.frames[0]]:[...pack.frames];while(ids.length>1&&ids.at(-1)===ids.at(-2))ids.pop();const photos=[];for(const id of ids){const stored=await photoStore('get',id);if(!stored)throw Error('missing-photo');const photo=await openPhoto(stored);const file=photo.data instanceof Blob?photo.data:await(await fetch(photo.data)).blob();photos.push({id:crypto.randomUUID(),file,url:URL.createObjectURL(file)});}
+  for(const photo of draftPhotos)URL.revokeObjectURL(photo.url);draftPhotos=photos;draftOrder=photos.map(p=>p.id);tileOrder=validOrder(pack.revealOrder);customTileOrder=true;draftBlocks=validBlocks(pack.blocks);editingPackId=pack.id;focusIndex=0;$('builder-name').value=pack.name;$('builder-author').value=pack.author||'';$('builder-before').value=pack.beforeMessage||'';$('builder-after').value=pack.encryptedMessage?await openMessage(pack.encryptedMessage):'';$('builder-level').value=pack.puzzle+1;$('builder-play').value=pack.playMode||state.mode;$('builder-mode').value=pack.mode;$('builder-reveal').value=pack.reveal||'progressive';$('builder-retention').value=pack.retention||'keep';$('builder-attempts').value=pack.attemptLimit||0;$('builder-layout').value=JSON.stringify(draftBlocks)===JSON.stringify(defaultBlocks())?'grid':'free';$('builder').open=true;document.querySelector('.local-packs').open=true;renderBuilder();renderPackList();$('builder').scrollIntoView({block:'start'});
+ }catch{$('status').textContent=localText()[17];}
+}
+
+  // Private transfer envelope: a random AES key stays in the URL fragment, never in API requests.
+const cloudCopy={
+ru:['Приватная ссылка: получатель сохранит набор в браузере. Серверная копия хранится до решения, исчерпания попыток или максимум трое суток.','Создать приватную ссылку','Поделиться ссылкой','Проверить получение','Шифруем и загружаем…','Загружено. Ссылка действует до ','Скачано и сохранено у получателя. Ждём решения.','Получатель решил набор. Серверная копия удалена.','Попытки закончились. Серверная копия удалена.','Ссылка истекла или удалена. Локальная копия остаётся на устройстве.','Не удалось передать набор. Попробуйте снова; ZIP остаётся доступен.','Для ссылки набор должен быть не больше 20 МБ. Можно отправить ZIP.','Вам прислали подарок','Сохраните набор на это устройство и играйте. Ссылка предназначена для одного получателя; скачивание само по себе подарок не удаляет.','Скачать и начать','Скачиваем и сохраняем…','Набор сохранён на устройстве, получение подтверждено. Можно играть без этой ссылки.','Набор сохранён. Подтверждение отправим, когда появится связь.','Эту ссылку уже забрало другое устройство. Попросите отправителя создать новую.','Ссылка повреждена или набор не удалось расшифровать.','Ссылка скопирована','Удалить серверную ссылку','Точно удалить серверную копию? Полученные локальные копии останутся.','Сохранить новую ссылку не удалось. Проверьте место в браузере.'],
+kk:['Жеке сілтеме: алушы жинақты браузерде сақтайды. Сервер көшірмесі шешілгенше, талпыныстар біткенше немесе ең көбі үш тәулік сақталады.','Жеке сілтеме жасау','Сілтемемен бөлісу','Алынғанын тексеру','Шифрлап, жүктеудеміз…','Жүктелді. Сілтеме мерзімі: ','Алушы жүктеп, сақтады. Шешімін күтеміз.','Алушы жинақты шешті. Сервер көшірмесі өшірілді.','Талпыныс таусылды. Сервер көшірмесі өшірілді.','Сілтеме аяқталды не өшірілді. Жергілікті көшірме құрылғыда қалады.','Жинақ жіберілмеді. Қайталап көріңіз; ZIP қолжетімді.','Сілтеме үшін жинақ 20 МБ-тан аспауы керек. ZIP жіберуге болады.','Сізге сыйлық келді','Жинақты осы құрылғыға сақтап ойнаңыз. Сілтеме бір алушыға арналған; жүктеу сыйлықты өшірмейді.','Жүктеп, бастау','Жүктеп, сақтаудамыз…','Жинақ құрылғыда сақталды, алу расталды. Сілтемесіз ойнауға болады.','Жинақ сақталды. Байланыс болғанда растау жіберіледі.','Бұл сілтемені басқа құрылғы алды. Жіберушіден жаңасын сұраңыз.','Сілтеме бүлінген не жинақ ашылмады.','Сілтеме көшірілді','Сервер сілтемесін өшіру','Сервер көшірмесін өшіресіз бе? Алынған жергілікті көшірмелер қалады.','Жаңа сілтеме сақталмады. Браузердегі бос орынды тексеріңіз.'],
+en:['Private link: the recipient saves the pack in their browser. The server copy lasts until solved, attempts run out, or three days at most.','Create private link','Share link','Check receipt','Encrypting and uploading…','Uploaded. Link expires ','Downloaded and saved by the recipient. Waiting for a result.','Recipient solved the pack. Server copy deleted.','Attempts exhausted. Server copy deleted.','Link expired or deleted. The local copy stays on the device.','Transfer failed. Try again; ZIP sharing remains available.','Link packs must be at most 20 MB. You can send the ZIP instead.','You received a gift','Save the pack on this device and play. This link is for one recipient; downloading alone does not delete the gift.','Download and start','Downloading and saving…','Pack saved on this device; receipt confirmed. Play without the link.','Pack saved. Receipt will be sent when the connection returns.','Another device already claimed this link. Ask the sender for a new one.','The link is damaged or the pack could not be decrypted.','Link copied','Delete server link','Delete the server copy? Downloaded local copies will remain.','Could not save the new link. Check browser storage.'],
+fr:['Lien privé : le destinataire conserve le pack dans son navigateur. La copie serveur reste jusqu’à la résolution, à la fin des essais, ou trois jours au maximum.','Créer un lien privé','Partager le lien','Vérifier la réception','Chiffrement et envoi…','Envoyé. Expiration du lien : ','Téléchargé et enregistré chez le destinataire. Résultat en attente.','Le destinataire a résolu le pack. Copie serveur supprimée.','Essais épuisés. Copie serveur supprimée.','Lien expiré ou supprimé. La copie locale reste sur l’appareil.','Échec du transfert. Réessayez ; le ZIP reste disponible.','Un pack par lien ne doit pas dépasser 20 Mo. Envoyez le ZIP sinon.','Vous avez reçu un cadeau','Enregistrez le pack sur cet appareil et jouez. Ce lien est destiné à une personne ; le téléchargement ne supprime pas le cadeau.','Télécharger et jouer','Téléchargement et enregistrement…','Pack enregistré et réception confirmée. Jouez sans le lien.','Pack enregistré. La réception sera confirmée au retour de la connexion.','Un autre appareil a déjà reçu ce lien. Demandez un nouveau lien.','Lien endommagé ou déchiffrement impossible.','Lien copié','Supprimer le lien serveur','Supprimer la copie serveur ? Les copies locales reçues resteront.','Impossible de conserver le nouveau lien. Vérifiez le stockage du navigateur.']
+};
+const cc=()=>cloudCopy[lang];
+const cloudStorage={outgoing:'ph.mosdoku.outgoing.v1',receipts:'ph.mosdoku.receipts.v1',terminal:'ph.mosdoku.terminal.v1'};
+const cloudRead=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch{return {};}};
+const cloudWrite=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const b64=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+const unb64=value=>Uint8Array.from(atob(value.replaceAll('-','+').replaceAll('_','/')+'='.repeat((4-value.length%4)%4)),c=>c.charCodeAt(0));
+const sha=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
+const giftBase=()=>['localhost','127.0.0.1'].includes(location.hostname)?window.PH_GIFT_PREVIEW_BASE||'http://127.0.0.1:8791/v1':window.PHGameCloud.base;
+async function giftRequest(route,{method='GET',token,claim,body,raw=false}={}){const response=await fetch(giftBase()+route,{method,headers:{...(token?{authorization:'Bearer '+token}:{}),...(claim?{'x-gift-claim':claim}:{}),...(body?{'content-type':body instanceof Blob?'application/octet-stream':'application/json'}:{})},body:body instanceof Blob?body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(body instanceof Blob||raw?120000:15000),cache:'no-store'});if(!response.ok){const data=await response.json().catch(()=>({})),error=Error(data.error||'transfer');error.status=response.status;throw error;}return raw?response.blob():response.json();}
+let cloudSelection='',cloudBusy=false,cloudSending=false;
+function currentOutgoing(){return cloudRead(cloudStorage.outgoing)[cloudSelection]||null;}
+function cloudRenderExport(){
+ $('cloud-help').textContent=cc()[0];$('cloud-create').textContent=cc()[1];$('cloud-share').textContent=cc()[2];$('cloud-refresh').textContent=cc()[3];$('cloud-delete').textContent=cc()[21];
+ const outgoing=currentOutgoing();$('cloud-link').hidden=!outgoing?.url;$('cloud-link').value=outgoing?.url||'';$('cloud-share').disabled=cloudBusy||!outgoing?.url||!outgoing.ready||outgoing.expiresAt<Date.now();$('cloud-refresh').hidden=$('cloud-delete').hidden=!outgoing;
+ $('cloud-create').disabled=cloudBusy||!preparedExport||!$('export-consent').checked;if(cloudBusy)$('cloud-status').textContent=cc()[4];else if(outgoing)$('cloud-status').textContent=outgoing.ready?cc()[5]+new Date(outgoing.expiresAt).toLocaleString(lang):cc()[10];
+}
+function prepareCloudExport(selection){cloudSelection=selection.map(pack=>pack.id).join(',');$('cloud-status').textContent='';cloudRenderExport();}
+$('cloud-create').onclick=async()=>{
+ if(cloudBusy||!preparedExport||!$('export-consent').checked)return;if(preparedExport.size+28>20*1024*1024){$('cloud-status').textContent=cc()[11];return;}
+ cloudBusy=true;cloudRenderExport();const selection=cloudSelection,file=preparedExport,link=gameLink();let gift;
+ try{const key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12)),aes=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},aes,await file.arrayBuffer()),payload=new Blob([iv,cipher],{type:'application/octet-stream'}),digest=await sha(await payload.arrayBuffer());
+  gift=await giftRequest('/gifts',{method:'POST',token:localStorage.getItem('ph.auth.session.v1'),body:{bytes:payload.size,sha256:digest}});
+  const url=new URL(link);url.hash=new URLSearchParams({gift:gift.id,access:gift.readToken,key:b64(key)}).toString();const outgoing={id:gift.id,manageToken:gift.manageToken,expiresAt:gift.expiresAt,url:url.href,ready:false};
+  const saved=cloudRead(cloudStorage.outgoing);saved[selection]=outgoing;cloudWrite(cloudStorage.outgoing,saved);
+  await giftRequest('/gifts/'+gift.id+'/data',{method:'PUT',token:gift.manageToken,body:payload});const completed=cloudRead(cloudStorage.outgoing);completed[selection]={...outgoing,ready:true};cloudWrite(cloudStorage.outgoing,completed);
+  if(selection===cloudSelection){cloudBusy=false;cloudRenderExport();await refreshCloudStatus();}
+ }catch(error){if(gift){giftRequest('/gifts/'+gift.id,{method:'DELETE',token:gift.manageToken}).catch(()=>{});const saved=cloudRead(cloudStorage.outgoing);delete saved[selection];try{cloudWrite(cloudStorage.outgoing,saved);}catch{}}$('cloud-status').textContent=cc()[10];}
+ finally{cloudBusy=false;$('cloud-create').disabled=!preparedExport||!$('export-consent').checked;}
+};
+async function refreshCloudStatus(){const outgoing=currentOutgoing();if(!outgoing)return;try{const result=await giftRequest('/gifts/'+outgoing.id+'/status',{token:outgoing.manageToken});const saved=cloudRead(cloudStorage.outgoing);saved[cloudSelection]={...outgoing,ready:result.state==='ready'};cloudWrite(cloudStorage.outgoing,saved);$('cloud-share').disabled=result.state!=='ready';$('cloud-status').textContent=result.state==='solved'?cc()[7]:result.state==='failed'?cc()[8]:['expired','deleted'].includes(result.state)?cc()[9]:result.downloadedAt?cc()[6]:cc()[5]+new Date(result.expiresAt).toLocaleString(lang);if(['solved','failed','expired','deleted'].includes(result.state))$('cloud-share').disabled=true;}catch(error){$('cloud-status').textContent=error.status===404||error.status===410?cc()[9]:cc()[10];}}
+$('cloud-refresh').onclick=refreshCloudStatus;
+$('cloud-share').onclick=async()=>{const outgoing=currentOutgoing();if(!outgoing)return;try{if(navigator.share)await navigator.share({title:'Mosdoku',text:cc()[12],url:outgoing.url});else{await navigator.clipboard.writeText(outgoing.url);$('cloud-status').textContent=cc()[20];}}catch(error){if(error.name!=='AbortError')$('cloud-status').textContent=cc()[10];}};
+$('cloud-delete').onclick=async()=>{const outgoing=currentOutgoing();if(!outgoing||!confirm(cc()[22]))return;try{await giftRequest('/gifts/'+outgoing.id,{method:'DELETE',token:outgoing.manageToken});await refreshCloudStatus();}catch{$('cloud-status').textContent=cc()[10];}};
+let incomingGift;
+function readIncomingGift(){const params=new URLSearchParams(location.hash.slice(1)),id=params.get('gift'),readToken=params.get('access'),key=params.get('key');if(/^[A-Za-z0-9_-]{32}$/.test(id||'')&&/^[A-Za-z0-9_-]{43}$/.test(readToken||'')&&/^[A-Za-z0-9_-]{43}$/.test(key||''))return {id,readToken,key};const old=/^([A-Za-z0-9_-]{32})\.([A-Za-z0-9_-]{43})\.([A-Za-z0-9_-]{43})$/.exec(id||'');return old?{id:old[1],readToken:old[2],key:old[3]}:null;}
+incomingGift=readIncomingGift();window.addEventListener('hashchange',()=>{incomingGift=readIncomingGift();if(incomingGift){$('cloud-receive').hidden=false;$('cloud-receive').disabled=false;initCloudGift();}});
+$('cloud-link').onclick=()=>{$('cloud-link').select();};
+
+function cloudError(error){return error.status===410||error.status===404?cc()[9]:error.message==='already_claimed'?cc()[18]:error.name==='OperationError'||error.message==='download_checksum'?cc()[19]:cc()[10];}
+async function acknowledgeReceipt(receipt){await giftRequest('/gifts/'+receipt.id+'/ack',{method:'POST',token:receipt.readToken,claim:receipt.claimToken,body:{sha256:receipt.sha256}});const saved=cloudRead(cloudStorage.receipts);saved[receipt.id]={...receipt,ack:true};cloudWrite(cloudStorage.receipts,saved);}
+$('cloud-receive').onclick=async()=>{
+ if(!incomingGift)return;$('cloud-receive').disabled=true;$('cloud-receive-status').textContent=cc()[15];let imported=false;
+ try{let receipts=cloudRead(cloudStorage.receipts),receipt=receipts[incomingGift.id];const existing=userPacks.filter(pack=>pack.cloud?.id===incomingGift.id);
+  if(existing.length){receipt={...existing[0].cloud,...receipt,imported:true};imported=true;}
+  else{
+   receipt=receipt||{id:incomingGift.id,readToken:incomingGift.readToken,claimToken:b64(crypto.getRandomValues(new Uint8Array(32))),ack:false,imported:false};receipts[incomingGift.id]=receipt;cloudWrite(cloudStorage.receipts,receipts);
+   const info=await giftRequest('/gifts/'+receipt.id+'/claim',{method:'POST',token:receipt.readToken,body:{claimToken:receipt.claimToken}}),payload=await giftRequest('/gifts/'+receipt.id+'/data',{token:receipt.readToken,claim:receipt.claimToken,raw:true});
+   if(payload.size!==info.bytes||payload.size>20*1024*1024||await sha(await payload.arrayBuffer())!==info.sha256)throw Error('download_checksum');
+   const bytes=new Uint8Array(await payload.arrayBuffer()),key=await crypto.subtle.importKey('raw',unb64(incomingGift.key),'AES-GCM',false,['decrypt']),plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   receipt={...receipt,sha256:info.sha256,expiresAt:info.expiresAt};
+   if(!await importFiles([new File([plain],'mosdoku-private.zip',{type:'application/zip'})],true,null,receipt))throw Error('gift_import');
+   imported=true;receipt.imported=true;receipts=cloudRead(cloudStorage.receipts);receipts[receipt.id]=receipt;cloudWrite(cloudStorage.receipts,receipts);
+  }
+  if(!receipt.ack){try{await acknowledgeReceipt(receipt);}catch(error){if(error.status!==404&&error.status!==410)throw error;}}$('cloud-receive-status').textContent=cc()[16];$('cloud-receive').hidden=true;
+  const url=new URL(location.href);url.hash='';history.replaceState(history.state,'',url);
+ }catch(error){$('cloud-receive-status').textContent=imported?cc()[17]:cloudError(error);$('cloud-receive').disabled=false;}
+};
+function queueCloudFinish(cloud,outcome){if(!cloud?.id)return;try{const pending=cloudRead(cloudStorage.terminal);pending[cloud.id]={id:cloud.id,readToken:cloud.readToken,claimToken:cloud.claimToken,outcome};cloudWrite(cloudStorage.terminal,pending);flushCloudReceipts();}catch{}}
+async function completeCloudPack(pack){if(!pack?.cloud)return;pack.cloud.solved=true;try{const database=await db;await new Promise((resolve,reject)=>{const tx=database.transaction('packs','readwrite');tx.objectStore('packs').put(pack);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});const group=userPacks.filter(item=>item.cloud?.id===pack.cloud.id);if(group.length&&group.every(item=>item.cloud.solved))queueCloudFinish(pack.cloud,'solved');}catch{}}
+async function flushCloudReceipts(){if(cloudSending)return;cloudSending=true;try{
+ const receipts=cloudRead(cloudStorage.receipts);for(const receipt of Object.values(receipts)){if(!receipt.imported||receipt.ack)continue;try{await acknowledgeReceipt(receipt);}catch(error){if(error.status===410||error.status===404){const saved=cloudRead(cloudStorage.receipts);saved[receipt.id]={...receipt,ack:true};cloudWrite(cloudStorage.receipts,saved);}else return;}}
+ const pending=cloudRead(cloudStorage.terminal);for(const terminal of Object.values(pending)){try{await giftRequest('/gifts/'+terminal.id+'/finish',{method:'POST',token:terminal.readToken,claim:terminal.claimToken,body:{outcome:terminal.outcome}});}catch(error){if(error.status!==404&&error.status!==410)return;}const saved=cloudRead(cloudStorage.terminal);delete saved[terminal.id];cloudWrite(cloudStorage.terminal,saved);}
+ }catch{}finally{cloudSending=false;}}
+async function initCloudGift(){
+ $('cloud-invite-title').textContent=cc()[12];$('cloud-invite-copy').textContent=cc()[13];$('cloud-receive').textContent=cc()[14];$('cloud-invitation').hidden=!incomingGift;
+ // Recover receipt state after a reload between the IndexedDB commit and the acknowledgement.
+ const receipts=cloudRead(cloudStorage.receipts);for(const pack of userPacks){if(pack.cloud?.id&&!receipts[pack.cloud.id]?.imported)receipts[pack.cloud.id]={...pack.cloud,...receipts[pack.cloud.id],imported:true};}try{cloudWrite(cloudStorage.receipts,receipts);}catch{}
+ flushCloudReceipts();
+}
+window.addEventListener('online',flushCloudReceipts);
+
   window.addEventListener('ph-mosdoku-level',loadStats);
   render();loadPacks().then(()=>{
+    initCloudGift();
     const params=new URLSearchParams(location.search),level=Number(params.get('level'));
     if(Number.isInteger(level)&&level>=1&&level<=MOSDOKU_MAX_LEVELS){saveRun();state.level=level-1;state.legacy=false;if(state.source==='packs')state.source='gallery';state.mode=params.get('mode')==='hardcore'?'hardcore':'lives';state.best=Math.max(state.best,level);restoreRun();save();render();}
   }).catch(()=>{$('status').textContent=text(16);});
