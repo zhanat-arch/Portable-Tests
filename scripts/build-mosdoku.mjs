@@ -2,7 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {arcadeRules} from '../workers/game-api/arcade-rules.mjs';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
-const source=await read('scripts/mosdoku.source.js');
+const source=(await read('scripts/mosdoku.source.js')).replace('/* MOSDOKU_BUILDER */',await read('scripts/mosdoku-builder.source.js'));
 const transport=await read('game-cloud.js');
 const friends=await read('workers/arcade-local/friends.js');
 const adapter=`

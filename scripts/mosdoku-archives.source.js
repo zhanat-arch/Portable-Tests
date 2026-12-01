@@ -28,7 +28,7 @@ const MOSDOKU_ARCHIVES = (() => {
       const name=decoder.decode(bytes.subarray(at+46,at+46+nameLength));at+=46+nameLength+extra+comment;
       if(!safeName(name))throw Error('archive-path');
       if(name.endsWith('/')||name.startsWith('__MACOSX/')||/(^|\/)\./.test(name))continue;
-      if(!/\.(jpe?g|png|webp|avif)$/i.test(name)&&name!=='mosdoku.json')continue;
+      if(!/\.(jpe?g|png|webp|avif|bin)$/i.test(name)&&name!=='mosdoku.json')continue;
       if(flags&1||![0,8].includes(method)||size>maxFile||local+30>bytes.length||view.getUint32(local,true)!==0x04034b50)throw Error('archive-format');
       total+=size;if(total>maxTotal)throw Error('archive-size');
       const start=local+30+view.getUint16(local+26,true)+view.getUint16(local+28,true);

@@ -1,4 +1,4 @@
-const CAT_PUZZLES = [{"regions":[8,8,8,8,8,1,8,0,8,8,8,8,8,8,1,8,8,8,8,3,8,8,8,8,8,8,2,3,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,8,7,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"difficulty":0,"metrics":{"remaining":0,"singletons":4,"smallest":1,"nodes":234}},{"regions":[8,8,0,0,0,0,0,8,8,8,0,0,1,0,1,8,8,2,8,0,0,1,1,1,8,8,2,8,1,1,1,3,8,8,2,2,8,1,1,3,3,8,4,4,4,8,8,1,5,5,8,4,4,4,6,8,8,5,5,8,4,4,7,8,8,8,8,8,8,7,4,7,8,8,8,8,8,8,7,7,7],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":8,"singletons":1,"smallest":1,"nodes":1762},"difficulty":1},{"regions":[8,8,8,8,8,8,0,0,8,8,8,1,1,1,8,8,8,8,8,4,4,3,1,1,1,2,8,8,4,4,3,3,3,1,2,2,8,4,8,3,3,1,1,2,2,8,8,8,3,3,5,1,1,2,6,6,8,3,3,5,5,2,2,6,6,8,7,5,5,5,5,5,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":8,"singletons":1,"smallest":1,"nodes":2333},"difficulty":1},{"regions":[2,0,0,8,1,1,1,1,1,2,8,8,8,1,1,1,1,1,2,8,1,1,1,1,1,1,8,2,8,3,3,3,1,1,1,8,2,8,4,6,3,1,1,8,8,2,8,4,6,6,8,8,8,5,8,8,4,6,7,7,8,5,5,8,4,4,7,7,7,8,5,5,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":1288},"difficulty":1},{"regions":[1,1,1,1,0,8,8,8,8,1,1,0,1,0,8,8,8,8,8,0,0,0,0,2,8,8,8,8,8,8,3,3,2,2,8,8,8,4,8,3,8,8,8,8,8,4,4,8,8,8,5,5,5,5,7,7,7,8,8,6,6,6,5,7,7,7,7,8,8,8,6,8,7,7,7,7,7,7,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2282},"difficulty":1},{"regions":[8,8,8,8,8,1,0,0,0,8,3,8,8,8,1,1,0,0,8,3,8,8,8,8,8,8,2,3,3,8,8,8,4,4,8,2,8,8,8,8,4,4,4,2,2,8,5,5,5,5,6,4,4,6,8,7,7,5,5,6,6,6,6,8,7,7,5,5,5,6,6,6,8,8,8,8,5,5,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2920},"difficulty":1},{"regions":[8,8,0,0,0,0,1,8,8,8,8,0,0,3,1,1,8,2,8,8,0,3,3,3,1,8,2,8,8,0,0,3,8,8,8,2,8,8,3,3,3,8,8,4,2,8,8,8,5,5,8,4,4,2,6,8,5,5,5,8,7,4,2,6,8,5,5,5,8,7,4,4,8,8,8,8,8,8,8,8,4],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3008},"difficulty":1},{"regions":[0,0,0,8,8,8,8,8,8,0,2,2,8,3,3,8,1,1,0,0,2,8,3,3,8,8,8,0,0,0,0,3,5,4,8,8,8,8,8,5,3,5,4,7,8,8,6,8,5,5,5,4,7,8,8,6,6,6,6,7,7,7,8,8,8,6,6,6,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3303},"difficulty":1},{"regions":[1,1,1,1,3,8,0,0,8,1,1,1,3,3,8,8,2,8,1,4,3,3,3,3,8,2,8,1,4,4,3,3,3,8,8,8,1,4,3,3,5,5,5,5,8,6,4,4,4,8,5,8,5,8,6,4,7,4,8,5,8,5,8,6,7,7,7,8,5,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3947},"difficulty":2},{"regions":[1,1,0,0,2,8,8,8,8,1,1,0,0,2,8,8,8,8,1,1,2,2,2,8,3,3,3,1,1,2,8,8,8,3,8,3,4,4,4,8,8,8,8,8,3,4,4,8,8,6,8,8,5,3,7,7,8,8,6,6,6,5,5,7,8,8,8,8,8,6,6,5,7,7,8,8,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":4228},"difficulty":2},{"regions":[0,0,0,0,0,8,8,8,8,0,0,0,2,2,8,8,8,1,0,2,2,2,2,2,8,1,1,0,0,2,2,3,8,8,4,1,8,0,5,3,3,8,4,4,4,8,5,5,5,8,8,8,7,7,8,6,6,5,5,8,8,7,7,8,8,8,8,5,8,8,7,7,8,8,8,8,8,8,8,8,7],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4355},"difficulty":2},{"regions":[2,2,0,0,0,0,1,1,1,2,2,2,2,2,1,1,1,1,8,8,8,8,2,2,3,1,8,8,4,4,8,8,2,3,1,8,8,8,4,8,5,5,5,1,8,8,6,4,8,8,5,5,5,8,8,6,4,8,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4425},"difficulty":2},{"regions":[8,8,8,8,8,1,1,0,0,8,8,8,8,8,1,0,0,2,8,8,8,1,1,1,1,0,2,3,8,8,8,8,8,8,8,2,3,3,5,5,4,4,4,8,2,3,3,5,5,5,5,6,8,2,3,7,7,5,5,5,6,8,8,3,7,7,8,5,5,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":4735},"difficulty":2},{"regions":[0,0,0,0,0,1,1,1,1,8,8,8,8,8,8,1,1,1,8,2,8,8,2,8,1,1,3,8,2,2,2,2,8,8,1,3,2,2,2,4,8,8,5,5,3,7,8,8,4,4,8,5,3,3,7,8,8,6,6,8,5,5,8,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4863},"difficulty":2},{"regions":[0,0,0,0,0,0,0,1,1,5,4,0,0,0,0,8,8,1,5,4,4,2,3,8,8,8,1,5,4,4,2,3,3,8,8,1,5,5,4,4,4,4,8,8,8,5,5,8,7,4,4,4,8,8,5,5,8,7,4,7,4,6,8,5,5,8,7,7,7,6,6,8,5,5,8,8,8,8,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":5626},"difficulty":2},{"regions":[1,1,0,0,0,2,2,2,8,1,1,3,0,2,2,8,8,8,1,1,3,3,3,2,8,8,8,1,1,3,3,8,8,8,8,8,1,4,3,3,8,8,5,8,8,4,4,3,7,8,6,5,5,5,4,4,3,7,8,6,6,5,5,7,7,7,7,8,6,5,5,8,7,7,7,7,8,8,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":5658},"difficulty":2},{"regions":[8,8,8,8,8,0,0,1,1,8,2,2,2,8,0,0,0,1,8,2,2,2,2,2,3,0,1,8,2,2,4,3,3,3,1,1,8,8,5,4,3,3,3,1,1,8,5,5,4,8,8,8,8,1,8,7,5,5,8,8,6,6,6,8,7,7,7,8,6,6,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5797},"difficulty":2},{"regions":[8,0,0,0,0,2,2,1,1,8,8,8,8,8,2,2,2,1,6,6,4,8,2,2,2,2,2,6,6,4,8,8,3,3,2,2,6,6,4,8,8,8,3,5,5,6,6,8,8,8,5,5,5,5,8,6,6,8,8,8,8,8,5,8,8,8,8,7,7,7,8,5,8,7,7,7,7,7,7,7,5],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5848},"difficulty":2},{"regions":[8,0,0,0,0,0,0,1,1,8,2,2,2,2,0,0,1,1,8,4,4,2,2,3,3,1,1,8,4,4,4,4,4,3,1,1,8,4,4,4,8,8,8,8,8,8,5,5,4,4,8,8,8,8,8,5,7,7,6,6,6,6,8,8,7,7,7,6,6,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5972},"difficulty":2},{"regions":[8,8,8,8,8,1,0,0,0,3,3,3,8,8,1,1,2,2,3,3,3,3,8,8,8,8,2,3,5,8,8,8,4,4,8,8,5,5,5,8,4,4,4,8,6,7,7,5,8,8,4,6,6,6,7,7,5,8,8,4,6,6,6,8,7,5,8,6,6,6,6,6,8,8,8,8,6,6,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6359},"difficulty":2},{"regions":[8,0,0,0,0,0,8,1,1,8,8,8,0,2,2,8,1,1,5,5,8,2,2,3,8,1,1,5,5,8,8,8,3,8,8,1,5,5,4,4,8,8,8,6,6,5,5,5,4,8,6,6,6,6,8,8,8,8,8,8,8,6,8,8,8,8,8,7,7,8,6,8,8,7,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":2},{"regions":[8,8,0,8,8,2,2,2,2,8,8,0,8,1,1,1,2,2,6,8,8,8,8,8,8,4,2,6,8,5,3,3,8,8,4,4,6,8,5,5,3,3,3,4,4,6,8,5,5,3,3,3,7,7,6,8,3,3,3,8,8,8,7,8,8,8,3,8,8,7,7,7,8,8,8,8,8,7,7,7,7],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":3},{"regions":[1,1,1,0,3,3,3,3,3,1,1,0,0,2,3,3,3,3,2,2,2,2,2,4,3,8,3,8,8,8,2,4,4,4,8,3,8,8,4,4,4,8,8,8,5,7,8,8,8,8,8,8,5,5,7,7,8,8,8,6,6,6,5,7,8,8,7,8,6,5,5,5,7,7,7,7,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6685},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,3,4,4,0,1,1,1,1,8,3,3,4,4,4,1,2,2,8,3,3,3,4,5,1,5,2,8,8,4,4,4,5,5,5,5,8,8,8,8,8,8,8,8,5,8,8,8,8,6,6,8,8,8,8,6,6,6,6,6,7,7,7,8,6,6,6,6,6,6,7,7,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6803},"difficulty":3},{"regions":[0,0,0,0,0,0,0,2,2,1,1,1,0,0,0,2,2,2,1,1,8,8,8,8,8,2,8,4,1,1,8,3,8,8,8,8,4,4,3,3,3,3,3,8,8,6,4,5,5,5,5,3,3,8,6,4,4,4,7,5,8,8,8,6,4,4,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7164},"difficulty":3},{"regions":[2,2,0,0,0,1,1,1,1,2,2,0,0,0,8,1,1,8,8,2,2,0,0,8,8,8,8,8,2,8,8,8,8,3,3,3,8,8,8,4,5,5,5,3,3,7,8,8,4,6,6,5,3,3,7,7,8,6,6,5,5,3,3,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7494},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,8,8,8,8,8,8,8,1,1,8,5,8,2,2,8,8,1,1,5,5,2,2,3,3,8,1,1,5,5,4,4,4,3,8,6,6,5,5,5,4,8,8,8,6,6,8,8,5,8,8,7,8,6,8,8,8,8,8,7,7,8,8,8,8,8,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7532},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,1,2,0,3,0,0,8,1,1,1,2,0,3,0,0,8,8,1,1,2,0,3,3,3,8,8,5,5,2,2,4,3,3,8,5,5,5,2,2,4,4,8,8,8,8,5,2,2,6,6,6,6,6,8,8,8,2,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7684},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,8,0,2,8,8,8,8,1,1,1,0,2,2,8,8,1,1,1,1,0,2,8,8,3,4,4,1,7,8,8,8,5,3,4,4,4,7,8,6,6,5,5,4,4,7,7,8,6,6,6,5,8,4,7,7,8,8,8,6,5,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8287},"difficulty":3},{"regions":[0,0,1,2,2,2,2,2,2,0,1,1,1,1,1,2,2,2,0,0,4,4,4,2,2,2,5,3,3,4,4,4,2,2,5,5,6,8,4,8,8,8,5,5,5,6,8,8,8,8,8,8,5,8,6,6,6,6,7,8,8,8,8,6,6,6,7,7,7,7,8,8,6,6,6,6,6,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8709},"difficulty":3},{"regions":[1,1,1,0,2,2,8,8,3,8,1,1,0,0,2,8,3,3,8,8,1,1,2,2,8,3,3,7,8,8,8,8,8,8,8,3,7,8,4,4,8,6,6,8,5,7,8,4,4,6,6,6,5,5,7,8,8,4,4,6,6,6,6,7,7,8,4,4,4,8,8,6,7,7,8,8,8,8,8,6,6],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":9866},"difficulty":3},{"regions":[2,2,0,0,0,0,1,1,1,5,2,2,2,2,2,1,1,1,5,5,5,4,2,3,3,3,3,5,5,4,4,2,3,3,8,8,8,5,4,4,4,4,8,8,8,8,5,7,7,4,8,8,8,8,8,5,7,7,4,8,8,6,8,8,8,7,7,8,8,8,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":10798},"difficulty":3},{"regions":[1,1,1,1,0,0,2,2,2,1,3,3,1,0,2,2,8,8,4,3,3,3,3,2,2,8,8,4,4,3,3,8,8,8,8,5,4,4,3,8,8,8,5,5,5,4,7,7,7,7,8,5,5,5,7,7,7,7,7,8,6,5,5,7,7,7,7,8,8,6,5,5,7,7,7,7,8,8,8,8,5],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":11410},"difficulty":3},{"regions":[0,0,0,3,3,3,1,1,1,2,2,2,3,3,1,1,1,1,2,8,2,3,3,3,1,1,5,8,8,4,4,3,8,8,8,5,8,6,4,4,4,8,8,5,5,8,6,6,6,8,8,8,8,5,8,6,6,6,8,7,5,5,5,8,6,6,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":13328},"difficulty":3},{"regions":[0,0,0,1,1,1,2,2,2,3,3,0,1,1,4,2,2,2,3,4,4,4,4,4,2,5,5,3,3,4,5,4,5,5,5,8,8,4,4,5,5,5,5,5,8,8,6,6,6,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":15197},"difficulty":3},{"regions":[8,0,0,0,1,1,1,1,1,8,0,2,2,1,1,3,3,1,8,0,2,2,2,1,3,3,3,8,4,4,4,3,3,3,5,5,8,6,4,7,7,5,5,5,5,8,6,4,7,7,7,7,5,8,8,6,6,8,7,5,5,5,8,8,6,6,8,7,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":5,"nodes":17592},"difficulty":3}];
+const CAT_PUZZLES = [{"regions":[8,8,8,8,8,1,8,0,8,8,8,8,8,8,1,8,8,8,8,3,8,8,8,8,8,8,2,3,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,8,7,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"difficulty":0,"metrics":{"remaining":0,"singletons":4,"smallest":1,"nodes":234}},{"regions":[8,8,0,1,1,1,1,1,1,8,8,1,1,1,1,1,8,8,8,1,1,1,3,3,8,8,2,8,5,5,5,3,4,4,8,8,8,8,5,5,4,4,4,4,8,8,8,5,5,4,4,4,4,8,6,8,8,5,5,4,4,4,8,6,6,8,5,5,8,7,4,8,8,8,8,8,8,8,8,8,8],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":0,"singletons":3,"humanRules":"forced-cells-only"},"difficulty":1},{"regions":[1,1,1,1,8,0,0,0,8,1,1,1,1,8,8,0,0,8,4,4,1,1,3,8,8,2,8,4,8,8,3,3,5,8,8,8,4,4,8,3,3,5,5,5,8,4,4,8,5,5,5,8,8,8,6,8,8,5,5,5,8,8,8,6,8,8,7,5,5,5,5,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":0,"singletons":2,"humanRules":"forced-cells-only"},"difficulty":1},{"regions":[2,0,0,8,1,1,1,1,1,2,8,8,8,1,1,1,1,1,2,8,1,1,1,1,1,1,8,2,8,3,3,3,1,1,1,8,2,8,4,6,3,1,1,8,8,2,8,4,6,6,8,8,8,5,8,8,4,6,7,7,8,5,5,8,4,4,7,7,7,8,5,5,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":1288},"difficulty":2},{"regions":[1,1,1,1,0,8,8,8,8,1,1,0,1,0,8,8,8,8,8,0,0,0,0,2,8,8,8,8,8,8,3,3,2,2,8,8,8,4,8,3,8,8,8,8,8,4,4,8,8,8,5,5,5,5,7,7,7,8,8,6,6,6,5,7,7,7,7,8,8,8,6,8,7,7,7,7,7,7,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2282},"difficulty":2},{"regions":[8,8,8,8,8,1,0,0,0,8,3,8,8,8,1,1,0,0,8,3,8,8,8,8,8,8,2,3,3,8,8,8,4,4,8,2,8,8,8,8,4,4,4,2,2,8,5,5,5,5,6,4,4,6,8,7,7,5,5,6,6,6,6,8,7,7,5,5,5,6,6,6,8,8,8,8,5,5,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2920},"difficulty":2},{"regions":[8,8,0,0,0,0,1,8,8,8,8,0,0,3,1,1,8,2,8,8,0,3,3,3,1,8,2,8,8,0,0,3,8,8,8,2,8,8,3,3,3,8,8,4,2,8,8,8,5,5,8,4,4,2,6,8,5,5,5,8,7,4,2,6,8,5,5,5,8,7,4,4,8,8,8,8,8,8,8,8,4],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3008},"difficulty":2},{"regions":[0,0,0,8,8,8,8,8,8,0,2,2,8,3,3,8,1,1,0,0,2,8,3,3,8,8,8,0,0,0,0,3,5,4,8,8,8,8,8,5,3,5,4,7,8,8,6,8,5,5,5,4,7,8,8,6,6,6,6,7,7,7,8,8,8,6,6,6,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3303},"difficulty":2},{"regions":[1,1,1,1,3,8,0,0,8,1,1,1,3,3,8,8,2,8,1,4,3,3,3,3,8,2,8,1,4,4,3,3,3,8,8,8,1,4,3,3,5,5,5,5,8,6,4,4,4,8,5,8,5,8,6,4,7,4,8,5,8,5,8,6,7,7,7,8,5,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3947},"difficulty":2},{"regions":[1,1,0,0,2,8,8,8,8,1,1,0,0,2,8,8,8,8,1,1,2,2,2,8,3,3,3,1,1,2,8,8,8,3,8,3,4,4,4,8,8,8,8,8,3,4,4,8,8,6,8,8,5,3,7,7,8,8,6,6,6,5,5,7,8,8,8,8,8,6,6,5,7,7,8,8,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":4228},"difficulty":2},{"regions":[0,0,0,0,0,8,8,8,8,0,0,0,2,2,8,8,8,1,0,2,2,2,2,2,8,1,1,0,0,2,2,3,8,8,4,1,8,0,5,3,3,8,4,4,4,8,5,5,5,8,8,8,7,7,8,6,6,5,5,8,8,7,7,8,8,8,8,5,8,8,7,7,8,8,8,8,8,8,8,8,7],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4355},"difficulty":2},{"regions":[2,2,0,0,0,0,1,1,1,2,2,2,2,2,1,1,1,1,8,8,8,8,2,2,3,1,8,8,4,4,8,8,2,3,1,8,8,8,4,8,5,5,5,1,8,8,6,4,8,8,5,5,5,8,8,6,4,8,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4425},"difficulty":2},{"regions":[8,8,8,8,8,1,1,0,0,8,8,8,8,8,1,0,0,2,8,8,8,1,1,1,1,0,2,3,8,8,8,8,8,8,8,2,3,3,5,5,4,4,4,8,2,3,3,5,5,5,5,6,8,2,3,7,7,5,5,5,6,8,8,3,7,7,8,5,5,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":4735},"difficulty":2},{"regions":[0,0,0,0,0,1,1,1,1,8,8,8,8,8,8,1,1,1,8,2,8,8,2,8,1,1,3,8,2,2,2,2,8,8,1,3,2,2,2,4,8,8,5,5,3,7,8,8,4,4,8,5,3,3,7,8,8,6,6,8,5,5,8,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4863},"difficulty":2},{"regions":[0,0,0,0,0,0,0,1,1,5,4,0,0,0,0,8,8,1,5,4,4,2,3,8,8,8,1,5,4,4,2,3,3,8,8,1,5,5,4,4,4,4,8,8,8,5,5,8,7,4,4,4,8,8,5,5,8,7,4,7,4,6,8,5,5,8,7,7,7,6,6,8,5,5,8,8,8,8,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":5626},"difficulty":2},{"regions":[1,1,0,0,0,2,2,2,8,1,1,3,0,2,2,8,8,8,1,1,3,3,3,2,8,8,8,1,1,3,3,8,8,8,8,8,1,4,3,3,8,8,5,8,8,4,4,3,7,8,6,5,5,5,4,4,3,7,8,6,6,5,5,7,7,7,7,8,6,5,5,8,7,7,7,7,8,8,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":5658},"difficulty":2},{"regions":[8,8,8,8,8,0,0,1,1,8,2,2,2,8,0,0,0,1,8,2,2,2,2,2,3,0,1,8,2,2,4,3,3,3,1,1,8,8,5,4,3,3,3,1,1,8,5,5,4,8,8,8,8,1,8,7,5,5,8,8,6,6,6,8,7,7,7,8,6,6,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5797},"difficulty":2},{"regions":[8,0,0,0,0,2,2,1,1,8,8,8,8,8,2,2,2,1,6,6,4,8,2,2,2,2,2,6,6,4,8,8,3,3,2,2,6,6,4,8,8,8,3,5,5,6,6,8,8,8,5,5,5,5,8,6,6,8,8,8,8,8,5,8,8,8,8,7,7,7,8,5,8,7,7,7,7,7,7,7,5],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5848},"difficulty":2},{"regions":[8,0,0,0,0,0,0,1,1,8,2,2,2,2,0,0,1,1,8,4,4,2,2,3,3,1,1,8,4,4,4,4,4,3,1,1,8,4,4,4,8,8,8,8,8,8,5,5,4,4,8,8,8,8,8,5,7,7,6,6,6,6,8,8,7,7,7,6,6,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5972},"difficulty":2},{"regions":[8,8,8,8,8,1,0,0,0,3,3,3,8,8,1,1,2,2,3,3,3,3,8,8,8,8,2,3,5,8,8,8,4,4,8,8,5,5,5,8,4,4,4,8,6,7,7,5,8,8,4,6,6,6,7,7,5,8,8,4,6,6,6,8,7,5,8,6,6,6,6,6,8,8,8,8,6,6,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6359},"difficulty":2},{"regions":[8,0,0,0,0,0,8,1,1,8,8,8,0,2,2,8,1,1,5,5,8,2,2,3,8,1,1,5,5,8,8,8,3,8,8,1,5,5,4,4,8,8,8,6,6,5,5,5,4,8,6,6,6,6,8,8,8,8,8,8,8,6,8,8,8,8,8,7,7,8,6,8,8,7,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":2},{"regions":[8,8,0,8,8,2,2,2,2,8,8,0,8,1,1,1,2,2,6,8,8,8,8,8,8,4,2,6,8,5,3,3,8,8,4,4,6,8,5,5,3,3,3,4,4,6,8,5,5,3,3,3,7,7,6,8,3,3,3,8,8,8,7,8,8,8,3,8,8,7,7,7,8,8,8,8,8,7,7,7,7],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":3},{"regions":[1,1,1,0,3,3,3,3,3,1,1,0,0,2,3,3,3,3,2,2,2,2,2,4,3,8,3,8,8,8,2,4,4,4,8,3,8,8,4,4,4,8,8,8,5,7,8,8,8,8,8,8,5,5,7,7,8,8,8,6,6,6,5,7,8,8,7,8,6,5,5,5,7,7,7,7,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6685},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,3,4,4,0,1,1,1,1,8,3,3,4,4,4,1,2,2,8,3,3,3,4,5,1,5,2,8,8,4,4,4,5,5,5,5,8,8,8,8,8,8,8,8,5,8,8,8,8,6,6,8,8,8,8,6,6,6,6,6,7,7,7,8,6,6,6,6,6,6,7,7,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6803},"difficulty":3},{"regions":[0,0,0,0,0,0,0,2,2,1,1,1,0,0,0,2,2,2,1,1,8,8,8,8,8,2,8,4,1,1,8,3,8,8,8,8,4,4,3,3,3,3,3,8,8,6,4,5,5,5,5,3,3,8,6,4,4,4,7,5,8,8,8,6,4,4,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7164},"difficulty":3},{"regions":[2,2,0,0,0,1,1,1,1,2,2,0,0,0,8,1,1,8,8,2,2,0,0,8,8,8,8,8,2,8,8,8,8,3,3,3,8,8,8,4,5,5,5,3,3,7,8,8,4,6,6,5,3,3,7,7,8,6,6,5,5,3,3,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7494},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,8,8,8,8,8,8,8,1,1,8,5,8,2,2,8,8,1,1,5,5,2,2,3,3,8,1,1,5,5,4,4,4,3,8,6,6,5,5,5,4,8,8,8,6,6,8,8,5,8,8,7,8,6,8,8,8,8,8,7,7,8,8,8,8,8,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7532},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,1,2,0,3,0,0,8,1,1,1,2,0,3,0,0,8,8,1,1,2,0,3,3,3,8,8,5,5,2,2,4,3,3,8,5,5,5,2,2,4,4,8,8,8,8,5,2,2,6,6,6,6,6,8,8,8,2,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7684},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,8,0,2,8,8,8,8,1,1,1,0,2,2,8,8,1,1,1,1,0,2,8,8,3,4,4,1,7,8,8,8,5,3,4,4,4,7,8,6,6,5,5,4,4,7,7,8,6,6,6,5,8,4,7,7,8,8,8,6,5,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8287},"difficulty":3},{"regions":[0,0,1,2,2,2,2,2,2,0,1,1,1,1,1,2,2,2,0,0,4,4,4,2,2,2,5,3,3,4,4,4,2,2,5,5,6,8,4,8,8,8,5,5,5,6,8,8,8,8,8,8,5,8,6,6,6,6,7,8,8,8,8,6,6,6,7,7,7,7,8,8,6,6,6,6,6,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8709},"difficulty":3},{"regions":[1,1,1,0,2,2,8,8,3,8,1,1,0,0,2,8,3,3,8,8,1,1,2,2,8,3,3,7,8,8,8,8,8,8,8,3,7,8,4,4,8,6,6,8,5,7,8,4,4,6,6,6,5,5,7,8,8,4,4,6,6,6,6,7,7,8,4,4,4,8,8,6,7,7,8,8,8,8,8,6,6],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":9866},"difficulty":3},{"regions":[2,2,0,0,0,0,1,1,1,5,2,2,2,2,2,1,1,1,5,5,5,4,2,3,3,3,3,5,5,4,4,2,3,3,8,8,8,5,4,4,4,4,8,8,8,8,5,7,7,4,8,8,8,8,8,5,7,7,4,8,8,6,8,8,8,7,7,8,8,8,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":10798},"difficulty":3},{"regions":[1,1,1,1,0,0,2,2,2,1,3,3,1,0,2,2,8,8,4,3,3,3,3,2,2,8,8,4,4,3,3,8,8,8,8,5,4,4,3,8,8,8,5,5,5,4,7,7,7,7,8,5,5,5,7,7,7,7,7,8,6,5,5,7,7,7,7,8,8,6,5,5,7,7,7,7,8,8,8,8,5],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":11410},"difficulty":3},{"regions":[0,0,0,3,3,3,1,1,1,2,2,2,3,3,1,1,1,1,2,8,2,3,3,3,1,1,5,8,8,4,4,3,8,8,8,5,8,6,4,4,4,8,8,5,5,8,6,6,6,8,8,8,8,5,8,6,6,6,8,7,5,5,5,8,6,6,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":13328},"difficulty":3},{"regions":[0,0,0,1,1,1,2,2,2,3,3,0,1,1,4,2,2,2,3,4,4,4,4,4,2,5,5,3,3,4,5,4,5,5,5,8,8,4,4,5,5,5,5,5,8,8,6,6,6,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":15197},"difficulty":3},{"regions":[8,0,0,0,1,1,1,1,1,8,0,2,2,1,1,3,3,1,8,0,2,2,2,1,3,3,3,8,4,4,4,3,3,3,5,5,8,6,4,7,7,5,5,5,5,8,6,4,7,7,7,7,5,8,8,6,6,8,7,5,5,5,8,8,6,6,8,7,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":5,"nodes":17592},"difficulty":3}];
 
 const CAT_LEGACY_PUZZLES = [{"regions":[8,8,8,8,8,1,8,0,8,8,8,8,8,8,1,8,8,8,8,3,8,8,8,8,8,8,2,3,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,8,7,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3]},{"regions":[8,8,0,0,0,8,8,8,1,8,8,8,8,8,8,8,8,1,8,8,8,8,2,8,8,8,8,8,8,8,8,8,3,3,8,8,8,6,4,8,8,8,8,8,8,8,6,8,8,8,8,8,5,8,8,6,6,8,8,7,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0]},{"regions":[0,0,8,8,8,8,8,8,8,8,8,8,8,8,8,1,8,8,2,8,8,8,8,3,8,8,8,8,8,8,3,3,3,8,8,8,8,8,4,8,8,8,8,8,8,8,8,4,6,8,8,8,8,5,8,8,8,6,8,8,8,8,5,8,8,8,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7]},{"regions":[8,8,0,8,8,8,8,8,8,8,8,0,1,1,1,1,8,2,8,8,8,8,1,8,8,8,2,8,8,8,8,3,8,8,8,8,8,8,8,8,8,8,8,4,8,8,8,8,5,5,8,8,8,8,6,8,8,8,8,8,7,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[2,5,8,4,7,3,0,6,1]},{"regions":[8,8,8,8,8,0,8,1,1,8,8,8,8,2,8,8,1,1,8,8,8,2,2,2,8,8,1,8,8,8,8,8,8,3,8,8,8,8,8,4,8,8,8,8,8,8,5,8,8,8,8,8,8,8,8,8,7,8,8,8,8,6,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[5,8,4,6,3,1,7,2,0]},{"regions":[0,0,0,8,8,8,8,8,8,0,8,8,8,8,8,8,1,1,0,8,2,8,8,8,8,8,8,8,8,8,8,3,8,8,8,8,8,8,8,8,8,8,4,8,8,8,8,5,5,5,8,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5]},{"regions":[8,8,8,0,0,8,8,8,8,1,1,8,8,8,8,8,8,8,1,8,8,8,2,8,8,8,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,3,8,8,8,8,8,8,8,5,5,8,8,8,8,8,6,8,5,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,1,4,8,2,7,5,0,6]},{"regions":[8,8,8,8,8,8,0,0,8,8,8,1,8,8,8,8,8,8,8,8,8,8,8,8,8,2,8,8,4,3,3,3,5,8,8,8,8,4,8,8,8,5,8,8,8,8,4,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8]},{"regions":[8,0,0,8,8,8,8,8,8,8,0,8,8,8,8,8,8,1,8,8,8,2,2,8,8,8,1,8,8,4,8,8,3,8,8,8,8,8,4,4,8,3,8,8,8,5,5,8,8,8,8,8,8,8,8,8,8,8,8,8,8,6,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,8,3,5,2,0,7,4,6]},{"regions":[8,0,0,8,8,8,8,8,8,8,0,8,8,1,8,8,8,8,8,8,8,8,8,2,2,2,8,3,8,8,4,8,8,2,8,8,8,8,4,4,8,8,2,8,8,8,8,8,8,8,8,8,5,8,8,8,8,6,8,8,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8]},{"regions":[8,8,8,8,0,8,8,8,8,1,8,8,8,8,8,8,8,8,8,8,8,8,8,2,8,8,8,8,8,8,3,3,8,8,8,8,4,4,8,3,3,8,8,8,8,8,4,8,3,8,8,8,8,5,8,8,8,8,8,8,6,8,5,8,8,7,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8],"solution":[4,0,5,3,1,8,6,2,7]},{"regions":[8,8,0,0,8,8,8,1,8,8,8,8,8,8,8,1,1,8,8,2,8,8,8,8,8,8,8,8,2,8,8,8,8,8,3,3,8,8,8,4,8,8,5,8,3,8,8,8,4,8,8,5,8,8,8,8,8,8,6,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5]}];
 
@@ -56,7 +56,7 @@ const MOSDOKU_ARCHIVES = (() => {
       const name=decoder.decode(bytes.subarray(at+46,at+46+nameLength));at+=46+nameLength+extra+comment;
       if(!safeName(name))throw Error('archive-path');
       if(name.endsWith('/')||name.startsWith('__MACOSX/')||/(^|\/)\./.test(name))continue;
-      if(!/\.(jpe?g|png|webp|avif)$/i.test(name)&&name!=='mosdoku.json')continue;
+      if(!/\.(jpe?g|png|webp|avif|bin)$/i.test(name)&&name!=='mosdoku.json')continue;
       if(flags&1||![0,8].includes(method)||size>maxFile||local+30>bytes.length||view.getUint32(local,true)!==0x04034b50)throw Error('archive-format');
       total+=size;if(total>maxTotal)throw Error('archive-size');
       const start=local+30+view.getUint16(local+26,true)+view.getUint16(local+28,true);
@@ -135,7 +135,7 @@ const MOSDOKU_ARCHIVES = (() => {
   let statsTimer;
   let currentPhoto = null, view = 'mosaic', pendingClick = null;
   const doubleClickDelay = 320;
-  let audio, lastDot=0, soundOn=localStorage.getItem('ph.mosdoku.sound')!=='off';
+  let dissolveBuffer, audio, lastDot=0, soundOn=localStorage.getItem('ph.mosdoku.sound')!=='off';
   const soundCopy={ru:['Выключить звук','Включить звук'],kk:['Дыбысты өшіру','Дыбысты қосу'],en:['Mute sound','Enable sound'],fr:['Couper le son','Activer le son']};
   function sound(kind){
     if(!soundOn)return;
@@ -143,6 +143,10 @@ const MOSDOKU_ARCHIVES = (() => {
     if(kind==='dot')lastDot=performance.now();
     try{
       audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});
+      if(kind==='dissolve'){
+        if(!dissolveBuffer){dissolveBuffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*.5),audio.sampleRate);const data=dissolveBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.4;}
+        const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),now=audio.currentTime;source.buffer=dissolveBuffer;filter.type='lowpass';filter.frequency.setValueAtTime(2800,now);filter.frequency.exponentialRampToValueAtTime(450,now+.45);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.11,now+.07);gain.gain.exponentialRampToValueAtTime(.0001,now+.5);source.connect(filter).connect(gain).connect(audio.destination);source.start();return;
+      }
       const notes=kind==='win'?[523,659,784,1046]:kind==='piece'?[523,784]:kind==='error'?[160,110]:[420];
       notes.forEach((frequency,index)=>{const osc=audio.createOscillator(),gain=audio.createGain(),start=audio.currentTime+index*.09;
         osc.type=kind==='error'?'triangle':'sine';osc.frequency.value=frequency;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.065,start+.008);gain.gain.exponentialRampToValueAtTime(.0001,start+.12);osc.connect(gain).connect(audio.destination);osc.start(start);osc.stop(start+.14);});
@@ -206,7 +210,7 @@ const MOSDOKU_ARCHIVES = (() => {
     if(!reward) {
       if(!id)return null;
       if(!photoCache.has(id)){
-        const loading=photoStore('get',id).then(photo=>photo?.data instanceof Blob?{data:URL.createObjectURL(photo.data),ratio:photo.ratio}:photo);
+        const loading=photoStore('get',id).then(async photo=>{if(!photo)return null;const opened=await openPhoto(photo);return opened.data instanceof Blob?{data:URL.createObjectURL(opened.data),ratio:opened.ratio}:opened;});
         photoCache.set(id,loading);loading.catch(()=>photoCache.delete(id));
       }
       return photoCache.get(id);
@@ -261,11 +265,11 @@ const MOSDOKU_ARCHIVES = (() => {
     document.title = text(0) + ' · PortHub';
     document.querySelector('h1').textContent = text(0);
     document.querySelector('.brand').href = new URL('../../'+lang+'/', document.baseURI).href;
-    $('level').textContent = text(1) + ' ' + (state.level+1) + '';
+    $('level').textContent = text(1) + ' ' + ((activePack()?.puzzle??state.level)+1) + '';
     $('difficulty').textContent = progression[lang][board().difficulty || 0];
     $('best').textContent = progression[lang][4] + ' ' + state.best;
     $('lives').textContent=runCopy[lang][2]+' '+('❤️'.repeat(livesLeft())||'♡');
-    $('play-mode').value=state.mode;$('play-mode').options[0].textContent=runCopy[lang][0];$('play-mode').options[1].textContent=runCopy[lang][1];
+    $('play-mode').value=state.mode;$('play-mode').disabled=activePack()?.origin==='shared'&&!!activePack()?.playMode;$('play-mode').options[0].textContent=runCopy[lang][0];$('play-mode').options[1].textContent=runCopy[lang][1];
     $('play-mode').ariaLabel=runCopy[lang][0]+' / '+runCopy[lang][1];
     $('level-choice').ariaLabel=runCopy[lang][3];$('share-level').textContent=runCopy[lang][4];$('restart-level').textContent=runCopy[lang][5];
     $('level-choice').replaceChildren();
@@ -399,9 +403,10 @@ const MOSDOKU_ARCHIVES = (() => {
       return;
     }
     state.cats.push(i); state.marks = state.marks.filter(x=>x!==i);
-    if ((state.cats.length===9||activePack()?.mode==='sequence') && rewardId() && !state.collected.includes(rewardId())) state.collected.push(rewardId());
+    if ((state.cats.length===9||(activePack()?.mode==='sequence'&&activePack()?.reveal!=='complete')) && rewardId() && !state.collected.includes(rewardId())) state.collected.push(rewardId());
+    if(state.cats.length===9&&activePack()?.reveal==='complete')for(const id of activePack().frames)if(!state.collected.includes(id))state.collected.push(id);
     sound(state.cats.length===9?'win':'piece');if(state.cats.length===9)completeBoard();
-    save(); render(); show('mosaic');
+    save(); render(); if(activePack()?.reveal!=='complete'||state.cats.length===9)show('mosaic');
   }
   function fitPhoto() {
     const ratio = Number($('image').dataset.ratio);
@@ -412,17 +417,24 @@ const MOSDOKU_ARCHIVES = (() => {
     $('picture').style.width = width+'px';
     $('picture').style.height = width/ratio+'px';
   }
-  function paintMosaic(complete = false, photo = currentPhoto) {
+  let paintTicket=0;const shownProgress=new Map();
+  async function paintMosaic(complete = false, photo = currentPhoto) {
+    const ticket=++paintTicket;$('picture').hidden=true;
+    await readyStickers(validBlocks(activePack()?.blocks));
+    if(ticket!==paintTicket)return false;
     $('image').src = photo.data;
+    await $('image').decode();if(ticket!==paintTicket||!$('reward').open)return false;
     $('image').dataset.ratio = photo.ratio;
     $('image').alt = text(5);
-    fitPhoto(); $('covers').replaceChildren();
-    for(let i=0;i<9;i++) {
+    $('picture').hidden=false;fitPhoto(); $('covers').replaceChildren();
+    const blocks=validBlocks(activePack()?.blocks),total=9,opened=state.cats.length,progressKey=runKey(),previous=shownProgress.get(progressKey)??Math.max(0,opened-1);let animate=false;
+    for(let i=0;i<total;i++) {
       const cover=document.createElement('div'); cover.className='cover';
-      cover.classList.toggle('open', complete || i<state.cats.length);
-      cover.style.opacity = String(1-Math.min(state.cats.length,8)*.015);
+      styleBlock(cover,blocks[i]);const order=validOrder(activePack()?.revealOrder).indexOf(i),open=complete||order<opened;cover.classList.toggle('open',open);if(open&&order>=previous&&order<opened){cover.classList.add('dissolving');animate=true;}
+      cover.style.opacity = open?'0':String(1-Math.min(state.cats.length,8)*.015);
       $('covers').append(cover);
     }
+    shownProgress.set(progressKey,opened);if(animate)sound('dissolve');return true;
   }
   async function show(kind) {
     view = kind;
@@ -430,19 +442,21 @@ const MOSDOKU_ARCHIVES = (() => {
     if(!$('reward').open) { history.pushState({catDialog:true},''); $('reward').showModal(); }
     $('dialog-title').textContent = kind==='mosaic' && state.source!=='packs' && state.cats.length===9 && state.level===MOSDOKU_MAX_LEVELS-1 ? progression[lang][5] : text(kind==='help'?19:kind==='collection'?6:state.cats.length===9?10:5);
     if(kind==='failed')$('dialog-title').textContent=runCopy[lang][6];
-    $('dialog-info').textContent = kind==='help' ? text(8) : '';
+    $('dialog-info').textContent = kind==='help' ? text(8)+' '+bc()[14]+' '+bc()[15]+' '+bc()[21] : '';
     $('picture').hidden = true; $('gallery').replaceChildren();
     $('export-panel').hidden=kind!=='export';
     $('next').hidden = state.cats.length!==9 || kind!=='mosaic' || (state.source!=='packs' && state.level>=MOSDOKU_MAX_LEVELS-1);
     $('next').textContent=kind==='failed'?runCopy[lang][7]:text(11);
     if(kind==='failed')$('next').hidden=false;
+    if(kind==='uses'){const info=useCases[lang];$('dialog-title').textContent=info[0];$('dialog-info').replaceChildren(...info[1].map(copy=>{const paragraph=document.createElement('p');paragraph.textContent=copy;return paragraph;}));$('next').hidden=true;return;}
+    if (kind==='mosaic' && activePack()?.reveal==='complete' && state.cats.length<9){$('dialog-info').textContent=bc()[17];return;}
     if (kind==='mosaic') {
       $('dialog-info').textContent=galleryCopy[lang][3];
       try {
         const photo=await getPhoto(rewardId());
         if(request!==mosaicRequest || !$('reward').open)return;
         currentPhoto=photo;
-        if(photo){$('dialog-info').textContent='';$('picture').hidden=false;paintMosaic(activePack()?.mode==='sequence');}
+        if(photo){if(await paintMosaic(activePack()?.mode==='sequence')){$('dialog-info').textContent='';await beginViewing();}}
         else $('dialog-info').textContent=text(13);
       } catch {if(request===mosaicRequest)$('dialog-info').textContent=galleryCopy[lang][4];}
     }
@@ -454,7 +468,7 @@ const MOSDOKU_ARCHIVES = (() => {
           if(!photo || !$('reward').open || view!=='collection' || request!==mosaicRequest) continue;
           const button=document.createElement('button'), img=document.createElement('img');
           img.src=photo.data;img.alt=text(5);button.append(img);
-          button.onclick=()=>{$('picture').hidden=false;paintMosaic(true,photo);};
+          button.onclick=()=>{paintMosaic(true,photo).catch(()=>{$('dialog-info').textContent=galleryCopy[lang][4];});};
           $('gallery').append(button);
         } catch { $('dialog-info').textContent=text(16); }
       }
@@ -479,14 +493,14 @@ const MOSDOKU_ARCHIVES = (() => {
   $('next').onclick=()=>{
     if(view==='failed'){state.cats=[];state.marks=[];state.errors=0;save();render();closeDialog();return;}
     if((state.source!=='packs'&&state.level>=MOSDOKU_MAX_LEVELS-1) || state.cats.length!==9)return;
-    saveRun();state.level++;state.best=Math.max(state.best,state.level+1);state.legacy=false;
+    saveRun();state.level++;if(activePack()?.playMode)state.mode=activePack().playMode;state.best=Math.max(state.best,state.level+1);state.legacy=false;
     restoreRun();save();render();closeDialog();
   };
   $('go-level').onclick=()=>{const n=Number($('jump-level').value);if(!Number.isSafeInteger(n)||n<1||n>MOSDOKU_MAX_LEVELS)return;saveRun();state.level=n-1;state.legacy=false;if(state.source==='packs')state.source='gallery';restoreRun();save();render();};
   $('play-mode').onchange=()=>{saveRun();state.mode=$('play-mode').value;restoreRun();save();render();};
   $('level-choice').onchange=()=>{
     saveRun();const [kind,id]=$('level-choice').value.split(':'),index=Number(id);
-    if(kind==='pack'){state.source='packs';state.packStart=state.level-index;}
+    if(kind==='pack'){state.source='packs';state.packStart=state.level-index;state.mode=userPacks[index].playMode||state.mode;}
     else{state.level=index;state.legacy=false;if(state.source==='packs')state.source='gallery';}
     state.best=Math.max(state.best,state.level+1);restoreRun();save();render();
   };
@@ -535,12 +549,13 @@ const MOSDOKU_ARCHIVES = (() => {
     $('source-note').hidden=pack?.origin!=='shared';
     $('source-note').textContent=t[23]+(pack?.author?' '+extra[1]+': '+pack.author:'');
     if(pack)$('source').selectedOptions[0].textContent=t[24]+' · '+pack.name+(pack.origin==='shared'?' ★':'');
-    $('board').inert=state.source==='packs'&&!userPacks.length;
+    $('board').inert=state.source==='packs'&&!userPacks.length;renderBuilder();
   }
   async function loadPacks(){
     const database=await db;
     userPacks=await new Promise((resolve,reject)=>{const request=database.transaction('packs').objectStore('packs').getAll();request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
-    userPacks=userPacks.filter(p=>p&&Array.isArray(p.frames)&&p.frames.length===9&&p.frames.every(id=>typeof id==='string')&&Number.isInteger(p.puzzle)&&p.puzzle>=0&&p.puzzle<CAT_PUZZLES.length).sort((a,b)=>a.order-b.order);
+    userPacks=userPacks.filter(p=>p&&Array.isArray(p.frames)&&p.frames.length===9&&p.frames.every(id=>typeof id==='string')&&Number.isInteger(p.puzzle)&&p.puzzle>=0&&p.puzzle<MOSDOKU_MAX_LEVELS).sort((a,b)=>a.order-b.order);
+    for(const pack of [...userPacks])if(pack.origin==='shared'&&pack.retention==='view30'&&pack.expiresAt&&pack.expiresAt<=Date.now())await purgeReward(pack);
     if(state.source==='packs'&&!userPacks.length){state.source='gallery';state.level=Math.min(state.level,MOSDOKU_MAX_LEVELS-1);}
     state.cats=state.cats.filter(i=>board().solution[Math.floor(i/9)]===i%9);
     render();
@@ -568,22 +583,30 @@ const MOSDOKU_ARCHIVES = (() => {
     const entries=await MOSDOKU_ARCHIVES.read(file);
     const manifest=entries.has('mosdoku.json')?JSON.parse(new TextDecoder().decode(entries.get('mosdoku.json'))):null;
     if(manifest){
-      if(manifest.format!=='mosdoku'||manifest.version!==1||!Array.isArray(manifest.levels)||manifest.levels.length>100)throw Error('manifest');
+      if(manifest.format!=='mosdoku'||![1,2].includes(manifest.version)||!Array.isArray(manifest.levels)||manifest.levels.length>100)throw Error('manifest');
       return manifest.levels.map(level=>{
-        if(!Array.isArray(level.frames)||level.frames.length!==9||!level.frames.every(name=>typeof name==='string'&&entries.has(name)&&/\.(jpe?g|png|webp|avif)$/i.test(name)))throw Error('manifest');
-        return {name:String(level.name||file.name).slice(0,100),mode:level.mode==='mosaic'?'mosaic':'sequence',origin:'shared',author:String(level.author||'').slice(0,60),puzzle:level.puzzle,frames:level.frames.map(name=>({name,data:entries.get(name)}))};
+        if(!Array.isArray(level.frames)||level.frames.length!==9||!level.frames.every(name=>typeof name==='string'&&entries.has(name)))throw Error('manifest');
+        if(level.retention==='view30'&&typeof level.transferId==='string'&&consumedTransfers().includes(level.transferId))throw Error('consumed');
+        const frames=level.frames.map(name=>{
+          const metadata=manifest.images?.[name];
+          if(metadata?.cryptoVersion===1)return {name,data:entries.get(name),encrypted:metadata};
+          if(!/\.(jpe?g|png|webp|avif)$/i.test(name))throw Error('image-format');
+          return {name,data:entries.get(name)};
+        });
+        return {name:String(level.name||file.name).slice(0,100),mode:level.mode==='mosaic'?'mosaic':'sequence',origin:'shared',author:String(level.author||'').slice(0,60),puzzle:level.puzzle,playMode:level.playMode==='hardcore'?'hardcore':'lives',reveal:level.reveal==='complete'||level.retention==='view30'?'complete':'progressive',retention:level.retention==='view30'?'view30':'keep',transferId:typeof level.transferId==='string'?level.transferId.slice(0,80):crypto.randomUUID(),blocks:validBlocks(level.blocks),revealOrder:validOrder(level.revealOrder),frames};
       });
     }
     const groups=new Map();
     for(const [name,data] of entries){if(!/\.(jpe?g|png|webp|avif)$/i.test(name))continue;const folder=name.includes('/')?name.slice(0,name.lastIndexOf('/')):'';if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push({name,data});}
     return [...groups].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([folder,images])=>({name:folder||file.name.replace(/\.zip$/i,''),mode:images.length===1?'mosaic':'sequence',origin:'local',frames:numberedFrames(images)}));
   }
-  async function importFiles(files,zipped){
-    if(importing||!files.length)return;
-    importing=true;render();$('status').textContent=localText()[15];
+  async function importFiles(files,zipped,preset=null){
+    if(importing||(!files.length&&!preset))return false;
+    importing=true;let imported=false;render();$('status').textContent=localText()[15];
     try{
       const ordered=[...files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));let incoming=[];
-      if(zipped){for(const file of ordered)incoming.push(...await zipPacks(file));}
+      if(preset)incoming=preset;
+      else if(zipped){for(const file of ordered)incoming.push(...await zipPacks(file));}
       else if($('import-mode').value==='sequence'){
         if(ordered.length>9)throw Error('too-many-frames');
         incoming=[{name:localText()[25]+' '+(userPacks.length+1),mode:'sequence',origin:'local',frames:numberedFrames(ordered.map(file=>({name:file.name,data:file})))}];
@@ -591,24 +614,27 @@ const MOSDOKU_ARCHIVES = (() => {
       if(!incoming.length||incoming.length>100)throw Error('empty');
       const photos=new Map(),packs=[];let order=userPacks.reduce((max,p)=>Math.max(max,p.order+1),0);
       for(const incomingPack of incoming){
+        const puzzle=Number.isInteger(incomingPack.puzzle)&&incomingPack.puzzle>=0&&incomingPack.puzzle<MOSDOKU_MAX_LEVELS?incomingPack.puzzle:packs.length%CAT_PUZZLES.length;
         const ids=new Map(),frames=[];
         for(const frame of incomingPack.frames){
           if(!ids.has(frame)){
             // ZIP manifest frames may repeat the same entry by name.
             const duplicate=[...ids].find(([entry])=>entry.name===frame.name);
             if(duplicate)ids.set(frame,duplicate[1]);
-            else{const id=crypto.randomUUID(),blob=frame.data instanceof Blob?frame.data:new Blob([frame.data]);photos.set(id,await preparePhoto(blob));ids.set(frame,id);}
+            else{const id=crypto.randomUUID(),blob=frame.data instanceof Blob?frame.data:new Blob([frame.data]);if(frame.encrypted){const secured={...frame.encrypted,data:blob};const checked=await preparePhoto((await openPhoto(secured)).data);photos.set(id,{...secured,ratio:checked.ratio});}else photos.set(id,await sealPhoto(await preparePhoto(blob),puzzle));ids.set(frame,id);}
           }
           frames.push(ids.get(frame));
         }
-        packs.push({id:crypto.randomUUID(),name:incomingPack.name,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:order++,puzzle:Number.isInteger(incomingPack.puzzle)&&incomingPack.puzzle>=0&&incomingPack.puzzle<CAT_PUZZLES.length?incomingPack.puzzle:packs.length%CAT_PUZZLES.length});
+        packs.push({id:crypto.randomUUID(),name:incomingPack.name,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:order++,puzzle,playMode:incomingPack.playMode==='hardcore'?'hardcore':incomingPack.playMode==='lives'?'lives':state.mode,reveal:incomingPack.reveal==='complete'?'complete':'progressive',retention:incomingPack.retention==='view30'?'view30':'keep',transferId:incomingPack.transferId||crypto.randomUUID(),blocks:validBlocks(incomingPack.blocks),revealOrder:validOrder(incomingPack.revealOrder)});
       }
       const database=await db;
       await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');for(const [id,photo] of photos)tx.objectStore('photos').put(photo,id);for(const pack of packs)tx.objectStore('packs').put(pack);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
-      userPacks.push(...packs);state.packStart=state.level-userPacks.length+packs.length;state.source='packs';state.cats=[];state.marks=[];state.photo=packs[0].frames[0];save();
+      saveRun();if(Number.isInteger(incoming[0].puzzle)){state.level=packs[0].puzzle;state.legacy=false;}state.mode=packs[0].playMode;
+      userPacks.push(...packs);state.packStart=state.level-userPacks.length+packs.length;state.source='packs';state.cats=[];state.marks=[];state.errors=0;state.photo=packs[0].frames[0];save();imported=true;
       navigator.storage?.persist?.().catch(()=>{});$('status').textContent=localText()[16];
-    }catch{$('status').textContent=localText()[17];}
+    }catch(error){console.error('Mosdoku import:',error.name,error.message);$('status').textContent=localText()[17];}
     finally{importing=false;render();$('photo').value='';$('archives').value='';}
+    return imported;
   }
   $('photo').onchange=()=>importFiles($('photo').files,false);
   $('archives').onchange=()=>importFiles($('archives').files,true);
@@ -622,30 +648,34 @@ const MOSDOKU_ARCHIVES = (() => {
       userPacks=[];if(state.source==='packs'){state.source='gallery';state.cats=[];state.marks=[];}preparedExport=null;save();render();
     }catch{$('status').textContent=localText()[17];}
   };
-  const gameLink=()=>new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/').href;
-  $('export-packs').onclick=async()=>{
-    if(!userPacks.length)return;
+  let exportLink='';
+  const gameLink=()=>exportLink||new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/').href;
+  async function exportPackSelection(selection){
+    if(!selection.length)return;
+    const url=new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/');if(selection.length===1){url.searchParams.set('level',selection[0].puzzle+1);url.searchParams.set('mode',selection[0].playMode||state.mode);}exportLink=url.href;
     await show('export');$('dialog-title').textContent=localText()[8];$('dialog-info').textContent=localText()[15];$('export-consent').checked=false;preparedExport=null;
     $('download-packs').disabled=$('share-packs').disabled=true;$('game-link').value=gameLink();
     try{
-      const entries=[],levels=[],sharedIds=new Map();
-      for(const pack of userPacks){
+      const entries=[],levels=[],sharedIds=new Map(),images={};
+      for(const pack of selection){
         const frames=[];
         for(const id of pack.frames){
           if(!sharedIds.has(id)){
-            const photo=await photoStore('get',id);if(!photo)throw Error('missing-photo');
+            let photo=await photoStore('get',id);if(!photo)throw Error('missing-photo');if(!photo.cryptoVersion){const plain=photo.data instanceof Blob?photo:await preparePhoto(await (await fetch(photo.data)).blob());photo=await sealPhoto(plain,pack.puzzle);}
             const bytes=photo.data instanceof Blob?new Uint8Array(await photo.data.arrayBuffer()):new Uint8Array(await (await fetch(photo.data)).arrayBuffer());
-            const name=(levels.length+1)+'/'+(frames.length+1)+'.jpg';sharedIds.set(id,name);entries.push({name,data:bytes});
+            const name=(levels.length+1)+'/'+(frames.length+1)+'.bin';sharedIds.set(id,name);entries.push({name,data:bytes});images[name]={cryptoVersion:photo.cryptoVersion,puzzle:photo.puzzle,salt:photo.salt,iv:photo.iv,ratio:photo.ratio};
           }
           frames.push(sharedIds.get(id));
         }
-        levels.push({name:pack.name,author:pack.author||'',mode:pack.mode,frames,puzzle:pack.puzzle});
+        levels.push({name:pack.name,author:pack.author||'',mode:pack.mode,frames,puzzle:pack.puzzle,playMode:pack.playMode||state.mode,reveal:pack.reveal||'progressive',retention:pack.retention||'keep',transferId:pack.transferId,blocks:validBlocks(pack.blocks),revealOrder:validOrder(pack.revealOrder)});
       }
-      const encoder=new TextEncoder();entries.push({name:'mosdoku.json',data:encoder.encode(JSON.stringify({format:'mosdoku',version:1,levels}))});entries.push({name:'README.txt',data:encoder.encode('Mosdoku\n'+gameLink()+'\n'+localText()[26])});
+      const encoder=new TextEncoder();entries.push({name:'mosdoku.json',data:encoder.encode(JSON.stringify({format:'mosdoku',version:2,levels,images}))});entries.push({name:'README.txt',data:encoder.encode('Mosdoku\n'+gameLink()+'\n'+localText()[26])});
       preparedExport=new File([MOSDOKU_ARCHIVES.write(entries)],'mosdoku-packs.zip',{type:'application/zip'});
       if(view==='export'&&$('reward').open){$('dialog-info').textContent=localText()[26];exportConsent();}
     }catch{$('dialog-info').textContent=localText()[17];}
   };
+  $('export-packs').onclick=()=>exportPackSelection(userPacks);
+  $('export-current').onclick=()=>exportPackSelection(activePack()?[activePack()]:[]);
   function exportConsent(){const disabled=!preparedExport||!$('export-consent').checked;$('download-packs').disabled=$('share-packs').disabled=disabled;}
   $('export-consent').onchange=exportConsent;
   function downloadPacks(){if(!preparedExport||!$('export-consent').checked)return;const url=URL.createObjectURL(preparedExport),a=document.createElement('a');a.href=url;a.download=preparedExport.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('dialog-info').textContent=localText()[27];}
@@ -684,6 +714,7 @@ const MOSDOKU_ARCHIVES = (() => {
       const labels={ru:['Прошли: ',' · без ошибок: '],kk:['Өткендер: ',' · қатесіз: '],en:['Completed: ',' · without mistakes: '],fr:['Terminées : ',' · sans erreur : ']};$('stats').textContent=labels[lang][0]+result.players+labels[lang][1]+result.perfect;$('stats').title=({ru:'Уникальные игроки, вошедшие в аккаунт. Повторные прохождения не увеличивают счётчик.',kk:'Аккаунтқа кірген бірегей ойыншылар. Қайта өту санды көбейтпейді.',en:'Unique signed-in players. Repeat completions do not increase the count.',fr:'Joueurs connectés uniques. Rejouer ne fait pas augmenter le compteur.'})[lang];
     }catch{$('stats').textContent='';}
   }
+  /* MOSDOKU_BUILDER */
   window.addEventListener('ph-mosdoku-level',loadStats);
   render();loadPacks().then(()=>{
     const params=new URLSearchParams(location.search),level=Number(params.get('level'));

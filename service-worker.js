@@ -1,4 +1,4 @@
-const CACHE='porthub-v1.17.25';
+const CACHE='porthub-v1.17.26';
 const ASSETS=[
   './','./index.html','./ru/','./ru/index.html','./kk/','./kk/index.html','./en/','./en/index.html','./fr/','./fr/index.html','./language-route.js','./styles.css','./brand.css','./app.js','./site-ui.js','./loader-overlay.js','./tests-registry.json','./hub-locales.json','./manifest.webmanifest','./icon-porthub-192.png','./icon-porthub-512.png','./og-cover.webp','./robots.txt','./sitemap.xml','./privacy/','./privacy/index.html','./privacy/styles.css','./privacy/app.js','./blog/','./blog/index.html','./blog/styles.css','./blog/app.js','./ru/blog/','./ru/blog/index.html','./kk/blog/','./kk/blog/index.html','./en/blog/','./en/blog/index.html','./fr/blog/','./fr/blog/index.html','./hero-career.webp','./hero-team.webp','./hero-decisions.webp','./hero-environment.webp','./assets/fly-meme.webp','./assets/fly-sprite.png','./assets/fly-sprite-walk2.png','./assets/fly-sprite-groom.png','./modules/dice-fate.html','./modules/dice-variants.js','./modules/fly-game.html','./modules/fly-game.js','./modules/fly-engine.js','./games/','./games/index.html','./games/styles.css','./games/app.js','./games/game-page.js','./games/games-registry.json','./games/last-stand/','./games/last-stand/index.html','./games/tower-defense/last-stand/docs/hero.png','./games/flatland-td/','./games/flatland-td/index.html','./games/tower-defense/flatland-td/branding/flatland-logo-large.png',
   './game-cloud.js','./games/2048/','./games/2048/index.html','./games/2048/styles.css','./games/2048/app.js','./games/2048/cover.svg','./games/2048/LICENSE',
@@ -24,6 +24,7 @@ self.addEventListener('message',event=>{
         const cache=await caches.open(CACHE),root=self.registration.scope;
         const assets=['games/cat-mosaic/','games/cat-mosaic/index.html','games/cat-mosaic/styles.css','games/cat-mosaic/app.js','site-ui.js','language-route.js','icon-porthub-192.png','privacy/','privacy/index.html','privacy/app.js','privacy/styles.css'];
         for(const lang of ['ru','kk','en','fr'])assets.push(lang+'/games/cat-mosaic/',lang+'/games/cat-mosaic/index.html',lang+'/privacy/',lang+'/privacy/index.html');
+        for(const id of ['smile','heart','star','gift'])assets.push('games/cat-mosaic/stickers/'+id+'.svg');
         for(const kind of ['beach','cats'])for(let i=1;i<=10;i++)assets.push('games/cat-mosaic/rewards/'+kind+'-'+String(i).padStart(2,'0')+'.jpg');
         // Bounded concurrency keeps the download light on phones and old laptops.
         for(let i=0;i<assets.length;i+=2)await Promise.all(assets.slice(i,i+2).map(async path=>{

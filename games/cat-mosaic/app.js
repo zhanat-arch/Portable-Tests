@@ -1,4 +1,4 @@
-const CAT_PUZZLES = [{"regions":[8,8,8,8,8,1,8,0,8,8,8,8,8,8,1,8,8,8,8,3,8,8,8,8,8,8,2,3,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,8,7,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"difficulty":0,"metrics":{"remaining":0,"singletons":4,"smallest":1,"nodes":234}},{"regions":[8,8,0,0,0,0,0,8,8,8,0,0,1,0,1,8,8,2,8,0,0,1,1,1,8,8,2,8,1,1,1,3,8,8,2,2,8,1,1,3,3,8,4,4,4,8,8,1,5,5,8,4,4,4,6,8,8,5,5,8,4,4,7,8,8,8,8,8,8,7,4,7,8,8,8,8,8,8,7,7,7],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":8,"singletons":1,"smallest":1,"nodes":1762},"difficulty":1},{"regions":[8,8,8,8,8,8,0,0,8,8,8,1,1,1,8,8,8,8,8,4,4,3,1,1,1,2,8,8,4,4,3,3,3,1,2,2,8,4,8,3,3,1,1,2,2,8,8,8,3,3,5,1,1,2,6,6,8,3,3,5,5,2,2,6,6,8,7,5,5,5,5,5,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":8,"singletons":1,"smallest":1,"nodes":2333},"difficulty":1},{"regions":[2,0,0,8,1,1,1,1,1,2,8,8,8,1,1,1,1,1,2,8,1,1,1,1,1,1,8,2,8,3,3,3,1,1,1,8,2,8,4,6,3,1,1,8,8,2,8,4,6,6,8,8,8,5,8,8,4,6,7,7,8,5,5,8,4,4,7,7,7,8,5,5,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":1288},"difficulty":1},{"regions":[1,1,1,1,0,8,8,8,8,1,1,0,1,0,8,8,8,8,8,0,0,0,0,2,8,8,8,8,8,8,3,3,2,2,8,8,8,4,8,3,8,8,8,8,8,4,4,8,8,8,5,5,5,5,7,7,7,8,8,6,6,6,5,7,7,7,7,8,8,8,6,8,7,7,7,7,7,7,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2282},"difficulty":1},{"regions":[8,8,8,8,8,1,0,0,0,8,3,8,8,8,1,1,0,0,8,3,8,8,8,8,8,8,2,3,3,8,8,8,4,4,8,2,8,8,8,8,4,4,4,2,2,8,5,5,5,5,6,4,4,6,8,7,7,5,5,6,6,6,6,8,7,7,5,5,5,6,6,6,8,8,8,8,5,5,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2920},"difficulty":1},{"regions":[8,8,0,0,0,0,1,8,8,8,8,0,0,3,1,1,8,2,8,8,0,3,3,3,1,8,2,8,8,0,0,3,8,8,8,2,8,8,3,3,3,8,8,4,2,8,8,8,5,5,8,4,4,2,6,8,5,5,5,8,7,4,2,6,8,5,5,5,8,7,4,4,8,8,8,8,8,8,8,8,4],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3008},"difficulty":1},{"regions":[0,0,0,8,8,8,8,8,8,0,2,2,8,3,3,8,1,1,0,0,2,8,3,3,8,8,8,0,0,0,0,3,5,4,8,8,8,8,8,5,3,5,4,7,8,8,6,8,5,5,5,4,7,8,8,6,6,6,6,7,7,7,8,8,8,6,6,6,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3303},"difficulty":1},{"regions":[1,1,1,1,3,8,0,0,8,1,1,1,3,3,8,8,2,8,1,4,3,3,3,3,8,2,8,1,4,4,3,3,3,8,8,8,1,4,3,3,5,5,5,5,8,6,4,4,4,8,5,8,5,8,6,4,7,4,8,5,8,5,8,6,7,7,7,8,5,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3947},"difficulty":2},{"regions":[1,1,0,0,2,8,8,8,8,1,1,0,0,2,8,8,8,8,1,1,2,2,2,8,3,3,3,1,1,2,8,8,8,3,8,3,4,4,4,8,8,8,8,8,3,4,4,8,8,6,8,8,5,3,7,7,8,8,6,6,6,5,5,7,8,8,8,8,8,6,6,5,7,7,8,8,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":4228},"difficulty":2},{"regions":[0,0,0,0,0,8,8,8,8,0,0,0,2,2,8,8,8,1,0,2,2,2,2,2,8,1,1,0,0,2,2,3,8,8,4,1,8,0,5,3,3,8,4,4,4,8,5,5,5,8,8,8,7,7,8,6,6,5,5,8,8,7,7,8,8,8,8,5,8,8,7,7,8,8,8,8,8,8,8,8,7],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4355},"difficulty":2},{"regions":[2,2,0,0,0,0,1,1,1,2,2,2,2,2,1,1,1,1,8,8,8,8,2,2,3,1,8,8,4,4,8,8,2,3,1,8,8,8,4,8,5,5,5,1,8,8,6,4,8,8,5,5,5,8,8,6,4,8,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4425},"difficulty":2},{"regions":[8,8,8,8,8,1,1,0,0,8,8,8,8,8,1,0,0,2,8,8,8,1,1,1,1,0,2,3,8,8,8,8,8,8,8,2,3,3,5,5,4,4,4,8,2,3,3,5,5,5,5,6,8,2,3,7,7,5,5,5,6,8,8,3,7,7,8,5,5,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":4735},"difficulty":2},{"regions":[0,0,0,0,0,1,1,1,1,8,8,8,8,8,8,1,1,1,8,2,8,8,2,8,1,1,3,8,2,2,2,2,8,8,1,3,2,2,2,4,8,8,5,5,3,7,8,8,4,4,8,5,3,3,7,8,8,6,6,8,5,5,8,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4863},"difficulty":2},{"regions":[0,0,0,0,0,0,0,1,1,5,4,0,0,0,0,8,8,1,5,4,4,2,3,8,8,8,1,5,4,4,2,3,3,8,8,1,5,5,4,4,4,4,8,8,8,5,5,8,7,4,4,4,8,8,5,5,8,7,4,7,4,6,8,5,5,8,7,7,7,6,6,8,5,5,8,8,8,8,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":5626},"difficulty":2},{"regions":[1,1,0,0,0,2,2,2,8,1,1,3,0,2,2,8,8,8,1,1,3,3,3,2,8,8,8,1,1,3,3,8,8,8,8,8,1,4,3,3,8,8,5,8,8,4,4,3,7,8,6,5,5,5,4,4,3,7,8,6,6,5,5,7,7,7,7,8,6,5,5,8,7,7,7,7,8,8,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":5658},"difficulty":2},{"regions":[8,8,8,8,8,0,0,1,1,8,2,2,2,8,0,0,0,1,8,2,2,2,2,2,3,0,1,8,2,2,4,3,3,3,1,1,8,8,5,4,3,3,3,1,1,8,5,5,4,8,8,8,8,1,8,7,5,5,8,8,6,6,6,8,7,7,7,8,6,6,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5797},"difficulty":2},{"regions":[8,0,0,0,0,2,2,1,1,8,8,8,8,8,2,2,2,1,6,6,4,8,2,2,2,2,2,6,6,4,8,8,3,3,2,2,6,6,4,8,8,8,3,5,5,6,6,8,8,8,5,5,5,5,8,6,6,8,8,8,8,8,5,8,8,8,8,7,7,7,8,5,8,7,7,7,7,7,7,7,5],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5848},"difficulty":2},{"regions":[8,0,0,0,0,0,0,1,1,8,2,2,2,2,0,0,1,1,8,4,4,2,2,3,3,1,1,8,4,4,4,4,4,3,1,1,8,4,4,4,8,8,8,8,8,8,5,5,4,4,8,8,8,8,8,5,7,7,6,6,6,6,8,8,7,7,7,6,6,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5972},"difficulty":2},{"regions":[8,8,8,8,8,1,0,0,0,3,3,3,8,8,1,1,2,2,3,3,3,3,8,8,8,8,2,3,5,8,8,8,4,4,8,8,5,5,5,8,4,4,4,8,6,7,7,5,8,8,4,6,6,6,7,7,5,8,8,4,6,6,6,8,7,5,8,6,6,6,6,6,8,8,8,8,6,6,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6359},"difficulty":2},{"regions":[8,0,0,0,0,0,8,1,1,8,8,8,0,2,2,8,1,1,5,5,8,2,2,3,8,1,1,5,5,8,8,8,3,8,8,1,5,5,4,4,8,8,8,6,6,5,5,5,4,8,6,6,6,6,8,8,8,8,8,8,8,6,8,8,8,8,8,7,7,8,6,8,8,7,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":2},{"regions":[8,8,0,8,8,2,2,2,2,8,8,0,8,1,1,1,2,2,6,8,8,8,8,8,8,4,2,6,8,5,3,3,8,8,4,4,6,8,5,5,3,3,3,4,4,6,8,5,5,3,3,3,7,7,6,8,3,3,3,8,8,8,7,8,8,8,3,8,8,7,7,7,8,8,8,8,8,7,7,7,7],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":3},{"regions":[1,1,1,0,3,3,3,3,3,1,1,0,0,2,3,3,3,3,2,2,2,2,2,4,3,8,3,8,8,8,2,4,4,4,8,3,8,8,4,4,4,8,8,8,5,7,8,8,8,8,8,8,5,5,7,7,8,8,8,6,6,6,5,7,8,8,7,8,6,5,5,5,7,7,7,7,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6685},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,3,4,4,0,1,1,1,1,8,3,3,4,4,4,1,2,2,8,3,3,3,4,5,1,5,2,8,8,4,4,4,5,5,5,5,8,8,8,8,8,8,8,8,5,8,8,8,8,6,6,8,8,8,8,6,6,6,6,6,7,7,7,8,6,6,6,6,6,6,7,7,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6803},"difficulty":3},{"regions":[0,0,0,0,0,0,0,2,2,1,1,1,0,0,0,2,2,2,1,1,8,8,8,8,8,2,8,4,1,1,8,3,8,8,8,8,4,4,3,3,3,3,3,8,8,6,4,5,5,5,5,3,3,8,6,4,4,4,7,5,8,8,8,6,4,4,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7164},"difficulty":3},{"regions":[2,2,0,0,0,1,1,1,1,2,2,0,0,0,8,1,1,8,8,2,2,0,0,8,8,8,8,8,2,8,8,8,8,3,3,3,8,8,8,4,5,5,5,3,3,7,8,8,4,6,6,5,3,3,7,7,8,6,6,5,5,3,3,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7494},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,8,8,8,8,8,8,8,1,1,8,5,8,2,2,8,8,1,1,5,5,2,2,3,3,8,1,1,5,5,4,4,4,3,8,6,6,5,5,5,4,8,8,8,6,6,8,8,5,8,8,7,8,6,8,8,8,8,8,7,7,8,8,8,8,8,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7532},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,1,2,0,3,0,0,8,1,1,1,2,0,3,0,0,8,8,1,1,2,0,3,3,3,8,8,5,5,2,2,4,3,3,8,5,5,5,2,2,4,4,8,8,8,8,5,2,2,6,6,6,6,6,8,8,8,2,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7684},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,8,0,2,8,8,8,8,1,1,1,0,2,2,8,8,1,1,1,1,0,2,8,8,3,4,4,1,7,8,8,8,5,3,4,4,4,7,8,6,6,5,5,4,4,7,7,8,6,6,6,5,8,4,7,7,8,8,8,6,5,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8287},"difficulty":3},{"regions":[0,0,1,2,2,2,2,2,2,0,1,1,1,1,1,2,2,2,0,0,4,4,4,2,2,2,5,3,3,4,4,4,2,2,5,5,6,8,4,8,8,8,5,5,5,6,8,8,8,8,8,8,5,8,6,6,6,6,7,8,8,8,8,6,6,6,7,7,7,7,8,8,6,6,6,6,6,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8709},"difficulty":3},{"regions":[1,1,1,0,2,2,8,8,3,8,1,1,0,0,2,8,3,3,8,8,1,1,2,2,8,3,3,7,8,8,8,8,8,8,8,3,7,8,4,4,8,6,6,8,5,7,8,4,4,6,6,6,5,5,7,8,8,4,4,6,6,6,6,7,7,8,4,4,4,8,8,6,7,7,8,8,8,8,8,6,6],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":9866},"difficulty":3},{"regions":[2,2,0,0,0,0,1,1,1,5,2,2,2,2,2,1,1,1,5,5,5,4,2,3,3,3,3,5,5,4,4,2,3,3,8,8,8,5,4,4,4,4,8,8,8,8,5,7,7,4,8,8,8,8,8,5,7,7,4,8,8,6,8,8,8,7,7,8,8,8,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":10798},"difficulty":3},{"regions":[1,1,1,1,0,0,2,2,2,1,3,3,1,0,2,2,8,8,4,3,3,3,3,2,2,8,8,4,4,3,3,8,8,8,8,5,4,4,3,8,8,8,5,5,5,4,7,7,7,7,8,5,5,5,7,7,7,7,7,8,6,5,5,7,7,7,7,8,8,6,5,5,7,7,7,7,8,8,8,8,5],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":11410},"difficulty":3},{"regions":[0,0,0,3,3,3,1,1,1,2,2,2,3,3,1,1,1,1,2,8,2,3,3,3,1,1,5,8,8,4,4,3,8,8,8,5,8,6,4,4,4,8,8,5,5,8,6,6,6,8,8,8,8,5,8,6,6,6,8,7,5,5,5,8,6,6,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":13328},"difficulty":3},{"regions":[0,0,0,1,1,1,2,2,2,3,3,0,1,1,4,2,2,2,3,4,4,4,4,4,2,5,5,3,3,4,5,4,5,5,5,8,8,4,4,5,5,5,5,5,8,8,6,6,6,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":15197},"difficulty":3},{"regions":[8,0,0,0,1,1,1,1,1,8,0,2,2,1,1,3,3,1,8,0,2,2,2,1,3,3,3,8,4,4,4,3,3,3,5,5,8,6,4,7,7,5,5,5,5,8,6,4,7,7,7,7,5,8,8,6,6,8,7,5,5,5,8,8,6,6,8,7,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":5,"nodes":17592},"difficulty":3}];
+const CAT_PUZZLES = [{"regions":[8,8,8,8,8,1,8,0,8,8,8,8,8,8,1,8,8,8,8,3,8,8,8,8,8,8,2,3,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,8,7,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"difficulty":0,"metrics":{"remaining":0,"singletons":4,"smallest":1,"nodes":234}},{"regions":[8,8,0,1,1,1,1,1,1,8,8,1,1,1,1,1,8,8,8,1,1,1,3,3,8,8,2,8,5,5,5,3,4,4,8,8,8,8,5,5,4,4,4,4,8,8,8,5,5,4,4,4,4,8,6,8,8,5,5,4,4,4,8,6,6,8,5,5,8,7,4,8,8,8,8,8,8,8,8,8,8],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":0,"singletons":3,"humanRules":"forced-cells-only"},"difficulty":1},{"regions":[1,1,1,1,8,0,0,0,8,1,1,1,1,8,8,0,0,8,4,4,1,1,3,8,8,2,8,4,8,8,3,3,5,8,8,8,4,4,8,3,3,5,5,5,8,4,4,8,5,5,5,8,8,8,6,8,8,5,5,5,8,8,8,6,8,8,7,5,5,5,5,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":0,"singletons":2,"humanRules":"forced-cells-only"},"difficulty":1},{"regions":[2,0,0,8,1,1,1,1,1,2,8,8,8,1,1,1,1,1,2,8,1,1,1,1,1,1,8,2,8,3,3,3,1,1,1,8,2,8,4,6,3,1,1,8,8,2,8,4,6,6,8,8,8,5,8,8,4,6,7,7,8,5,5,8,4,4,7,7,7,8,5,5,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":1288},"difficulty":2},{"regions":[1,1,1,1,0,8,8,8,8,1,1,0,1,0,8,8,8,8,8,0,0,0,0,2,8,8,8,8,8,8,3,3,2,2,8,8,8,4,8,3,8,8,8,8,8,4,4,8,8,8,5,5,5,5,7,7,7,8,8,6,6,6,5,7,7,7,7,8,8,8,6,8,7,7,7,7,7,7,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2282},"difficulty":2},{"regions":[8,8,8,8,8,1,0,0,0,8,3,8,8,8,1,1,0,0,8,3,8,8,8,8,8,8,2,3,3,8,8,8,4,4,8,2,8,8,8,8,4,4,4,2,2,8,5,5,5,5,6,4,4,6,8,7,7,5,5,6,6,6,6,8,7,7,5,5,5,6,6,6,8,8,8,8,5,5,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":2920},"difficulty":2},{"regions":[8,8,0,0,0,0,1,8,8,8,8,0,0,3,1,1,8,2,8,8,0,3,3,3,1,8,2,8,8,0,0,3,8,8,8,2,8,8,3,3,3,8,8,4,2,8,8,8,5,5,8,4,4,2,6,8,5,5,5,8,7,4,2,6,8,5,5,5,8,7,4,4,8,8,8,8,8,8,8,8,4],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3008},"difficulty":2},{"regions":[0,0,0,8,8,8,8,8,8,0,2,2,8,3,3,8,1,1,0,0,2,8,3,3,8,8,8,0,0,0,0,3,5,4,8,8,8,8,8,5,3,5,4,7,8,8,6,8,5,5,5,4,7,8,8,6,6,6,6,7,7,7,8,8,8,6,6,6,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3303},"difficulty":2},{"regions":[1,1,1,1,3,8,0,0,8,1,1,1,3,3,8,8,2,8,1,4,3,3,3,3,8,2,8,1,4,4,3,3,3,8,8,8,1,4,3,3,5,5,5,5,8,6,4,4,4,8,5,8,5,8,6,4,7,4,8,5,8,5,8,6,7,7,7,8,5,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":3947},"difficulty":2},{"regions":[1,1,0,0,2,8,8,8,8,1,1,0,0,2,8,8,8,8,1,1,2,2,2,8,3,3,3,1,1,2,8,8,8,3,8,3,4,4,4,8,8,8,8,8,3,4,4,8,8,6,8,8,5,3,7,7,8,8,6,6,6,5,5,7,8,8,8,8,8,6,6,5,7,7,8,8,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":4228},"difficulty":2},{"regions":[0,0,0,0,0,8,8,8,8,0,0,0,2,2,8,8,8,1,0,2,2,2,2,2,8,1,1,0,0,2,2,3,8,8,4,1,8,0,5,3,3,8,4,4,4,8,5,5,5,8,8,8,7,7,8,6,6,5,5,8,8,7,7,8,8,8,8,5,8,8,7,7,8,8,8,8,8,8,8,8,7],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4355},"difficulty":2},{"regions":[2,2,0,0,0,0,1,1,1,2,2,2,2,2,1,1,1,1,8,8,8,8,2,2,3,1,8,8,4,4,8,8,2,3,1,8,8,8,4,8,5,5,5,1,8,8,6,4,8,8,5,5,5,8,8,6,4,8,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4425},"difficulty":2},{"regions":[8,8,8,8,8,1,1,0,0,8,8,8,8,8,1,0,0,2,8,8,8,1,1,1,1,0,2,3,8,8,8,8,8,8,8,2,3,3,5,5,4,4,4,8,2,3,3,5,5,5,5,6,8,2,3,7,7,5,5,5,6,8,8,3,7,7,8,5,5,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":4735},"difficulty":2},{"regions":[0,0,0,0,0,1,1,1,1,8,8,8,8,8,8,1,1,1,8,2,8,8,2,8,1,1,3,8,2,2,2,2,8,8,1,3,2,2,2,4,8,8,5,5,3,7,8,8,4,4,8,5,3,3,7,8,8,6,6,8,5,5,8,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":4863},"difficulty":2},{"regions":[0,0,0,0,0,0,0,1,1,5,4,0,0,0,0,8,8,1,5,4,4,2,3,8,8,8,1,5,4,4,2,3,3,8,8,1,5,5,4,4,4,4,8,8,8,5,5,8,7,4,4,4,8,8,5,5,8,7,4,7,4,6,8,5,5,8,7,7,7,6,6,8,5,5,8,8,8,8,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":5626},"difficulty":2},{"regions":[1,1,0,0,0,2,2,2,8,1,1,3,0,2,2,8,8,8,1,1,3,3,3,2,8,8,8,1,1,3,3,8,8,8,8,8,1,4,3,3,8,8,5,8,8,4,4,3,7,8,6,5,5,5,4,4,3,7,8,6,6,5,5,7,7,7,7,8,6,5,5,8,7,7,7,7,8,8,8,8,8],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":5658},"difficulty":2},{"regions":[8,8,8,8,8,0,0,1,1,8,2,2,2,8,0,0,0,1,8,2,2,2,2,2,3,0,1,8,2,2,4,3,3,3,1,1,8,8,5,4,3,3,3,1,1,8,5,5,4,8,8,8,8,1,8,7,5,5,8,8,6,6,6,8,7,7,7,8,6,6,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5797},"difficulty":2},{"regions":[8,0,0,0,0,2,2,1,1,8,8,8,8,8,2,2,2,1,6,6,4,8,2,2,2,2,2,6,6,4,8,8,3,3,2,2,6,6,4,8,8,8,3,5,5,6,6,8,8,8,5,5,5,5,8,6,6,8,8,8,8,8,5,8,8,8,8,7,7,7,8,5,8,7,7,7,7,7,7,7,5],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5848},"difficulty":2},{"regions":[8,0,0,0,0,0,0,1,1,8,2,2,2,2,0,0,1,1,8,4,4,2,2,3,3,1,1,8,4,4,4,4,4,3,1,1,8,4,4,4,8,8,8,8,8,8,5,5,4,4,8,8,8,8,8,5,7,7,6,6,6,6,8,8,7,7,7,6,6,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":5972},"difficulty":2},{"regions":[8,8,8,8,8,1,0,0,0,3,3,3,8,8,1,1,2,2,3,3,3,3,8,8,8,8,2,3,5,8,8,8,4,4,8,8,5,5,5,8,4,4,4,8,6,7,7,5,8,8,4,6,6,6,7,7,5,8,8,4,6,6,6,8,7,5,8,6,6,6,6,6,8,8,8,8,6,6,6,6,6],"solution":[7,5,8,0,4,2,6,1,3],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6359},"difficulty":2},{"regions":[8,0,0,0,0,0,8,1,1,8,8,8,0,2,2,8,1,1,5,5,8,2,2,3,8,1,1,5,5,8,8,8,3,8,8,1,5,5,4,4,8,8,8,6,6,5,5,5,4,8,6,6,6,6,8,8,8,8,8,8,8,6,8,8,8,8,8,7,7,8,6,8,8,7,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":2},{"regions":[8,8,0,8,8,2,2,2,2,8,8,0,8,1,1,1,2,2,6,8,8,8,8,8,8,4,2,6,8,5,3,3,8,8,4,4,6,8,5,5,3,3,3,4,4,6,8,5,5,3,3,3,7,7,6,8,3,3,3,8,8,8,7,8,8,8,3,8,8,7,7,7,8,8,8,8,8,7,7,7,7],"solution":[2,5,8,4,7,3,0,6,1],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":6374},"difficulty":3},{"regions":[1,1,1,0,3,3,3,3,3,1,1,0,0,2,3,3,3,3,2,2,2,2,2,4,3,8,3,8,8,8,2,4,4,4,8,3,8,8,4,4,4,8,8,8,5,7,8,8,8,8,8,8,5,5,7,7,8,8,8,6,6,6,5,7,8,8,7,8,6,5,5,5,7,7,7,7,8,8,8,8,5],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6685},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,3,4,4,0,1,1,1,1,8,3,3,4,4,4,1,2,2,8,3,3,3,4,5,1,5,2,8,8,4,4,4,5,5,5,5,8,8,8,8,8,8,8,8,5,8,8,8,8,6,6,8,8,8,8,6,6,6,6,6,7,7,7,8,6,6,6,6,6,6,7,7,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":6803},"difficulty":3},{"regions":[0,0,0,0,0,0,0,2,2,1,1,1,0,0,0,2,2,2,1,1,8,8,8,8,8,2,8,4,1,1,8,3,8,8,8,8,4,4,3,3,3,3,3,8,8,6,4,5,5,5,5,3,3,8,6,4,4,4,7,5,8,8,8,6,4,4,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7164},"difficulty":3},{"regions":[2,2,0,0,0,1,1,1,1,2,2,0,0,0,8,1,1,8,8,2,2,0,0,8,8,8,8,8,2,8,8,8,8,3,3,3,8,8,8,4,5,5,5,3,3,7,8,8,4,6,6,5,3,3,7,7,8,6,6,5,5,3,3,7,7,8,8,8,8,8,8,8,7,7,7,7,7,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7494},"difficulty":3},{"regions":[0,0,0,0,0,0,1,1,1,8,8,8,8,8,8,8,1,1,8,5,8,2,2,8,8,1,1,5,5,2,2,3,3,8,1,1,5,5,4,4,4,3,8,6,6,5,5,5,4,8,8,8,6,6,8,8,5,8,8,7,8,6,8,8,8,8,8,7,7,8,8,8,8,8,7,7,7,7,8,8,8],"solution":[1,8,3,5,2,0,7,4,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":7532},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,1,2,0,3,0,0,8,1,1,1,2,0,3,0,0,8,8,1,1,2,0,3,3,3,8,8,5,5,2,2,4,3,3,8,5,5,5,2,2,4,4,8,8,8,8,5,2,2,6,6,6,6,6,8,8,8,2,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":7684},"difficulty":3},{"regions":[0,0,0,0,0,8,8,8,8,0,2,8,8,8,8,1,1,1,0,2,2,8,8,1,1,1,1,0,2,8,8,3,4,4,1,7,8,8,8,5,3,4,4,4,7,8,6,6,5,5,4,4,7,7,8,6,6,6,5,8,4,7,7,8,8,8,6,5,8,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8287},"difficulty":3},{"regions":[0,0,1,2,2,2,2,2,2,0,1,1,1,1,1,2,2,2,0,0,4,4,4,2,2,2,5,3,3,4,4,4,2,2,5,5,6,8,4,8,8,8,5,5,5,6,8,8,8,8,8,8,5,8,6,6,6,6,7,8,8,8,8,6,6,6,7,7,7,7,8,8,6,6,6,6,6,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":8709},"difficulty":3},{"regions":[1,1,1,0,2,2,8,8,3,8,1,1,0,0,2,8,3,3,8,8,1,1,2,2,8,3,3,7,8,8,8,8,8,8,8,3,7,8,4,4,8,6,6,8,5,7,8,4,4,6,6,6,5,5,7,8,8,4,4,6,6,6,6,7,7,8,4,4,4,8,8,6,7,7,8,8,8,8,8,6,6],"solution":[3,1,4,8,2,7,5,0,6],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":9866},"difficulty":3},{"regions":[2,2,0,0,0,0,1,1,1,5,2,2,2,2,2,1,1,1,5,5,5,4,2,3,3,3,3,5,5,4,4,2,3,3,8,8,8,5,4,4,4,4,8,8,8,8,5,7,7,4,8,8,8,8,8,5,7,7,4,8,8,6,8,8,8,7,7,8,8,8,6,6,8,8,8,8,8,6,6,6,6],"solution":[5,8,4,6,3,1,7,2,0],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":10798},"difficulty":3},{"regions":[1,1,1,1,0,0,2,2,2,1,3,3,1,0,2,2,8,8,4,3,3,3,3,2,2,8,8,4,4,3,3,8,8,8,8,5,4,4,3,8,8,8,5,5,5,4,7,7,7,7,8,5,5,5,7,7,7,7,7,8,6,5,5,7,7,7,7,8,8,6,5,5,7,7,7,7,8,8,8,8,5],"solution":[4,0,5,3,1,8,6,2,7],"metrics":{"remaining":9,"singletons":0,"smallest":2,"nodes":11410},"difficulty":3},{"regions":[0,0,0,3,3,3,1,1,1,2,2,2,3,3,1,1,1,1,2,8,2,3,3,3,1,1,5,8,8,4,4,3,8,8,8,5,8,6,4,4,4,8,8,5,5,8,6,6,6,8,8,8,8,5,8,6,6,6,8,7,5,5,5,8,6,6,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7],"metrics":{"remaining":9,"singletons":0,"smallest":3,"nodes":13328},"difficulty":3},{"regions":[0,0,0,1,1,1,2,2,2,3,3,0,1,1,4,2,2,2,3,4,4,4,4,4,2,5,5,3,3,4,5,4,5,5,5,8,8,4,4,5,5,5,5,5,8,8,6,6,6,7,7,7,5,8,8,6,6,6,6,7,7,5,8,8,8,8,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8],"metrics":{"remaining":9,"singletons":0,"smallest":4,"nodes":15197},"difficulty":3},{"regions":[8,0,0,0,1,1,1,1,1,8,0,2,2,1,1,3,3,1,8,0,2,2,2,1,3,3,3,8,4,4,4,3,3,3,5,5,8,6,4,7,7,5,5,5,5,8,6,4,7,7,7,7,5,8,8,6,6,8,7,5,5,5,8,8,6,6,8,7,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0],"metrics":{"remaining":9,"singletons":0,"smallest":5,"nodes":17592},"difficulty":3}];
 
 const CAT_LEGACY_PUZZLES = [{"regions":[8,8,8,8,8,1,8,0,8,8,8,8,8,8,1,8,8,8,8,3,8,8,8,8,8,8,2,3,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,8,7,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8],"solution":[7,5,8,0,4,2,6,1,3]},{"regions":[8,8,0,0,0,8,8,8,1,8,8,8,8,8,8,8,8,1,8,8,8,8,2,8,8,8,8,8,8,8,8,8,3,3,8,8,8,6,4,8,8,8,8,8,8,8,6,8,8,8,8,8,5,8,8,6,6,8,8,7,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,8,4,6,2,7,1,5,0]},{"regions":[0,0,8,8,8,8,8,8,8,8,8,8,8,8,8,1,8,8,2,8,8,8,8,3,8,8,8,8,8,8,3,3,3,8,8,8,8,8,4,8,8,8,8,8,8,8,8,4,6,8,8,8,8,5,8,8,8,6,8,8,8,8,5,8,8,8,8,8,7,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,6,0,4,2,8,3,5,7]},{"regions":[8,8,0,8,8,8,8,8,8,8,8,0,1,1,1,1,8,2,8,8,8,8,1,8,8,8,2,8,8,8,8,3,8,8,8,8,8,8,8,8,8,8,8,4,8,8,8,8,5,5,8,8,8,8,6,8,8,8,8,8,7,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8],"solution":[2,5,8,4,7,3,0,6,1]},{"regions":[8,8,8,8,8,0,8,1,1,8,8,8,8,2,8,8,1,1,8,8,8,2,2,2,8,8,1,8,8,8,8,8,8,3,8,8,8,8,8,4,8,8,8,8,8,8,5,8,8,8,8,8,8,8,8,8,7,8,8,8,8,6,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[5,8,4,6,3,1,7,2,0]},{"regions":[0,0,0,8,8,8,8,8,8,0,8,8,8,8,8,8,1,1,0,8,2,8,8,8,8,8,8,8,8,8,8,3,8,8,8,8,8,8,8,8,8,8,4,8,8,8,8,5,5,5,8,8,8,8,8,6,6,8,8,8,8,8,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8],"solution":[0,8,2,4,6,3,1,7,5]},{"regions":[8,8,8,0,0,8,8,8,8,1,1,8,8,8,8,8,8,8,1,8,8,8,2,8,8,8,3,8,8,8,8,8,8,8,8,3,8,8,4,4,8,8,8,8,3,8,8,8,8,8,8,8,5,5,8,8,8,8,8,6,8,5,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[3,1,4,8,2,7,5,0,6]},{"regions":[8,8,8,8,8,8,0,0,8,8,8,1,8,8,8,8,8,8,8,8,8,8,8,8,8,2,8,8,4,3,3,3,5,8,8,8,8,4,8,8,8,5,8,8,8,8,4,8,8,8,5,8,8,8,6,8,8,8,8,8,8,8,8,6,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[6,2,7,4,1,5,0,3,8]},{"regions":[8,0,0,8,8,8,8,8,8,8,0,8,8,8,8,8,8,1,8,8,8,2,2,8,8,8,1,8,8,4,8,8,3,8,8,8,8,8,4,4,8,3,8,8,8,5,5,8,8,8,8,8,8,8,8,8,8,8,8,8,8,6,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,8,3,5,2,0,7,4,6]},{"regions":[8,0,0,8,8,8,8,8,8,8,0,8,8,1,8,8,8,8,8,8,8,8,8,2,2,2,8,3,8,8,4,8,8,2,8,8,8,8,4,4,8,8,2,8,8,8,8,8,8,8,8,8,5,8,8,8,8,6,8,8,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[1,4,6,0,2,7,3,5,8]},{"regions":[8,8,8,8,0,8,8,8,8,1,8,8,8,8,8,8,8,8,8,8,8,8,8,2,8,8,8,8,8,8,3,3,8,8,8,8,4,4,8,3,3,8,8,8,8,8,4,8,3,8,8,8,8,5,8,8,8,8,8,8,6,8,5,8,8,7,8,8,8,8,8,8,8,8,7,8,8,8,8,8,8],"solution":[4,0,5,3,1,8,6,2,7]},{"regions":[8,8,0,0,8,8,8,1,8,8,8,8,8,8,8,1,1,8,8,2,8,8,8,8,8,8,8,8,2,8,8,8,8,8,3,3,8,8,8,4,8,8,5,8,3,8,8,8,4,8,8,5,8,8,8,8,8,8,6,8,8,8,8,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8],"solution":[2,7,1,8,3,6,4,0,5]}];
 
@@ -56,7 +56,7 @@ const MOSDOKU_ARCHIVES = (() => {
       const name=decoder.decode(bytes.subarray(at+46,at+46+nameLength));at+=46+nameLength+extra+comment;
       if(!safeName(name))throw Error('archive-path');
       if(name.endsWith('/')||name.startsWith('__MACOSX/')||/(^|\/)\./.test(name))continue;
-      if(!/\.(jpe?g|png|webp|avif)$/i.test(name)&&name!=='mosdoku.json')continue;
+      if(!/\.(jpe?g|png|webp|avif|bin)$/i.test(name)&&name!=='mosdoku.json')continue;
       if(flags&1||![0,8].includes(method)||size>maxFile||local+30>bytes.length||view.getUint32(local,true)!==0x04034b50)throw Error('archive-format');
       total+=size;if(total>maxTotal)throw Error('archive-size');
       const start=local+30+view.getUint16(local+26,true)+view.getUint16(local+28,true);
@@ -135,7 +135,7 @@ const MOSDOKU_ARCHIVES = (() => {
   let statsTimer;
   let currentPhoto = null, view = 'mosaic', pendingClick = null;
   const doubleClickDelay = 320;
-  let audio, lastDot=0, soundOn=localStorage.getItem('ph.mosdoku.sound')!=='off';
+  let dissolveBuffer, audio, lastDot=0, soundOn=localStorage.getItem('ph.mosdoku.sound')!=='off';
   const soundCopy={ru:['Выключить звук','Включить звук'],kk:['Дыбысты өшіру','Дыбысты қосу'],en:['Mute sound','Enable sound'],fr:['Couper le son','Activer le son']};
   function sound(kind){
     if(!soundOn)return;
@@ -143,6 +143,10 @@ const MOSDOKU_ARCHIVES = (() => {
     if(kind==='dot')lastDot=performance.now();
     try{
       audio ||= new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{});
+      if(kind==='dissolve'){
+        if(!dissolveBuffer){dissolveBuffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*.5),audio.sampleRate);const data=dissolveBuffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.4;}
+        const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),now=audio.currentTime;source.buffer=dissolveBuffer;filter.type='lowpass';filter.frequency.setValueAtTime(2800,now);filter.frequency.exponentialRampToValueAtTime(450,now+.45);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.11,now+.07);gain.gain.exponentialRampToValueAtTime(.0001,now+.5);source.connect(filter).connect(gain).connect(audio.destination);source.start();return;
+      }
       const notes=kind==='win'?[523,659,784,1046]:kind==='piece'?[523,784]:kind==='error'?[160,110]:[420];
       notes.forEach((frequency,index)=>{const osc=audio.createOscillator(),gain=audio.createGain(),start=audio.currentTime+index*.09;
         osc.type=kind==='error'?'triangle':'sine';osc.frequency.value=frequency;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.065,start+.008);gain.gain.exponentialRampToValueAtTime(.0001,start+.12);osc.connect(gain).connect(audio.destination);osc.start(start);osc.stop(start+.14);});
@@ -206,7 +210,7 @@ const MOSDOKU_ARCHIVES = (() => {
     if(!reward) {
       if(!id)return null;
       if(!photoCache.has(id)){
-        const loading=photoStore('get',id).then(photo=>photo?.data instanceof Blob?{data:URL.createObjectURL(photo.data),ratio:photo.ratio}:photo);
+        const loading=photoStore('get',id).then(async photo=>{if(!photo)return null;const opened=await openPhoto(photo);return opened.data instanceof Blob?{data:URL.createObjectURL(opened.data),ratio:opened.ratio}:opened;});
         photoCache.set(id,loading);loading.catch(()=>photoCache.delete(id));
       }
       return photoCache.get(id);
@@ -261,11 +265,11 @@ const MOSDOKU_ARCHIVES = (() => {
     document.title = text(0) + ' · PortHub';
     document.querySelector('h1').textContent = text(0);
     document.querySelector('.brand').href = new URL('../../'+lang+'/', document.baseURI).href;
-    $('level').textContent = text(1) + ' ' + (state.level+1) + '';
+    $('level').textContent = text(1) + ' ' + ((activePack()?.puzzle??state.level)+1) + '';
     $('difficulty').textContent = progression[lang][board().difficulty || 0];
     $('best').textContent = progression[lang][4] + ' ' + state.best;
     $('lives').textContent=runCopy[lang][2]+' '+('❤️'.repeat(livesLeft())||'♡');
-    $('play-mode').value=state.mode;$('play-mode').options[0].textContent=runCopy[lang][0];$('play-mode').options[1].textContent=runCopy[lang][1];
+    $('play-mode').value=state.mode;$('play-mode').disabled=activePack()?.origin==='shared'&&!!activePack()?.playMode;$('play-mode').options[0].textContent=runCopy[lang][0];$('play-mode').options[1].textContent=runCopy[lang][1];
     $('play-mode').ariaLabel=runCopy[lang][0]+' / '+runCopy[lang][1];
     $('level-choice').ariaLabel=runCopy[lang][3];$('share-level').textContent=runCopy[lang][4];$('restart-level').textContent=runCopy[lang][5];
     $('level-choice').replaceChildren();
@@ -399,9 +403,10 @@ const MOSDOKU_ARCHIVES = (() => {
       return;
     }
     state.cats.push(i); state.marks = state.marks.filter(x=>x!==i);
-    if ((state.cats.length===9||activePack()?.mode==='sequence') && rewardId() && !state.collected.includes(rewardId())) state.collected.push(rewardId());
+    if ((state.cats.length===9||(activePack()?.mode==='sequence'&&activePack()?.reveal!=='complete')) && rewardId() && !state.collected.includes(rewardId())) state.collected.push(rewardId());
+    if(state.cats.length===9&&activePack()?.reveal==='complete')for(const id of activePack().frames)if(!state.collected.includes(id))state.collected.push(id);
     sound(state.cats.length===9?'win':'piece');if(state.cats.length===9)completeBoard();
-    save(); render(); show('mosaic');
+    save(); render(); if(activePack()?.reveal!=='complete'||state.cats.length===9)show('mosaic');
   }
   function fitPhoto() {
     const ratio = Number($('image').dataset.ratio);
@@ -412,17 +417,24 @@ const MOSDOKU_ARCHIVES = (() => {
     $('picture').style.width = width+'px';
     $('picture').style.height = width/ratio+'px';
   }
-  function paintMosaic(complete = false, photo = currentPhoto) {
+  let paintTicket=0;const shownProgress=new Map();
+  async function paintMosaic(complete = false, photo = currentPhoto) {
+    const ticket=++paintTicket;$('picture').hidden=true;
+    await readyStickers(validBlocks(activePack()?.blocks));
+    if(ticket!==paintTicket)return false;
     $('image').src = photo.data;
+    await $('image').decode();if(ticket!==paintTicket||!$('reward').open)return false;
     $('image').dataset.ratio = photo.ratio;
     $('image').alt = text(5);
-    fitPhoto(); $('covers').replaceChildren();
-    for(let i=0;i<9;i++) {
+    $('picture').hidden=false;fitPhoto(); $('covers').replaceChildren();
+    const blocks=validBlocks(activePack()?.blocks),total=9,opened=state.cats.length,progressKey=runKey(),previous=shownProgress.get(progressKey)??Math.max(0,opened-1);let animate=false;
+    for(let i=0;i<total;i++) {
       const cover=document.createElement('div'); cover.className='cover';
-      cover.classList.toggle('open', complete || i<state.cats.length);
-      cover.style.opacity = String(1-Math.min(state.cats.length,8)*.015);
+      styleBlock(cover,blocks[i]);const order=validOrder(activePack()?.revealOrder).indexOf(i),open=complete||order<opened;cover.classList.toggle('open',open);if(open&&order>=previous&&order<opened){cover.classList.add('dissolving');animate=true;}
+      cover.style.opacity = open?'0':String(1-Math.min(state.cats.length,8)*.015);
       $('covers').append(cover);
     }
+    shownProgress.set(progressKey,opened);if(animate)sound('dissolve');return true;
   }
   async function show(kind) {
     view = kind;
@@ -430,19 +442,21 @@ const MOSDOKU_ARCHIVES = (() => {
     if(!$('reward').open) { history.pushState({catDialog:true},''); $('reward').showModal(); }
     $('dialog-title').textContent = kind==='mosaic' && state.source!=='packs' && state.cats.length===9 && state.level===MOSDOKU_MAX_LEVELS-1 ? progression[lang][5] : text(kind==='help'?19:kind==='collection'?6:state.cats.length===9?10:5);
     if(kind==='failed')$('dialog-title').textContent=runCopy[lang][6];
-    $('dialog-info').textContent = kind==='help' ? text(8) : '';
+    $('dialog-info').textContent = kind==='help' ? text(8)+' '+bc()[14]+' '+bc()[15]+' '+bc()[21] : '';
     $('picture').hidden = true; $('gallery').replaceChildren();
     $('export-panel').hidden=kind!=='export';
     $('next').hidden = state.cats.length!==9 || kind!=='mosaic' || (state.source!=='packs' && state.level>=MOSDOKU_MAX_LEVELS-1);
     $('next').textContent=kind==='failed'?runCopy[lang][7]:text(11);
     if(kind==='failed')$('next').hidden=false;
+    if(kind==='uses'){const info=useCases[lang];$('dialog-title').textContent=info[0];$('dialog-info').replaceChildren(...info[1].map(copy=>{const paragraph=document.createElement('p');paragraph.textContent=copy;return paragraph;}));$('next').hidden=true;return;}
+    if (kind==='mosaic' && activePack()?.reveal==='complete' && state.cats.length<9){$('dialog-info').textContent=bc()[17];return;}
     if (kind==='mosaic') {
       $('dialog-info').textContent=galleryCopy[lang][3];
       try {
         const photo=await getPhoto(rewardId());
         if(request!==mosaicRequest || !$('reward').open)return;
         currentPhoto=photo;
-        if(photo){$('dialog-info').textContent='';$('picture').hidden=false;paintMosaic(activePack()?.mode==='sequence');}
+        if(photo){if(await paintMosaic(activePack()?.mode==='sequence')){$('dialog-info').textContent='';await beginViewing();}}
         else $('dialog-info').textContent=text(13);
       } catch {if(request===mosaicRequest)$('dialog-info').textContent=galleryCopy[lang][4];}
     }
@@ -454,7 +468,7 @@ const MOSDOKU_ARCHIVES = (() => {
           if(!photo || !$('reward').open || view!=='collection' || request!==mosaicRequest) continue;
           const button=document.createElement('button'), img=document.createElement('img');
           img.src=photo.data;img.alt=text(5);button.append(img);
-          button.onclick=()=>{$('picture').hidden=false;paintMosaic(true,photo);};
+          button.onclick=()=>{paintMosaic(true,photo).catch(()=>{$('dialog-info').textContent=galleryCopy[lang][4];});};
           $('gallery').append(button);
         } catch { $('dialog-info').textContent=text(16); }
       }
@@ -479,14 +493,14 @@ const MOSDOKU_ARCHIVES = (() => {
   $('next').onclick=()=>{
     if(view==='failed'){state.cats=[];state.marks=[];state.errors=0;save();render();closeDialog();return;}
     if((state.source!=='packs'&&state.level>=MOSDOKU_MAX_LEVELS-1) || state.cats.length!==9)return;
-    saveRun();state.level++;state.best=Math.max(state.best,state.level+1);state.legacy=false;
+    saveRun();state.level++;if(activePack()?.playMode)state.mode=activePack().playMode;state.best=Math.max(state.best,state.level+1);state.legacy=false;
     restoreRun();save();render();closeDialog();
   };
   $('go-level').onclick=()=>{const n=Number($('jump-level').value);if(!Number.isSafeInteger(n)||n<1||n>MOSDOKU_MAX_LEVELS)return;saveRun();state.level=n-1;state.legacy=false;if(state.source==='packs')state.source='gallery';restoreRun();save();render();};
   $('play-mode').onchange=()=>{saveRun();state.mode=$('play-mode').value;restoreRun();save();render();};
   $('level-choice').onchange=()=>{
     saveRun();const [kind,id]=$('level-choice').value.split(':'),index=Number(id);
-    if(kind==='pack'){state.source='packs';state.packStart=state.level-index;}
+    if(kind==='pack'){state.source='packs';state.packStart=state.level-index;state.mode=userPacks[index].playMode||state.mode;}
     else{state.level=index;state.legacy=false;if(state.source==='packs')state.source='gallery';}
     state.best=Math.max(state.best,state.level+1);restoreRun();save();render();
   };
@@ -535,12 +549,13 @@ const MOSDOKU_ARCHIVES = (() => {
     $('source-note').hidden=pack?.origin!=='shared';
     $('source-note').textContent=t[23]+(pack?.author?' '+extra[1]+': '+pack.author:'');
     if(pack)$('source').selectedOptions[0].textContent=t[24]+' · '+pack.name+(pack.origin==='shared'?' ★':'');
-    $('board').inert=state.source==='packs'&&!userPacks.length;
+    $('board').inert=state.source==='packs'&&!userPacks.length;renderBuilder();
   }
   async function loadPacks(){
     const database=await db;
     userPacks=await new Promise((resolve,reject)=>{const request=database.transaction('packs').objectStore('packs').getAll();request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
-    userPacks=userPacks.filter(p=>p&&Array.isArray(p.frames)&&p.frames.length===9&&p.frames.every(id=>typeof id==='string')&&Number.isInteger(p.puzzle)&&p.puzzle>=0&&p.puzzle<CAT_PUZZLES.length).sort((a,b)=>a.order-b.order);
+    userPacks=userPacks.filter(p=>p&&Array.isArray(p.frames)&&p.frames.length===9&&p.frames.every(id=>typeof id==='string')&&Number.isInteger(p.puzzle)&&p.puzzle>=0&&p.puzzle<MOSDOKU_MAX_LEVELS).sort((a,b)=>a.order-b.order);
+    for(const pack of [...userPacks])if(pack.origin==='shared'&&pack.retention==='view30'&&pack.expiresAt&&pack.expiresAt<=Date.now())await purgeReward(pack);
     if(state.source==='packs'&&!userPacks.length){state.source='gallery';state.level=Math.min(state.level,MOSDOKU_MAX_LEVELS-1);}
     state.cats=state.cats.filter(i=>board().solution[Math.floor(i/9)]===i%9);
     render();
@@ -568,22 +583,30 @@ const MOSDOKU_ARCHIVES = (() => {
     const entries=await MOSDOKU_ARCHIVES.read(file);
     const manifest=entries.has('mosdoku.json')?JSON.parse(new TextDecoder().decode(entries.get('mosdoku.json'))):null;
     if(manifest){
-      if(manifest.format!=='mosdoku'||manifest.version!==1||!Array.isArray(manifest.levels)||manifest.levels.length>100)throw Error('manifest');
+      if(manifest.format!=='mosdoku'||![1,2].includes(manifest.version)||!Array.isArray(manifest.levels)||manifest.levels.length>100)throw Error('manifest');
       return manifest.levels.map(level=>{
-        if(!Array.isArray(level.frames)||level.frames.length!==9||!level.frames.every(name=>typeof name==='string'&&entries.has(name)&&/\.(jpe?g|png|webp|avif)$/i.test(name)))throw Error('manifest');
-        return {name:String(level.name||file.name).slice(0,100),mode:level.mode==='mosaic'?'mosaic':'sequence',origin:'shared',author:String(level.author||'').slice(0,60),puzzle:level.puzzle,frames:level.frames.map(name=>({name,data:entries.get(name)}))};
+        if(!Array.isArray(level.frames)||level.frames.length!==9||!level.frames.every(name=>typeof name==='string'&&entries.has(name)))throw Error('manifest');
+        if(level.retention==='view30'&&typeof level.transferId==='string'&&consumedTransfers().includes(level.transferId))throw Error('consumed');
+        const frames=level.frames.map(name=>{
+          const metadata=manifest.images?.[name];
+          if(metadata?.cryptoVersion===1)return {name,data:entries.get(name),encrypted:metadata};
+          if(!/\.(jpe?g|png|webp|avif)$/i.test(name))throw Error('image-format');
+          return {name,data:entries.get(name)};
+        });
+        return {name:String(level.name||file.name).slice(0,100),mode:level.mode==='mosaic'?'mosaic':'sequence',origin:'shared',author:String(level.author||'').slice(0,60),puzzle:level.puzzle,playMode:level.playMode==='hardcore'?'hardcore':'lives',reveal:level.reveal==='complete'||level.retention==='view30'?'complete':'progressive',retention:level.retention==='view30'?'view30':'keep',transferId:typeof level.transferId==='string'?level.transferId.slice(0,80):crypto.randomUUID(),blocks:validBlocks(level.blocks),revealOrder:validOrder(level.revealOrder),frames};
       });
     }
     const groups=new Map();
     for(const [name,data] of entries){if(!/\.(jpe?g|png|webp|avif)$/i.test(name))continue;const folder=name.includes('/')?name.slice(0,name.lastIndexOf('/')):'';if(!groups.has(folder))groups.set(folder,[]);groups.get(folder).push({name,data});}
     return [...groups].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([folder,images])=>({name:folder||file.name.replace(/\.zip$/i,''),mode:images.length===1?'mosaic':'sequence',origin:'local',frames:numberedFrames(images)}));
   }
-  async function importFiles(files,zipped){
-    if(importing||!files.length)return;
-    importing=true;render();$('status').textContent=localText()[15];
+  async function importFiles(files,zipped,preset=null){
+    if(importing||(!files.length&&!preset))return false;
+    importing=true;let imported=false;render();$('status').textContent=localText()[15];
     try{
       const ordered=[...files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));let incoming=[];
-      if(zipped){for(const file of ordered)incoming.push(...await zipPacks(file));}
+      if(preset)incoming=preset;
+      else if(zipped){for(const file of ordered)incoming.push(...await zipPacks(file));}
       else if($('import-mode').value==='sequence'){
         if(ordered.length>9)throw Error('too-many-frames');
         incoming=[{name:localText()[25]+' '+(userPacks.length+1),mode:'sequence',origin:'local',frames:numberedFrames(ordered.map(file=>({name:file.name,data:file})))}];
@@ -591,24 +614,27 @@ const MOSDOKU_ARCHIVES = (() => {
       if(!incoming.length||incoming.length>100)throw Error('empty');
       const photos=new Map(),packs=[];let order=userPacks.reduce((max,p)=>Math.max(max,p.order+1),0);
       for(const incomingPack of incoming){
+        const puzzle=Number.isInteger(incomingPack.puzzle)&&incomingPack.puzzle>=0&&incomingPack.puzzle<MOSDOKU_MAX_LEVELS?incomingPack.puzzle:packs.length%CAT_PUZZLES.length;
         const ids=new Map(),frames=[];
         for(const frame of incomingPack.frames){
           if(!ids.has(frame)){
             // ZIP manifest frames may repeat the same entry by name.
             const duplicate=[...ids].find(([entry])=>entry.name===frame.name);
             if(duplicate)ids.set(frame,duplicate[1]);
-            else{const id=crypto.randomUUID(),blob=frame.data instanceof Blob?frame.data:new Blob([frame.data]);photos.set(id,await preparePhoto(blob));ids.set(frame,id);}
+            else{const id=crypto.randomUUID(),blob=frame.data instanceof Blob?frame.data:new Blob([frame.data]);if(frame.encrypted){const secured={...frame.encrypted,data:blob};const checked=await preparePhoto((await openPhoto(secured)).data);photos.set(id,{...secured,ratio:checked.ratio});}else photos.set(id,await sealPhoto(await preparePhoto(blob),puzzle));ids.set(frame,id);}
           }
           frames.push(ids.get(frame));
         }
-        packs.push({id:crypto.randomUUID(),name:incomingPack.name,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:order++,puzzle:Number.isInteger(incomingPack.puzzle)&&incomingPack.puzzle>=0&&incomingPack.puzzle<CAT_PUZZLES.length?incomingPack.puzzle:packs.length%CAT_PUZZLES.length});
+        packs.push({id:crypto.randomUUID(),name:incomingPack.name,mode:incomingPack.mode,origin:incomingPack.origin,author:incomingPack.author||'',frames,order:order++,puzzle,playMode:incomingPack.playMode==='hardcore'?'hardcore':incomingPack.playMode==='lives'?'lives':state.mode,reveal:incomingPack.reveal==='complete'?'complete':'progressive',retention:incomingPack.retention==='view30'?'view30':'keep',transferId:incomingPack.transferId||crypto.randomUUID(),blocks:validBlocks(incomingPack.blocks),revealOrder:validOrder(incomingPack.revealOrder)});
       }
       const database=await db;
       await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');for(const [id,photo] of photos)tx.objectStore('photos').put(photo,id);for(const pack of packs)tx.objectStore('packs').put(pack);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});
-      userPacks.push(...packs);state.packStart=state.level-userPacks.length+packs.length;state.source='packs';state.cats=[];state.marks=[];state.photo=packs[0].frames[0];save();
+      saveRun();if(Number.isInteger(incoming[0].puzzle)){state.level=packs[0].puzzle;state.legacy=false;}state.mode=packs[0].playMode;
+      userPacks.push(...packs);state.packStart=state.level-userPacks.length+packs.length;state.source='packs';state.cats=[];state.marks=[];state.errors=0;state.photo=packs[0].frames[0];save();imported=true;
       navigator.storage?.persist?.().catch(()=>{});$('status').textContent=localText()[16];
-    }catch{$('status').textContent=localText()[17];}
+    }catch(error){console.error('Mosdoku import:',error.name,error.message);$('status').textContent=localText()[17];}
     finally{importing=false;render();$('photo').value='';$('archives').value='';}
+    return imported;
   }
   $('photo').onchange=()=>importFiles($('photo').files,false);
   $('archives').onchange=()=>importFiles($('archives').files,true);
@@ -622,30 +648,34 @@ const MOSDOKU_ARCHIVES = (() => {
       userPacks=[];if(state.source==='packs'){state.source='gallery';state.cats=[];state.marks=[];}preparedExport=null;save();render();
     }catch{$('status').textContent=localText()[17];}
   };
-  const gameLink=()=>new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/').href;
-  $('export-packs').onclick=async()=>{
-    if(!userPacks.length)return;
+  let exportLink='';
+  const gameLink=()=>exportLink||new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/').href;
+  async function exportPackSelection(selection){
+    if(!selection.length)return;
+    const url=new URL(lang+'/games/cat-mosaic/','https://porthub.fyi/');if(selection.length===1){url.searchParams.set('level',selection[0].puzzle+1);url.searchParams.set('mode',selection[0].playMode||state.mode);}exportLink=url.href;
     await show('export');$('dialog-title').textContent=localText()[8];$('dialog-info').textContent=localText()[15];$('export-consent').checked=false;preparedExport=null;
     $('download-packs').disabled=$('share-packs').disabled=true;$('game-link').value=gameLink();
     try{
-      const entries=[],levels=[],sharedIds=new Map();
-      for(const pack of userPacks){
+      const entries=[],levels=[],sharedIds=new Map(),images={};
+      for(const pack of selection){
         const frames=[];
         for(const id of pack.frames){
           if(!sharedIds.has(id)){
-            const photo=await photoStore('get',id);if(!photo)throw Error('missing-photo');
+            let photo=await photoStore('get',id);if(!photo)throw Error('missing-photo');if(!photo.cryptoVersion){const plain=photo.data instanceof Blob?photo:await preparePhoto(await (await fetch(photo.data)).blob());photo=await sealPhoto(plain,pack.puzzle);}
             const bytes=photo.data instanceof Blob?new Uint8Array(await photo.data.arrayBuffer()):new Uint8Array(await (await fetch(photo.data)).arrayBuffer());
-            const name=(levels.length+1)+'/'+(frames.length+1)+'.jpg';sharedIds.set(id,name);entries.push({name,data:bytes});
+            const name=(levels.length+1)+'/'+(frames.length+1)+'.bin';sharedIds.set(id,name);entries.push({name,data:bytes});images[name]={cryptoVersion:photo.cryptoVersion,puzzle:photo.puzzle,salt:photo.salt,iv:photo.iv,ratio:photo.ratio};
           }
           frames.push(sharedIds.get(id));
         }
-        levels.push({name:pack.name,author:pack.author||'',mode:pack.mode,frames,puzzle:pack.puzzle});
+        levels.push({name:pack.name,author:pack.author||'',mode:pack.mode,frames,puzzle:pack.puzzle,playMode:pack.playMode||state.mode,reveal:pack.reveal||'progressive',retention:pack.retention||'keep',transferId:pack.transferId,blocks:validBlocks(pack.blocks),revealOrder:validOrder(pack.revealOrder)});
       }
-      const encoder=new TextEncoder();entries.push({name:'mosdoku.json',data:encoder.encode(JSON.stringify({format:'mosdoku',version:1,levels}))});entries.push({name:'README.txt',data:encoder.encode('Mosdoku\n'+gameLink()+'\n'+localText()[26])});
+      const encoder=new TextEncoder();entries.push({name:'mosdoku.json',data:encoder.encode(JSON.stringify({format:'mosdoku',version:2,levels,images}))});entries.push({name:'README.txt',data:encoder.encode('Mosdoku\n'+gameLink()+'\n'+localText()[26])});
       preparedExport=new File([MOSDOKU_ARCHIVES.write(entries)],'mosdoku-packs.zip',{type:'application/zip'});
       if(view==='export'&&$('reward').open){$('dialog-info').textContent=localText()[26];exportConsent();}
     }catch{$('dialog-info').textContent=localText()[17];}
   };
+  $('export-packs').onclick=()=>exportPackSelection(userPacks);
+  $('export-current').onclick=()=>exportPackSelection(activePack()?[activePack()]:[]);
   function exportConsent(){const disabled=!preparedExport||!$('export-consent').checked;$('download-packs').disabled=$('share-packs').disabled=disabled;}
   $('export-consent').onchange=exportConsent;
   function downloadPacks(){if(!preparedExport||!$('export-consent').checked)return;const url=URL.createObjectURL(preparedExport),a=document.createElement('a');a.href=url;a.download=preparedExport.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('dialog-info').textContent=localText()[27];}
@@ -684,6 +714,146 @@ const MOSDOKU_ARCHIVES = (() => {
       const labels={ru:['Прошли: ',' · без ошибок: '],kk:['Өткендер: ',' · қатесіз: '],en:['Completed: ',' · without mistakes: '],fr:['Terminées : ',' · sans erreur : ']};$('stats').textContent=labels[lang][0]+result.players+labels[lang][1]+result.perfect;$('stats').title=({ru:'Уникальные игроки, вошедшие в аккаунт. Повторные прохождения не увеличивают счётчик.',kk:'Аккаунтқа кірген бірегей ойыншылар. Қайта өту санды көбейтпейді.',en:'Unique signed-in players. Repeat completions do not increase the count.',fr:'Joueurs connectés uniques. Rejouer ne fait pas augmenter le compteur.'})[lang];
     }catch{$('stats').textContent='';}
   }
+  // Included inside the single game bundle; local files never leave the browser.
+const builderCopy={
+ ru:['Создать набор без ZIP','Название коллекции','Отправитель (необязательно)','Номер поля','Режим игры','Картинки','Открытие награды','Постепенно','Только за решение','Добавить фото','Сохранить набор','Порядок блоков: на открытом фото нажимай клетки по очереди. Повторный тап убирает номер. Остальные блоки откроются последними.','Сбросить номера','Выберите порядок: два быстрых нажатия на фото ставят следующий номер, повторные два убирают его. Выбирайте фото по порядку. Можно пользоваться стрелками миниатюр.','Личный сюрприз за решение: создайте мозаику из одного фото или серию до девяти кадров. Хотите, чтобы друг помучился ради подарка? Выберите поле посложнее и хардкор 😉','Фото защищены от простого просмотра базы и ZIP. Это не защита от программиста, скриншота или сохранения уже открытой картинки.','Поделиться этим набором','Сначала реши поле — потом откроется награда.','Получатель','Можно сохранить','Просмотр 30 секунд','После открытия награды она удаляется из хранилища игры через 30 секунд. Исходный ZIP, скриншоты и сторонние копии не удаляются.','Назначить номер','Убрать номер','Фото: ','Подготовка фото…','Не удалось подготовить фото. Выберите до 9 изображений.','Набор создан. Можно играть или поделиться им.','Срок просмотра: ','Награда удалена из хранилища этой игры.'],
+ kk:['ZIP-сіз жинақ жасау','Жинақ атауы','Жіберуші (міндетті емес)','Алаң нөмірі','Ойын режимі','Суреттер','Сыйлықты ашу','Біртіндеп','Тек шешкеннен кейін','Фото қосу','Жинақты сақтау','Бөліктер реті: ашық фотода ұяшықтарды кезекпен бас. Қайта басу нөмірді өшіреді. Қалған бөліктер соңында ашылады.','Нөмірлерді тазалау','Ретті таңдаңыз: фотоны екі рет жылдам басу келесі нөмірді қояды, тағы екі рет басу өшіреді. Фотоларды ретімен таңдаңыз. Миниатюра жебелерін де қолдануға болады.','Шешім үшін жеке тосынсый: бір фотодан мозаика немесе тоғыз кадрға дейін топтама жасаңыз. Досыңыз сыйлық үшін біраз ойлансын десеңіз, қиынырақ алаң мен хардкорды таңдаңыз 😉','Фото база мен ZIP-ті жай ашып қараудан қорғалған. Бұл бағдарламашыдан, скриншоттан не ашылған суретті сақтаудан қорғамайды.','Осы жинақпен бөлісу','Алдымен алаңды шеш — содан кейін сыйлық ашылады.','Алушы','Сақтауға болады','30 секунд қарау','Сыйлық ашылғаннан кейін 30 секундтан соң ойын қоймасынан өшеді. Бастапқы ZIP, скриншоттар мен өзге көшірмелер өшпейді.','Нөмір қою','Нөмірді өшіру','Фото: ','Фото дайындалуда…','Фото дайындалмады. 9 суретке дейін таңдаңыз.','Жинақ жасалды. Ойнауға не бөлісуге болады.','Қарау уақыты: ','Сыйлық осы ойынның қоймасынан өшірілді.'],
+ en:['Create a pack without ZIP','Collection name','Sender (optional)','Board number','Game mode','Pictures','Reveal reward','Gradually','Only after solving','Add photos','Save pack','Tile order: tap tiles on the open photo in sequence. Tap again to remove a number. Unnumbered tiles open last.','Reset numbers','Choose the order: double-tap a photo to assign the next number; double-tap again to remove it. Pick photos in sequence. Thumbnail arrow buttons work too.','A personal surprise earned by solving: make a one-photo mosaic or a sequence of up to nine pictures. Want your friend to work for the gift? Pick a harder board and hardcore 😉','Photos resist casual inspection of browser storage and ZIP files. This does not prevent a programmer, screenshots or saving an unlocked image.','Share this pack','Solve the board first to reveal the reward.','Recipient','May keep','View for 30 seconds','The reward is deleted from this game’s storage 30 seconds after opening. The original ZIP, screenshots and other copies are not deleted.','Assign number','Remove number','Photos: ','Preparing photos…','Could not prepare the photos. Choose up to 9 images.','Pack created. Play it or share it.','Viewing time: ','Reward removed from this game’s storage.'],
+ fr:['Créer un pack sans ZIP','Nom de la collection','Expéditeur (facultatif)','Numéro de grille','Mode de jeu','Images','Dévoiler la récompense','Progressivement','Après résolution seulement','Ajouter des photos','Enregistrer le pack','Ordre des cases : touche les cases sur la photo visible, dans l’ordre. Touche à nouveau pour enlever le numéro. Les autres s’ouvrent en dernier.','Réinitialiser les numéros','Choisis l’ordre : deux appuis rapides sur une photo ajoutent le prochain numéro ; deux autres le retirent. Choisis les photos dans l’ordre. Les flèches des miniatures fonctionnent aussi.','Une surprise personnelle à gagner : une mosaïque avec une photo ou une série de neuf images au maximum. Pour faire travailler ton ami avant son cadeau, choisis une grille plus difficile et le mode hardcore 😉','Les photos résistent à une simple consultation du stockage et du ZIP. Cela ne bloque ni un programmeur, ni les captures, ni la sauvegarde d’une image dévoilée.','Partager ce pack','Résous d’abord la grille pour dévoiler la récompense.','Destinataire','Peut conserver','Voir pendant 30 secondes','La récompense est effacée du stockage du jeu 30 secondes après son ouverture. Le ZIP original, les captures et autres copies ne sont pas effacés.','Numéroter','Retirer le numéro','Photos : ','Préparation des photos…','Impossible de préparer les photos. Choisis jusqu’à 9 images.','Pack créé. Tu peux jouer ou le partager.','Temps de consultation : ','Récompense supprimée du stockage de ce jeu.']
+};
+const useCases={
+ ru:['Для чего и как использовать',[
+ 'Сюрприз друг другу. Девушка парню, парень девушке, друзьям или семье: загрузите свои фото, поздравление или смешной финальный кадр. Личные фотографии взрослых можно передавать только с необходимыми правами и согласием изображённых людей.',
+ 'Подарок за решение. Изображением может быть сертификат магазина или SPA, приглашение, подсказка о месте встречи или картинка с подарком. Всё, что видно на сертификате после открытия, получатель сможет сохранить и использовать: учитывайте это перед отправкой.',
+ 'Два способа загрузки. Импортируйте готовый ZIP либо откройте конструктор на телефоне. Укажите название, поле и режим: три жизни или хардкор. Одно фото становится мозаикой; до девяти фото — серией. Для нескольких мозаик каждое фото создаёт отдельный набор на последовательном поле.',
+ 'Настройте интригу. Постепенное открытие даёт часть мозаики или следующий кадр за каждый пазл. В режиме «Только за решение» награда появится после девятого пазла. На открытом фото нумеруйте блоки тапами. В серии два быстрых нажатия на крупную фотографию назначают следующий номер; ещё два убирают его. Остальные фото и блоки добавятся в конец.',
+ 'Сохраните и отправьте. После сохранения выбирайте «Поделиться этим набором»: игра подготовит ZIP и ссылку с полем и режимом. Отправьте оба файла/ссылку другу. Он открывает игру и импортирует ZIP. Фотографии остаются в браузерах участников, не на сервере PortHub.',
+ 'Настройки получателя. «Можно сохранить» оставляет набор в браузере. «Просмотр 30 секунд» скрывает всю награду до решения, затем запускает таймер и удаляет полученную копию из хранилища игры. Закрытие картинки не останавливает время. После перезапуска игра проверит срок и удалит просроченную копию. Исходный ZIP и копии вне игры остаются.',
+ 'Это обычный сайт: сделать скриншот можно за несколько секунд. Шифрование и удаление внутри игры не мешают получателю сохранить копию. Не отправляйте фото, документы и другие данные человеку, которому вы не доверяете. Не передавайте пароли, платёжные данные или другие секреты как игровую награду.',
+ 'Видео — будущая возможность. Планируется один ролик-подарок в конце или открытие заданных автором временных отрезков. Сейчас конструктор работает только с фотографиями.'
+ ]],
+ kk:['Не үшін және қалай қолдануға болады',[
+ 'Бір-біріңізге тосынсый. Жұбыңызға, достарыңызға не отбасыңызға фото, құттықтау немесе күлкілі соңғы кадр дайындаңыз. Ересектердің жеке суреттерін қажетті құқық пен бейнеленген адамдардың келісімімен ғана бөлісіңіз.',
+ 'Шешім үшін сыйлық. Суретте дүкен не SPA сертификаты, шақыру, кездесуге ишара немесе сыйлық болуы мүмкін. Ашылған сертификаттағы деректерді алушы сақтап, пайдалана алатынын ескеріңіз.',
+ 'Екі жүктеу тәсілі. Дайын ZIP импорттаңыз немесе телефоннан конструкторды ашыңыз. Атау, алаң және үш өмір не хардкор режимін таңдаңыз. Бір фото — мозаика, тоғызға дейін фото — топтама. Бірнеше мозаикада әр фото кезекті алаңға жеке жинақ болады.',
+ 'Қызығын сақтаңыз. Біртіндеп ашу әр пазлға мозаика бөлігін не келесі кадрды береді. «Тек шешкеннен кейін» режимінде сыйлық тоғызыншы пазлдан соң көрінеді. Ашық фотода бөліктерді басып нөмірлеңіз. Топтамада үлкен фотоны екі рет жылдам басу келесі нөмірді қояды, тағы екі басу өшіреді. Қалғаны соңына қосылады.',
+ 'Сақтап, жіберіңіз. «Осы жинақпен бөлісу» ZIP пен алаң/режім сілтемесін дайындайды. Екеуін де досыңызға жіберіңіз; ол ойында ZIP-ті импорттайды. Фото PortHub серверінде емес, қатысушылар браузерінде қалады.',
+ 'Алушы баптаулары. «Сақтауға болады» жинақты браузерде қалдырады. «30 секунд қарау» сыйлықты шешімге дейін жасырады; ашылған соң таймер басталып, ойын қоймасындағы алынған көшірме өшеді. Суретті жабу таймерді тоқтатпайды. Қайта ашқанда мерзімі өткен көшірме жойылады. Бастапқы ZIP пен ойыннан тыс көшірмелер қалады.',
+ 'Бұл жай сайт: бірнеше секундта скриншот жасауға болады. Шифрлау мен ойын ішіндегі өшіру алушыға көшірме сақтауға кедергі емес. Сенбейтін адамға фото, құжат пен басқа дерек жібермеңіз. Құпиясөздер мен төлем деректерін сыйлық ретінде бермеңіз.',
+ 'Видео — болашақ мүмкіндік. Соңында бір сыйлық-ролик немесе автор белгілеген уақыт бөліктерін ашу жоспарланған. Қазір тек фотолар қолданылады.'
+ ]],
+ en:['What it is for and how to use it',[
+ 'A surprise for each other. Send a partner, friend or family member your photos, a greeting or a funny final picture. Share private images of adults only with the necessary rights and consent of the people shown.',
+ 'A gift earned by solving. Use an image of a shop or spa voucher, an invitation, a clue to a meeting place or a gift picture. Once revealed, a voucher and its details can be saved and used by the recipient; consider that before sending.',
+ 'Two ways to import. Load a ZIP or open the builder on your phone. Choose a collection name, board and three lives or hardcore. One photo becomes a mosaic; up to nine become a sequence. Multiple mosaic photos create separate packs on consecutive boards.',
+ 'Build the surprise. Gradual reveal opens a tile or the next picture for each piece. Solve-first hides the reward until all nine pieces are found. Tap tiles on the visible photo to number them. In a sequence, double-tap the large photo to assign the next number, and double-tap again to remove it. Unnumbered items are added last.',
+ 'Save and send. Share this pack prepares a ZIP and a link with the board and mode. Send both to your friend, who imports the ZIP in the game. Photos stay in participants’ browsers, never on the PortHub server.',
+ 'Recipient settings. May keep leaves the pack in the browser. View for 30 seconds hides the entire reward until solved, then starts a timer and deletes the received copy from the game’s storage. Closing the picture does not pause the timer. On reopening, expired copies are removed. The original ZIP and copies outside the game remain.',
+ 'This is an ordinary website: a screenshot takes just seconds. Encryption and deletion inside the game do not stop the recipient saving a copy. Do not send photos, documents or other data to someone you do not trust. Never use passwords or payment details as a reward.',
+ 'Video is planned. A final gift video or creator-defined time segments may be added later. The builder currently supports photos only.'
+ ]],
+ fr:['À quoi cela sert et comment l’utiliser',[
+ 'Une surprise à partager. Envoyez à votre partenaire, vos amis ou votre famille des photos, un message ou une dernière image amusante. Partagez des images privées d’adultes uniquement avec les droits et le consentement nécessaires des personnes représentées.',
+ 'Un cadeau à gagner. Utilisez la photo d’un bon de magasin ou de SPA, une invitation, un indice de rendez-vous ou un cadeau. Après révélation, le destinataire peut conserver et utiliser les informations du bon : pensez-y avant l’envoi.',
+ 'Deux méthodes d’importation. Importez un ZIP ou ouvrez le constructeur sur téléphone. Choisissez un nom, une grille et trois vies ou hardcore. Une photo devient une mosaïque ; jusqu’à neuf forment une série. Plusieurs mosaïques créent des packs distincts sur des grilles consécutives.',
+ 'Préparez la surprise. L’ouverture progressive dévoile une case ou la photo suivante par pièce trouvée. L’autre mode cache la récompense jusqu’aux neuf pièces. Touchez les cases de la photo visible pour les numéroter. Dans une série, deux appuis rapides sur la grande photo ajoutent le prochain numéro ; deux autres le retirent. Les éléments non numérotés viennent en dernier.',
+ 'Enregistrez et envoyez. Partager ce pack prépare un ZIP et un lien avec la grille et le mode. Envoyez les deux à votre ami, qui importe le ZIP dans le jeu. Les photos restent dans les navigateurs des participants, jamais sur le serveur PortHub.',
+ 'Réglages du destinataire. Peut conserver garde le pack dans le navigateur. Voir pendant 30 secondes cache toute la récompense avant la résolution, puis lance un compte à rebours et efface la copie reçue du stockage du jeu. Fermer l’image ne suspend pas le délai. À la réouverture, les copies expirées sont supprimées. Le ZIP original et les copies externes restent.',
+ 'C’est un simple site : une capture d’écran ne prend que quelques secondes. Le chiffrement et la suppression dans le jeu n’empêchent pas de conserver une copie. N’envoyez ni photos, ni documents, ni autres données à quelqu’un en qui vous n’avez pas confiance. N’utilisez jamais des mots de passe ou données de paiement comme récompense.',
+ 'La vidéo est prévue pour plus tard : un film-cadeau final ou des segments temporels définis par l’auteur. Le constructeur accepte actuellement uniquement les photos.'
+ ]]
+};
+const bc=()=>builderCopy[lang];
+let draftPhotos=[],draftOrder=[],tileOrder=[],focusIndex=0,builderBusy=false,focusTap=0,viewTimer;
+const validOrder=value=>Array.isArray(value)&&value.length===9&&new Set(value).size===9&&value.every(n=>Number.isInteger(n)&&n>=0&&n<9)?value:Array.from({length:9},(_,i)=>i);
+const stickerIds=['smile','heart','star','gift'];
+const defaultBlocks=()=>Array.from({length:9},(_,i)=>({x:(i%3)/3,y:Math.floor(i/3)/3,w:1/3,h:1/3,shape:'rect',sticker:'smile'}));
+function validBlocks(value){if(!Array.isArray(value)||value.length!==9)return defaultBlocks();return value.map((block,index)=>{const fallback=defaultBlocks()[index];if(!block||!['x','y','w','h'].every(k=>Number.isFinite(block[k])))return fallback;const w=Math.min(1,Math.max(.06,block.w)),h=Math.min(1,Math.max(.06,block.h));return {x:Math.max(0,Math.min(1-w,block.x)),y:Math.max(0,Math.min(1-h,block.y)),w,h,shape:['rect','circle','sticker'].includes(block.shape)?block.shape:'rect',sticker:stickerIds.includes(block.sticker)?block.sticker:'smile'};});}
+let draftBlocks=defaultBlocks(),selectedBlock=0,blockDrag=null;
+const stickerURL=id=>new URL('stickers/'+(stickerIds.includes(id)?id:'smile')+'.svg',document.baseURI).href;
+const stickerLoads=new Map();
+async function readyStickers(blocks){await Promise.all([...new Set(blocks.filter(b=>b.shape==='sticker').map(b=>b.sticker))].map(id=>{if(!stickerLoads.has(id)){const img=new Image();img.src=stickerURL(id);const promise=img.decode();stickerLoads.set(id,promise);promise.catch(()=>stickerLoads.delete(id));}return stickerLoads.get(id);}));}
+function styleBlock(element,block,editing=false){Object.assign(element.style,{position:'absolute',left:block.x*100+'%',top:block.y*100+'%',width:block.w*100+'%',height:block.h*100+'%',borderRadius:block.shape==='circle'?'50%':'0',backgroundColor:block.shape==='sticker'?'transparent':editing?'#21172e88':'#21172e',backgroundImage:block.shape==='sticker'?'url("'+stickerURL(block.sticker)+'")':'none',backgroundSize:'contain',backgroundPosition:'center',backgroundRepeat:'no-repeat'});}
+const layoutCopy={ru:['Расположение','Обычная сетка · 9 блоков','Свободные блоки','Форма выбранного блока','Прямоугольник','Кружок','Стикер','Тап — номер. Тащи блок, чтобы двигать; угол ↘ меняет размер. Можно смешивать формы. Оставленные промежутки видны сразу.','Вернуть сетку 3×3'],kk:['Орналасуы','Қалыпты тор · 9 бөлік','Еркін бөліктер','Таңдалған бөліктің пішіні','Тіктөртбұрыш','Шеңбер','Стикер','Басу — нөмір. Бөлікті сүйреп жылжыт, ↘ бұрышымен өлшемін өзгерт. Пішіндерді араластыруға болады. Бос аралықтар бірден көрінеді.','3×3 торын қайтару'],en:['Layout','Simple grid · 9 blocks','Free blocks','Selected block shape','Rectangle','Circle','Sticker','Tap to number. Drag a block to move it; drag its ↘ corner to resize. Mix shapes freely. Gaps remain visible from the start.','Restore 3×3 grid'],fr:['Disposition','Grille simple · 9 blocs','Blocs libres','Forme du bloc sélectionné','Rectangle','Cercle','Autocollant','Touche pour numéroter. Déplace un bloc en le glissant ; son coin ↘ change sa taille. Mélange les formes. Les espaces restent visibles dès le début.','Rétablir la grille 3×3']};
+async function rewardKey(photo){
+ if(photo.cryptoVersion!==1||!Number.isInteger(photo.puzzle)||photo.puzzle<0||photo.puzzle>=MOSDOKU_MAX_LEVELS||!Array.isArray(photo.salt)||photo.salt.length!==16||!Array.isArray(photo.iv)||photo.iv.length!==12||![...photo.salt,...photo.iv].every(n=>Number.isInteger(n)&&n>=0&&n<256))throw Error('photo-key');
+ const material=new TextEncoder().encode('Mosdoku local surprise v1|'+mosdokuPuzzle(photo.puzzle).solution.join(',')+'|'+photo.salt.join(','));
+ return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',material),'AES-GCM',false,['encrypt','decrypt']);
+}
+async function sealPhoto(photo,puzzle){
+ const metadata={cryptoVersion:1,puzzle,salt:[...crypto.getRandomValues(new Uint8Array(16))],iv:[...crypto.getRandomValues(new Uint8Array(12))],ratio:photo.ratio};
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv:new Uint8Array(metadata.iv)},await rewardKey(metadata),await photo.data.arrayBuffer());
+ return {...metadata,data:new Blob([encrypted],{type:'application/octet-stream'})};
+}
+async function openPhoto(photo){if(!photo.cryptoVersion)return photo;const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(photo.iv)},await rewardKey(photo),await photo.data.arrayBuffer());return {data:new Blob([data],{type:'image/jpeg'}),ratio:photo.ratio};}
+function orderedDraft(){return [...draftOrder.map(id=>draftPhotos.find(p=>p.id===id)).filter(Boolean),...draftPhotos.filter(p=>!draftOrder.includes(p.id))];}
+function renderBuilder(){
+ const t=bc();for(const [id,index] of Object.entries({'builder-heading':0,'builder-name-label':1,'builder-author-label':2,'builder-level-label':3,'builder-play-label':4,'builder-mode-label':5,'builder-reveal-label':6,'builder-add-label':9,'builder-save':10,'builder-order-help':11,'builder-reset':12,'builder-help':14,'builder-retention-label':18}))$(id).textContent=t[index];
+ $('builder-reveal').options[0].textContent=t[7];$('builder-reveal').options[1].textContent=t[8];$('builder-play').options[0].textContent=runCopy[lang][0];$('builder-play').options[1].textContent=runCopy[lang][1];$('builder-mode').options[0].textContent=localText()[3];$('builder-mode').options[1].textContent=localText()[4];$('builder-retention').options[0].textContent=t[19];$('builder-retention').options[1].textContent=t[20];
+ $('builder-uses').textContent=useCases[lang][0];
+ $('builder-notice').textContent=t[13]+' '+t[15]+($('builder-retention').value==='view30'?' '+t[21]:'');$('builder-count').textContent=builderBusy?t[25]:t[24]+draftPhotos.length+' / 9';$('builder-save').disabled=builderBusy||importing||!draftPhotos.length;$('builder-photos').disabled=builderBusy||importing;$('export-current').textContent=t[16];$('export-current').disabled=!activePack()||importing;
+ $('builder-thumbs').replaceChildren();draftPhotos.forEach((photo,index)=>{
+  const li=document.createElement('li'),img=document.createElement('img'),badge=document.createElement('strong'),actions=document.createElement('div');img.src=photo.url;img.alt=t[24]+(index+1);img.tabIndex=0;img.onclick=()=>{focusIndex=index;renderBuilder();};badge.textContent=draftOrder.includes(photo.id)?String(draftOrder.indexOf(photo.id)+1):'•';actions.className='thumb-actions';
+  for(const [label,delta] of [['↑',-1],['↓',1],['×',0]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.ariaLabel=label+' '+(index+1);button.disabled=builderBusy||(delta<0&&index===0)||(delta>0&&index===draftPhotos.length-1);button.onclick=()=>{if(!delta){URL.revokeObjectURL(photo.url);draftPhotos.splice(index,1);draftOrder=draftOrder.filter(id=>id!==photo.id);}else{const ordered=orderedDraft(),at=ordered.indexOf(photo),target=at+delta;if(target<0||target>=ordered.length)return;[ordered[at],ordered[target]]=[ordered[target],ordered[at]];draftPhotos=ordered;draftOrder=ordered.map(p=>p.id);}focusIndex=Math.max(0,Math.min(focusIndex,draftPhotos.length-1));renderBuilder();};actions.append(button);}
+  li.append(img,badge,actions);$('builder-thumbs').append(li);
+ });
+ $('builder-focus').hidden=!draftPhotos.length;if(!draftPhotos.length){$('builder-focus-image').removeAttribute('src');$('builder-image').removeAttribute('src');}
+ const focused=draftPhotos[focusIndex];if(focused){$('builder-focus-image').src=focused.url;$('builder-focus-image').alt=bc()[24]+(focusIndex+1);$('builder-number').textContent=draftOrder.includes(focused.id)?t[23]+' '+(draftOrder.indexOf(focused.id)+1):t[22]+' '+(draftOrder.length+1);}
+ $('builder-order').hidden=!draftPhotos.length||$('builder-mode').value!=='mosaic'||$('builder-reveal').value!=='progressive';
+ if(draftPhotos.length)$('builder-image').src=draftPhotos[0].url;
+ const labels=layoutCopy[lang];$('builder-layout-label').textContent=labels[0];$('builder-layout').options[0].textContent=labels[1];$('builder-layout').options[1].textContent=labels[2];$('builder-shape-label').textContent=labels[3];['rect','circle','sticker'].forEach((_,i)=>$('builder-shape').options[i].textContent=labels[4+i]);$('builder-drag-help').textContent=labels[7];$('builder-reset-layout').textContent=labels[8];
+ const free=$('builder-layout').value==='free';$('builder-free-tools').hidden=!free;$('builder-shape').value=draftBlocks[selectedBlock].shape;$('builder-sticker').value=draftBlocks[selectedBlock].sticker;$('builder-sticker').hidden=draftBlocks[selectedBlock].shape!=='sticker';
+ $('builder-grid').replaceChildren();for(let i=0;i<9;i++){const button=document.createElement('button');button.type='button';button.dataset.block=i;const at=tileOrder.indexOf(i),number=document.createElement('span');number.className='block-number';number.textContent=at<0?'•':String(at+1);button.append(number);button.ariaLabel=(i+1)+' · '+number.textContent;button.classList.toggle('chosen',i===selectedBlock);styleBlock(button,draftBlocks[i],true);if(free){const handle=document.createElement('span');handle.className='block-handle';handle.textContent='↘';button.append(handle);}
+ button.onclick=event=>{if(event.detail===0){selectedBlock=i;tileOrder=tileOrder.includes(i)?tileOrder.filter(n=>n!==i):[...tileOrder,i];renderBuilder();}};$('builder-grid').append(button);}
+
+}
+$('builder').addEventListener('toggle',()=>{if($('builder').open&&!draftPhotos.length){$('builder-level').value=(activePack()?.puzzle??state.level)+1;$('builder-play').value=state.mode;}renderBuilder();});
+for(const id of ['builder-mode','builder-reveal','builder-retention'])$(id).onchange=()=>{if($('builder-retention').value==='view30')$('builder-reveal').value='complete';renderBuilder();};
+$('builder-uses').onclick=()=>show('uses');
+$('builder-layout').onchange=()=>{if($('builder-layout').value==='grid')draftBlocks=defaultBlocks();renderBuilder();};
+$('builder-shape').onchange=()=>{const block=draftBlocks[selectedBlock];block.shape=$('builder-shape').value;if(block.shape==='circle'){const ratio=$('builder-image').naturalWidth/$('builder-image').naturalHeight||9/16;block.w=Math.min(block.w,(1-block.y)/ratio);block.h=block.w*ratio;}renderBuilder();};$('builder-sticker').onchange=()=>{draftBlocks[selectedBlock].sticker=$('builder-sticker').value;renderBuilder();};$('builder-reset-layout').onclick=()=>{draftBlocks=defaultBlocks();$('builder-layout').value='grid';tileOrder=[];renderBuilder();};
+$('builder-grid').onpointerdown=event=>{if(!event.isPrimary||event.button!==0||blockDrag)return;const target=event.target.closest('button[data-block]');if(!target)return;event.preventDefault();const index=Number(target.dataset.block),bounds=$('builder-grid').getBoundingClientRect();selectedBlock=index;blockDrag={id:event.pointerId,index,rect:{...draftBlocks[index]},x:event.clientX,y:event.clientY,bounds,resize:!!event.target.closest('.block-handle'),moved:false,free:$('builder-layout').value==='free'};$('builder-grid').setPointerCapture(event.pointerId);};
+$('builder-grid').onpointermove=event=>{if(!blockDrag||blockDrag.id!==event.pointerId||!blockDrag.free)return;const dx=(event.clientX-blockDrag.x)/blockDrag.bounds.width,dy=(event.clientY-blockDrag.y)/blockDrag.bounds.height;if(Math.hypot(event.clientX-blockDrag.x,event.clientY-blockDrag.y)<5&&!blockDrag.moved)return;blockDrag.moved=true;const block=draftBlocks[blockDrag.index],start=blockDrag.rect;if(blockDrag.resize){block.w=Math.max(.06,Math.min(1-start.x,start.w+dx));block.h=Math.max(.06,Math.min(1-start.y,start.h+dy));if(block.shape==='circle'){const ratio=$('builder-image').naturalWidth/$('builder-image').naturalHeight||9/16;block.w=Math.min(block.w,(1-block.y)/ratio);block.h=block.w*ratio;}}else{block.x=Math.max(0,Math.min(1-block.w,start.x+dx));block.y=Math.max(0,Math.min(1-block.h,start.y+dy));}styleBlock($('builder-grid').children[blockDrag.index],block,true);};
+function endBlockDrag(event){if(!blockDrag||blockDrag.id!==event.pointerId)return;const drag=blockDrag;blockDrag=null;if($('builder-grid').hasPointerCapture(event.pointerId))$('builder-grid').releasePointerCapture(event.pointerId);if(!drag.moved&&event.type==='pointerup')tileOrder=tileOrder.includes(drag.index)?tileOrder.filter(n=>n!==drag.index):[...tileOrder,drag.index];renderBuilder();}
+$('builder-grid').onpointerup=endBlockDrag;$('builder-grid').onpointercancel=endBlockDrag;
+
+$('builder-reset').onclick=()=>{tileOrder=[];renderBuilder();};
+function numberFocused(){const photo=draftPhotos[focusIndex];if(!photo)return;draftOrder=draftOrder.includes(photo.id)?draftOrder.filter(id=>id!==photo.id):[...draftOrder,photo.id];renderBuilder();}
+$('builder-number').onclick=numberFocused;
+$('builder-focus-image').onpointerup=()=>{const now=performance.now();if(now-focusTap<330){focusTap=0;numberFocused();}else focusTap=now;};
+$('builder-prev').onclick=()=>{focusIndex=(focusIndex+draftPhotos.length-1)%draftPhotos.length;focusTap=0;renderBuilder();};$('builder-next').onclick=()=>{focusIndex=(focusIndex+1)%draftPhotos.length;focusTap=0;renderBuilder();};
+$('builder-photos').onchange=async()=>{
+ const files=[...$('builder-photos').files];if(files.length+draftPhotos.length>9){$('builder-count').textContent=bc()[26];$('builder-photos').value='';return;}
+ builderBusy=true;renderBuilder();const incoming=[];
+ try{for(const file of files){const photo=await preparePhoto(file);incoming.push({id:crypto.randomUUID(),file:photo.data,url:URL.createObjectURL(photo.data)});}draftPhotos.push(...incoming);}
+ catch{for(const photo of incoming)URL.revokeObjectURL(photo.url);$('status').textContent=bc()[26];}
+ finally{builderBusy=false;$('builder-photos').value='';renderBuilder();}
+};
+$('builder-save').onclick=async()=>{
+ const level=Number($('builder-level').value),mode=$('builder-mode').value,ordered=orderedDraft();if(!Number.isSafeInteger(level)||level<1||level>MOSDOKU_MAX_LEVELS||!ordered.length)return;
+ const name=$('builder-name').value.trim().slice(0,100)||localText()[25]+' '+(userPacks.length+1),author=$('builder-author').value.trim().slice(0,60),playMode=$('builder-play').value,retention=$('builder-retention').value,reveal=retention==='view30'?'complete':$('builder-reveal').value;
+ const base={name,author,playMode,reveal,retention,origin:'local',blocks:validBlocks(draftBlocks),revealOrder:validOrder([...tileOrder,...Array.from({length:9},(_,i)=>i).filter(i=>!tileOrder.includes(i))])};
+ let incoming;if(mode==='sequence'){const frames=ordered.map((photo,index)=>({name:(index+1)+'.jpg',data:photo.file}));while(frames.length<9)frames.push(frames.at(-1));incoming=[{...base,mode,puzzle:level-1,frames}];}
+ else incoming=ordered.map((photo,index)=>({...base,name:ordered.length===1?name:name+' · '+(index+1),mode,puzzle:Math.min(MOSDOKU_MAX_LEVELS-1,level-1+index),frames:Array(9).fill({name:'1.jpg',data:photo.file})}));
+ if(await importFiles([],false,incoming)){for(const photo of draftPhotos)URL.revokeObjectURL(photo.url);draftPhotos=[];draftOrder=[];tileOrder=[];$('status').textContent=bc()[27];renderBuilder();}
+};
+// A viewing limit applies only to a received copy, never the creator's originals.
+function consumedTransfers(){try{const list=JSON.parse(localStorage.getItem('ph.mosdoku.consumed')||'[]');return Array.isArray(list)?list.filter(x=>typeof x==='string'):[];}catch{return [];}}
+async function purgeReward(pack){
+ if(!pack||pack.retention!=='view30'||pack.origin!=='shared')return;
+ const ids=new Set(pack.frames),database=await db;
+ await new Promise((resolve,reject)=>{const tx=database.transaction(['photos','packs'],'readwrite');for(const id of ids)tx.objectStore('photos').delete(id);tx.objectStore('packs').delete(pack.id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+ const consumed=consumedTransfers();if(!consumed.includes(pack.transferId))consumed.push(pack.transferId);localStorage.setItem('ph.mosdoku.consumed',JSON.stringify(consumed));
+ for(const id of ids){const photo=await photoCache.get(id);if(photo?.data?.startsWith?.('blob:'))URL.revokeObjectURL(photo.data);photoCache.delete(id);}state.collected=state.collected.filter(id=>!ids.has(id));if(ids.has(state.photo))state.photo=null;
+ const current=activePack()?.id===pack.id;userPacks=userPacks.filter(item=>item.id!==pack.id);if(current){state.source='gallery';state.cats=[];state.marks=[];state.errors=0;}
+ if($('reward').open){$('reward').close();$('image').removeAttribute('src');$('gallery').replaceChildren();$('picture').hidden=true;}save();render();$('status').textContent=bc()[29];
+}
+async function beginViewing(){
+ const pack=activePack();if(!pack||pack.retention!=='view30'||pack.origin!=='shared'||state.cats.length!==9)return;
+ if(!pack.expiresAt){pack.expiresAt=Date.now()+30000;const database=await db;await new Promise((resolve,reject)=>{const tx=database.transaction('packs','readwrite');tx.objectStore('packs').put(pack);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+ clearInterval(viewTimer);const tick=()=>{const left=Math.max(0,Math.ceil((pack.expiresAt-Date.now())/1000));if($('reward').open)$('dialog-info').textContent=bc()[28]+left+' s';if(!left){clearInterval(viewTimer);purgeReward(pack).catch(()=>{$('status').textContent=text(16);});}};tick();viewTimer=setInterval(tick,250);
+}
+
   window.addEventListener('ph-mosdoku-level',loadStats);
   render();loadPacks().then(()=>{
     const params=new URLSearchParams(location.search),level=Number(params.get('level'));
