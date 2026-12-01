@@ -7,6 +7,7 @@ const snakeModes = ['classic', 'wrap', 'turbo'].flatMap(mode =>
   Object.keys(snakeStartSpeeds).map(speed => speed === 'normal' ? mode : mode + '-' + speed));
 
 export const arcadeRules = {
+  mosdoku: { metric:'wins', max:10000, modes:['lives','hardcore'] },
   'air-hockey': { ...wins, numbered: true, metric: 'lead' },
   'ant-flap': points,
   'ant-jump': { metric: 'metres', max: 1000000 },

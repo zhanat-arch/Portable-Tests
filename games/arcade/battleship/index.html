@@ -188,8 +188,8 @@
     .actions button, .over-btns button { min-height: 44px; font-size: 12px; }
   }
 </style>
-<script src="../i18n.js?v=11721"></script>
-<link rel="stylesheet" href="../game-tools.css?v=11721"></head>
+<script src="../i18n.js?v=11724"></script>
+<link rel="stylesheet" href="../game-tools.css?v=11724"></head>
 <body data-wg-home data-ph-arcade data-ph-game="battleship"><header class="wg-tools ph-arcade-toolbar"></header>
 
 <div class="panel" id="panel">
@@ -697,6 +697,7 @@
     if (w === 'me') { stats[diff].w++; rec = true; endKey = 'battleship.overWin'; sfx.win(); }
     else { stats[diff].l++; endKey = 'battleship.overLose'; sfx.lose(); }
     saveStats();
+    PHArcadeRoom.record('battleship', diff, stats[diff].w);
     lastResult = { winner: w, mineLeft: aliveCount(fleets.mine), enemyLeft: aliveCount(fleets.enemy), record: rec };
     renderAll();
     overOverlay.classList.remove('hidden');
@@ -905,5 +906,5 @@
   setTimeout(fit, 120);
 })();
 </script>
-<script src="../../../site-ui.js?v=11721" data-pt-analytics-only></script></body>
+<script src="../../../site-ui.js?v=11724" data-pt-analytics-only></script></body>
 </html>

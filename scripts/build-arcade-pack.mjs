@@ -11,6 +11,7 @@ import { arcadeRules } from '../workers/game-api/arcade-rules.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const source = path.join(root, '_site/arcade-review');
 const friendsPreview = process.argv.includes('--friends-preview');
+const withFriends = friendsPreview || process.argv.includes('--with-friends');
 const output = path.join(root, friendsPreview ? '_site/arcade-friends/games/arcade' : 'games/arcade');
 const read = file => readFile(path.join(source, file), 'utf8');
 async function write(file, contents) {
@@ -24,10 +25,10 @@ const gameIds = [...rawCatalog.matchAll(/\{ id: '([a-z0-9-]+)',/g)].map(match =>
 if (gameIds.length !== 47 || new Set(gameIds).size !== 47 || gameIds.includes('2048')) {
   throw Error('Unexpected reviewed game registry');
 }
-if (Object.keys(arcadeRules).length !== gameIds.length || gameIds.some(id => !Object.hasOwn(arcadeRules, id))) {
+if (Object.keys(arcadeRules).filter(id=>id!=="mosdoku").length !== gameIds.length || gameIds.some(id => !Object.hasOwn(arcadeRules, id))) {
   throw Error('Arcade score rules do not match the catalog');
 }
-const release = '11721';
+const release = '11724';
 const directionalControls = {
   snake: 'keys', 'slide-puzzle': 'keys',
   'maze-muncher': '#pad', sokoban: '#dpad', 'cross-road': '#dpad'
@@ -108,11 +109,11 @@ if (!license.startsWith('MIT License') || !license.includes('mashukui') ||
     /saveone\.pro|goatcounter|sendBeacon/i.test(catalog + i18n)) throw Error('Unexpected arcade sources');
 await write('index.html', catalog);
 const gameTools = await readFile(path.join(root, 'workers/arcade-local/game-tools.js'), 'utf8');
-const friends = friendsPreview ? await readFile(path.join(root, 'workers/arcade-local/friends.js'), 'utf8') : '';
-await write('i18n.js', i18n + '\n' + gameTools + (friends ? '\nwindow.PHArcadeRules = ' + JSON.stringify(arcadeRules) + ';\n' + friends : ''));
+const friends = withFriends ? await readFile(path.join(root, 'workers/arcade-local/friends.js'), 'utf8') : '';
+await write('i18n.js', i18n + '\n' + await readFile(path.join(root,'game-cloud.js'),'utf8') + '\n' + gameTools + (friends ? '\nwindow.PHArcadeRules = ' + JSON.stringify(arcadeRules) + ';\n' + friends : ''));
 await write('catalog.css', css + '\nmain { width:100%; max-width:1100px }\n');
 await write('LICENSE', license);
-if (friendsPreview) {
+if (withFriends) {
   const sharedCss = await readFile(path.join(root, 'games/arcade/game-tools.css'), 'utf8');
   const friendsCss = await readFile(path.join(root, 'workers/arcade-local/friends.css'), 'utf8');
   await write('game-tools.css', sharedCss + '\n' + friendsCss);
@@ -126,8 +127,8 @@ for (const id of gameIds) {
     throw Error('Unexpected scripts in ' + file);
   }
   const controls = directionalControls[id] ? ` data-ph-arrows="${directionalControls[id]}"` : '';
-  if (id === 'snake') html = buildSnake(html, friendsPreview);
-  else if (friendsPreview) html = attachArcadeResult(id, html);
+  if (id === 'snake') html = buildSnake(html, withFriends);
+  else if (withFriends) html = attachArcadeResult(id, html);
   if (id === 'battleship') {
     // In single-board mode the CSS follows these classes, including after tab clicks.
     html = html.replace("    var single = boardsEl.classList.contains('mode-single');", `    boardsEl.classList.toggle('view-mine', view === 'mine');

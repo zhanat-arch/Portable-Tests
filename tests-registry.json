@@ -1,4 +1,64 @@
 [
+{
+  "id": "mosdoku",
+  "title": {
+    "ru": "Mosdoku: найди девять пазлов",
+    "kk": "Mosdoku: тоғыз пазлды тап",
+    "en": "Mosdoku: find nine pieces",
+    "fr": "Mosdoku : trouve neuf pièces"
+  },
+  "description": {
+    "ru": "Логическая головоломка: находи пазлы и открывай картинки. Мозаика, свои фото и ZIP-наборы, три жизни или хардкор.",
+    "kk": "Логикалық басқатырғыш: пазлдарды тауып, суреттерді аш. Мозаика, өз фотоң және ZIP жинақтары, үш өмір не хардкор.",
+    "en": "Find puzzle pieces and unlock pictures. Mosaics, your photos and ZIP packs, three lives or hardcore.",
+    "fr": "Trouve les pièces et dévoile les images. Mosaïques, photos et packs ZIP, trois vies ou mode hardcore."
+  },
+  "category": "games",
+  "icon": "🧩",
+  "image": "./games/cat-mosaic/cover.svg",
+  "path": "./games/cat-mosaic/",
+  "time": {
+    "ru": "Играть",
+    "kk": "Ойнау",
+    "en": "Play",
+    "fr": "Jouer"
+  },
+  "tags": {
+    "ru": [
+      "Mosdoku",
+      "puzzle",
+      "mosaic"
+    ],
+    "kk": [
+      "Mosdoku",
+      "puzzle",
+      "mosaic"
+    ],
+    "en": [
+      "Mosdoku",
+      "puzzle",
+      "mosaic"
+    ],
+    "fr": [
+      "Mosdoku",
+      "puzzle",
+      "mosaic"
+    ]
+  },
+  "metrics": {
+    "isViralTop": true,
+    "isNew": true
+  },
+  "badge": {
+    "tone": "new",
+    "label": {
+      "ru": "🧩 Новая игра",
+      "kk": "🧩 Жаңа ойын",
+      "en": "🧩 New game",
+      "fr": "🧩 Nouveau jeu"
+    }
+  }
+},
   {
     "id":"dev-chronicles",
     "title":{"ru":"Хроники разработки PortHub","kk":"PortHub әзірлеу хроникасы","en":"PortHub development chronicles","fr":"Chroniques du développement PortHub"},

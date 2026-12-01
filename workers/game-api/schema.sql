@@ -103,3 +103,9 @@ CREATE INDEX IF NOT EXISTS runs_user_game ON game_runs(user_id,game,mode,updated
 CREATE INDEX IF NOT EXISTS runs_game_score ON game_runs(game,mode,score DESC);
 CREATE INDEX IF NOT EXISTS members_user ON room_members(user_id,joined_at DESC);
 CREATE INDEX IF NOT EXISTS invites_room ON room_invites(room_id,expires_at);
+
+CREATE TABLE IF NOT EXISTS mosdoku_completions (
+ user_id TEXT NOT NULL,level INTEGER NOT NULL,mode TEXT NOT NULL,errors INTEGER NOT NULL,completed_at INTEGER NOT NULL,
+ PRIMARY KEY(user_id,level,mode),FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS mosdoku_level_stats ON mosdoku_completions(level,mode,errors);

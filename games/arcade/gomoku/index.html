@@ -117,8 +117,8 @@
     .over-btns button { min-height: 44px; font-size: 12px; }
   }
 </style>
-<script src="../i18n.js?v=11721"></script>
-<link rel="stylesheet" href="../game-tools.css?v=11721"></head>
+<script src="../i18n.js?v=11724"></script>
+<link rel="stylesheet" href="../game-tools.css?v=11724"></head>
 <body data-wg-home data-ph-arcade data-ph-game="gomoku"><header class="wg-tools ph-arcade-toolbar"></header>
 
 <div class="panel" id="panel">
@@ -340,6 +340,7 @@
     store.p++;
     saveStore();
     endStats = { res: res, moves: history.length };
+    PHArcadeRoom.record('gomoku', 'classic', store.w);
     endKey = res === 'win' ? 'gomoku.overWin' : res === 'lose' ? 'gomoku.overLose' : 'gomoku.overDraw';
     refreshAll();
     overOverlay.classList.remove('hidden');
@@ -941,5 +942,5 @@
   if (location.hash === '#play') startOverlay.classList.add('hidden');
 })();
 </script>
-<script src="../../../site-ui.js?v=11721" data-pt-analytics-only></script></body>
+<script src="../../../site-ui.js?v=11724" data-pt-analytics-only></script></body>
 </html>

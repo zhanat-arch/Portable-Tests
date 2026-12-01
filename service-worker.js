@@ -1,7 +1,7 @@
-const CACHE='porthub-v1.17.22';
+const CACHE='porthub-v1.17.24';
 const ASSETS=[
   './','./index.html','./ru/','./ru/index.html','./kk/','./kk/index.html','./en/','./en/index.html','./fr/','./fr/index.html','./language-route.js','./styles.css','./brand.css','./app.js','./site-ui.js','./loader-overlay.js','./tests-registry.json','./hub-locales.json','./manifest.webmanifest','./icon-porthub-192.png','./icon-porthub-512.png','./og-cover.webp','./robots.txt','./sitemap.xml','./privacy/','./privacy/index.html','./privacy/styles.css','./privacy/app.js','./blog/','./blog/index.html','./blog/styles.css','./blog/app.js','./ru/blog/','./ru/blog/index.html','./kk/blog/','./kk/blog/index.html','./en/blog/','./en/blog/index.html','./fr/blog/','./fr/blog/index.html','./hero-career.webp','./hero-team.webp','./hero-decisions.webp','./hero-environment.webp','./assets/fly-meme.webp','./assets/fly-sprite.png','./assets/fly-sprite-walk2.png','./assets/fly-sprite-groom.png','./modules/dice-fate.html','./modules/dice-variants.js','./modules/fly-game.html','./modules/fly-game.js','./modules/fly-engine.js','./games/','./games/index.html','./games/styles.css','./games/app.js','./games/game-page.js','./games/games-registry.json','./games/last-stand/','./games/last-stand/index.html','./games/tower-defense/last-stand/docs/hero.png','./games/flatland-td/','./games/flatland-td/index.html','./games/tower-defense/flatland-td/branding/flatland-logo-large.png',
-  './games/2048/','./games/2048/index.html','./games/2048/styles.css','./games/2048/app.js','./games/2048/cover.svg','./games/2048/LICENSE',
+  './game-cloud.js','./games/2048/','./games/2048/index.html','./games/2048/styles.css','./games/2048/app.js','./games/2048/cover.svg','./games/2048/LICENSE',
   './tests/career/index.html','./tests/career/styles.css','./tests/career/app.js','./tests/career/data.js',
   './tests/anti-iq/','./tests/anti-iq/index.html','./tests/anti-iq/styles.css','./tests/anti-iq/app.js','./tests/matrix-iq/','./tests/matrix-iq/index.html','./tests/matrix-iq/styles.css','./tests/matrix-iq/svg-safety.css','./tests/matrix-iq/app.js',
   './tests/face-mix/','./tests/face-mix/index.html','./tests/face-mix/styles.css','./tests/face-mix/layout-fix.css','./tests/face-mix/app.js',
@@ -16,10 +16,40 @@ const ASSETS=[
 ];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(ASSETS.map(asset=>cache.add(asset))))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
-self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()});
+self.addEventListener('message',event=>{
+  if(event.data?.type==='SKIP_WAITING')self.skipWaiting();
+  if(event.data?.type==='MOSDOKU_OFFLINE' && event.ports[0]){
+    event.waitUntil((async()=>{
+      try{
+        const cache=await caches.open(CACHE),root=self.registration.scope;
+        const assets=['games/cat-mosaic/','games/cat-mosaic/index.html','games/cat-mosaic/styles.css','games/cat-mosaic/app.js','site-ui.js','language-route.js','icon-porthub-192.png','privacy/','privacy/index.html','privacy/app.js','privacy/styles.css'];
+        for(const lang of ['ru','kk','en','fr'])assets.push(lang+'/games/cat-mosaic/',lang+'/games/cat-mosaic/index.html',lang+'/privacy/',lang+'/privacy/index.html');
+        for(const kind of ['beach','cats'])for(let i=1;i<=10;i++)assets.push('games/cat-mosaic/rewards/'+kind+'-'+String(i).padStart(2,'0')+'.jpg');
+        // Bounded concurrency keeps the download light on phones and old laptops.
+        for(let i=0;i<assets.length;i+=2)await Promise.all(assets.slice(i,i+2).map(async path=>{
+          const url=new URL(path,root).href;if(await cache.match(url))return;
+          const response=await fetch(url);if(!response.ok)throw Error('offline');await cache.put(url,response);
+        }));
+        event.ports[0].postMessage({ok:true});
+      }catch{event.ports[0].postMessage({ok:false});}
+    })());
+  }
+});
 self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+  if(/\/(?:ru\/|kk\/|en\/|fr\/)?games\/cat-mosaic(?:\/|$)/.test(new URL(request.url).pathname)){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE),cached=await cache.match(request,{ignoreSearch:true});
+      if(['localhost','127.0.0.1'].includes(self.location.hostname)){
+        try{const fresh=await fetch(request,{cache:'no-store'});if(fresh.ok)await cache.put(request,fresh.clone());return fresh;}
+        catch{if(cached)return cached;throw Error('offline');}
+      }
+      if(cached)return cached;
+      const response=await fetch(request);if(response.ok)await cache.put(request,response.clone());return response;
+    })());
+    return;
+  }
   if(request.mode==='navigate'){
     event.respondWith(fetch(request,{cache:'no-store'}).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(request,copy));return response}).catch(()=>caches.match(request,{ignoreSearch:true}).then(hit=>hit||caches.match('./index.html'))));
     return;

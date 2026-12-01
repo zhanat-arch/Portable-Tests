@@ -1,4 +1,46 @@
 [
+{
+  "id": "cat-mosaic",
+  "title": "Mosdoku",
+  "category": "puzzle",
+  "path": "/games/cat-mosaic/",
+  "playPath": "/games/cat-mosaic/",
+  "launchPath": "/games/cat-mosaic/",
+  "image": "/games/cat-mosaic/cover.svg",
+  "author": "PortHub",
+  "license": "MIT",
+  "source": "https://github.com/zhanat-arch/Portable-Tests",
+  "platforms": [
+    "mobile",
+    "desktop"
+  ],
+  "copy": {
+    "ru": {
+      "title": "Mosdoku: найди девять пазлов",
+      "description": "Логическая головоломка: находи пазлы и открывай картинки. Мозаика, свои фото и ZIP-наборы, три жизни или хардкор.",
+      "features": [],
+      "changes": "Логическая головоломка: находи пазлы и открывай картинки. Мозаика, свои фото и ZIP-наборы, три жизни или хардкор."
+    },
+    "kk": {
+      "title": "Mosdoku: тоғыз пазлды тап",
+      "description": "Логикалық басқатырғыш: пазлдарды тауып, суреттерді аш. Мозаика, өз фотоң және ZIP жинақтары, үш өмір не хардкор.",
+      "features": [],
+      "changes": "Логикалық басқатырғыш: пазлдарды тауып, суреттерді аш. Мозаика, өз фотоң және ZIP жинақтары, үш өмір не хардкор."
+    },
+    "en": {
+      "title": "Mosdoku: find nine pieces",
+      "description": "Find puzzle pieces and unlock pictures. Mosaics, your photos and ZIP packs, three lives or hardcore.",
+      "features": [],
+      "changes": "Find puzzle pieces and unlock pictures. Mosaics, your photos and ZIP packs, three lives or hardcore."
+    },
+    "fr": {
+      "title": "Mosdoku : trouve neuf pièces",
+      "description": "Trouve les pièces et dévoile les images. Mosaïques, photos et packs ZIP, trois vies ou mode hardcore.",
+      "features": [],
+      "changes": "Trouve les pièces et dévoile les images. Mosaïques, photos et packs ZIP, trois vies ou mode hardcore."
+    }
+  }
+},
   {
     "id": "tanks",
     "title": "Tank Battle 90",

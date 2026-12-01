@@ -182,8 +182,8 @@
     .sq { min-height: 0; }
   }
 </style>
-<script src="../i18n.js?v=11721"></script>
-<link rel="stylesheet" href="../game-tools.css?v=11721"></head>
+<script src="../i18n.js?v=11724"></script>
+<link rel="stylesheet" href="../game-tools.css?v=11724"></head>
 <body data-wg-home data-ph-arcade data-ph-game="checkers"><header class="wg-tools ph-arcade-toolbar"></header>
 
 <div class="panel" id="panel">
@@ -566,6 +566,7 @@
       endKey = 'checkers.overDraw'; sfx.draw();
     }
     endStats = { p: p, c: c, record: record };
+    PHArcadeRoom.record('checkers', 'classic', best);
     render(); renderHud(); renderStatus(); renderOver(); renderStartBest();
     overOverlay.classList.remove('hidden');
   }
@@ -784,5 +785,5 @@
   setTimeout(fit, 120);
 })();
 </script>
-<script src="../../../site-ui.js?v=11721" data-pt-analytics-only></script></body>
+<script src="../../../site-ui.js?v=11724" data-pt-analytics-only></script></body>
 </html>
