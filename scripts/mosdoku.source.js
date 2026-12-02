@@ -716,6 +716,7 @@ const MOSDOKU_ARCHIVES = (() => {
     if(!Array.isArray(done))done=[];
     if(!done.includes(level)){done.push(level);localStorage.setItem(doneKey,JSON.stringify(done));}
 
+    if(state.timed)window.PHGuest?.record({game:'mosdoku',level,mode:state.mode,errors:state.errors,score:Math.max(1,Math.round(state.elapsedMs))});
     queueCompletion({level,mode:state.mode,errors:state.errors,...(state.timed?{elapsedMs:Math.max(1,Math.round(state.elapsedMs))}:{})});
   }
   let reporting=false;

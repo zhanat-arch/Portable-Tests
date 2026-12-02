@@ -115,3 +115,12 @@ CREATE TABLE IF NOT EXISTS mosdoku_times (
  PRIMARY KEY(user_id,level,mode),FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS mosdoku_time_board ON mosdoku_times(level,mode,best_ms);
+CREATE TABLE IF NOT EXISTS guest_players (
+ id TEXT PRIMARY KEY, token_hash TEXT NOT NULL UNIQUE, name TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS guest_results (
+ player_id TEXT NOT NULL, game TEXT NOT NULL, mode TEXT NOT NULL, level INTEGER NOT NULL DEFAULT 0,
+ score INTEGER NOT NULL, errors INTEGER NOT NULL DEFAULT 0, updated_at INTEGER NOT NULL,
+ PRIMARY KEY(player_id,game,mode,level), FOREIGN KEY(player_id) REFERENCES guest_players(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS guest_results_updated ON guest_results(updated_at DESC);

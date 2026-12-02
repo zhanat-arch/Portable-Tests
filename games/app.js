@@ -36,8 +36,9 @@ function renderGames(){
   const t = UI[state.lang];
   const visible = state.games.filter((game)=>state.category==='all'||game.category===state.category);
   $('#games').innerHTML = visible.map((game)=>{
-    const copy = game.copy[state.lang] || game.copy.ru;
-    const features = copy.features.map((feature)=>`<li>${escapeHtml(feature)}</li>`).join('');
+    const copy = game.copy?.[state.lang] || game.copy?.ru || {};
+    const features = (Array.isArray(copy.features) ? copy.features : []).map((feature)=>`<li>${escapeHtml(feature)}</li>`).join('');
+    const upstreamVersion = typeof game.upstreamCommit === 'string' ? game.upstreamCommit.trim().slice(0,7) : '';
     const path = game.category==='retro' ? `${game.path}?lang=${state.lang}` : game.path;
     const keepPath = game.category==='retro' ? ' data-pt-keep-path' : '';
     const category = game.category==='retro' ? `🕹️ ${retroLabel[state.lang]}`
@@ -58,7 +59,7 @@ function renderGames(){
             <div><dt>${escapeHtml(t.author)}</dt><dd>${escapeHtml(game.author)}</dd></div>
             <div><dt>${escapeHtml(t.source)}</dt><dd><a href="${game.source}" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
             <div><dt>${escapeHtml(t.license)}</dt><dd><a href="${game.playPath}LICENSE" target="_blank">${escapeHtml(game.license)} ↗</a></dd></div>
-            <div><dt>${escapeHtml(t.version)}</dt><dd><code>${escapeHtml(game.upstreamCommit.slice(0,7))}</code></dd></div>
+            ${upstreamVersion ? `<div><dt>${escapeHtml(t.version)}</dt><dd><code>${escapeHtml(upstreamVersion)}</code></dd></div>` : ''}
           </dl>
           <p><strong>${escapeHtml(t.changes)}:</strong> ${escapeHtml(copy.changes)}</p>
         </details>
@@ -73,7 +74,7 @@ function renderCopy(){
   arcadeLink.href = `./arcade/?lang=${state.lang}`;
   arcadeLink.textContent = `🎮 ${arcadeLabel[state.lang]} →`;
   document.documentElement.lang = state.lang;
-  document.title = `${state.lang==='ru'?'Игры':state.lang==='kk'?'Ойындар':state.lang==='fr'?'Jeux':'Games'} — Portable Tests`;
+  document.title = `${state.lang==='ru'?'Игры':state.lang==='kk'?'Ойындар':state.lang==='fr'?'Jeux':'Games'} — PortHub`;
   $('#language').value = state.lang;
   $('#languageLabel').textContent = t.language;
   $('#eyebrow').textContent = t.eyebrow;

@@ -99,7 +99,8 @@
         : /^(classic|easy|medium|normal|hard|expert|(level|size|difficulty)-\d{1,3})$/.test(mode);
       if (!validMode) return;
       const key = pendingKey(game, mode);
-      if (!key || !Number.isSafeInteger(score) || score < 0) return;
+      if(!key){window.PHGuest?.record({game,mode,score,minWins:!!games[game].minWins});return;}
+      if (!Number.isSafeInteger(score) || score < 0) return;
       if (game !== 'snake') localStorage.setItem(modeKey(game), mode);
       const previous = saved(key);
       const best = previous == null ? score : games[game].minWins ? Math.min(score, previous) : Math.max(score, previous);
