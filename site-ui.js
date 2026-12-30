@@ -15,7 +15,7 @@ globalThis.PT_CONFIG = Object.freeze({
   url(path = '') { return new URL(path, PT_ROOT).href; },
   onlineUrl(path = '') { return new URL(path, PT_ONLINE_ROOT).href; }
 });
-const PT_VERSION = '1.17.32';
+const PT_VERSION = '1.17.33';
 const PT_ANALYTICS_ONLY = document.currentScript?.hasAttribute('data-pt-analytics-only');
 const PT_GA_ID = 'G-37RB6NC78X';
 const PT_SUPPORT = { boosty:'https://boosty.to/zhanat-arch', kofi:'https://ko-fi.com/zhanat_arch' };
@@ -211,9 +211,33 @@ function ptRemoveLegacySupport(){
   document.querySelectorAll('p.support').forEach(element=>element.hidden=true);
 }
 
+const PT_GAME_SHARE_COPY={
+  ru:{share:'Поделиться страницей',copied:'Ссылка на страницу скопирована',manual:'Скопируйте ссылку на страницу'},
+  kk:{share:'Бетпен бөлісу',copied:'Бет сілтемесі көшірілді',manual:'Бет сілтемесін көшіріңіз'},
+  en:{share:'Share this page',copied:'Page link copied',manual:'Copy the page link'},
+  fr:{share:'Partager cette page',copied:'Lien de la page copié',manual:'Copiez le lien de la page'}
+};
+
+function ptGameShareUrl(){
+  // Use the public page path, never its query/fragment or an invitation URL.
+  let current=new URL(location.href);
+  try{if(window.parent!==window&&window.parent.location.origin===location.origin)current=new URL(window.parent.location.href)}catch{}
+  const rootPath=new URL(PT_ROOT).pathname;
+  if(!current.pathname.startsWith(rootPath))return null;
+  let relative=current.pathname.slice(rootPath.length).replace(/^\/+/,''),localized=/^(ru|kk|en|fr)\//.test(relative);
+  if(!/^(?:(?:ru|kk|en|fr)\/)?games\/.+/.test(relative))return null;
+  relative=relative.replace(/\/(?:index|play)\.html$/i,'/');
+  if(/^(?:(?:ru|kk|en|fr)\/)?games\/$/.test(relative))return null;
+  if(!relative.endsWith('/')&&!/\.[a-z0-9]+$/i.test(relative))relative+='/';
+  const url=new URL('/'+relative,'https://porthub.fyi');
+  // Existing unprefixed games (e.g. arcade/snake) use ?lang= rather than invented routes.
+  if(!localized)url.searchParams.set('lang',ptLanguage());
+  return url.href;
+}
+
 function ptFooterMarkup(){
   const copy=ptCopy(),theme=ptTheme(),support=PT_SUPPORT_COPY[ptLanguage()];
-  return `<a class="pt-footer-brand" href="${PT_CONFIG.url(`${ptLanguage()}/`)}" aria-label="PortHub — ${PT_BRAND_TAGLINE[ptLanguage()]}"><span class="pt-footer-wordmark">Port<b>Hub</b></span><span class="pt-footer-tagline">${PT_BRAND_TAGLINE[ptLanguage()]}<br><span class="pt-footer-version">v${PT_VERSION}</span></span></a><div class="pt-support-callout"><h2>${support.title}</h2><p>${support.text}</p><div class="pt-support-actions"><a class="pt-footer-button" href="${PT_SUPPORT.boosty}" target="_blank" rel="noopener">☕ ${support.boosty}</a><a class="pt-footer-button" href="${PT_SUPPORT.kofi}" target="_blank" rel="noopener">☕ ${support.kofi}</a><button class="pt-footer-button pt-support-share" type="button" data-pt-share>↗ ${copy.share}</button></div></div><div class="pt-footer-actions"><button class="pt-footer-button primary" type="button" data-pt-install>📲 ${copy.install}</button><button class="pt-footer-button" type="button" data-pt-update aria-label="${copy.update}">↻ v${PT_VERSION}</button></div><small class="pt-footer-privacy">🔒 ${copy.privacy.replaceAll('Portable Tests','PortHub')}<br>📊 ${PT_METRICS_COPY[ptLanguage()]}</small><a class="pt-footer-legal" href="${PT_CONFIG.url(`${ptLanguage()}/privacy/`)}">🛡️ ${PT_LEGAL_COPY[ptLanguage()]}</a><div class="pt-footer-bottom"><div class="pt-footer-theme"><span>Аа · ${copy.theme}</span><button class="pt-theme-choice ${theme==='normal'?'active':''}" type="button" data-pt-theme-choice="normal" aria-pressed="${theme==='normal'}">${copy.normal}</button><button class="pt-theme-choice ${theme==='readable'?'active':''}" type="button" data-pt-theme-choice="readable" aria-pressed="${theme==='readable'}">${copy.readable}</button></div></div>`;
+  return `<a class="pt-footer-brand" href="${PT_CONFIG.url(`${ptLanguage()}/`)}" aria-label="PortHub — ${PT_BRAND_TAGLINE[ptLanguage()]}"><span class="pt-footer-wordmark">Port<b>Hub</b></span><span class="pt-footer-tagline">${PT_BRAND_TAGLINE[ptLanguage()]}<br><span class="pt-footer-version">v${PT_VERSION}</span></span></a><div class="pt-support-callout"><h2>${support.title}</h2><p>${support.text}</p><div class="pt-support-actions"><a class="pt-footer-button" href="${PT_SUPPORT.boosty}" target="_blank" rel="noopener">☕ ${support.boosty}</a><a class="pt-footer-button" href="${PT_SUPPORT.kofi}" target="_blank" rel="noopener">☕ ${support.kofi}</a><button class="pt-footer-button pt-support-share" type="button" data-pt-share>↗ ${copy.share}</button>${ptGameShareUrl()?`<button class="pt-footer-button" type="button" data-pt-share-page>↗ ${PT_GAME_SHARE_COPY[ptLanguage()].share}</button>`:''}</div></div><div class="pt-footer-actions"><button class="pt-footer-button primary" type="button" data-pt-install>📲 ${copy.install}</button><button class="pt-footer-button" type="button" data-pt-update aria-label="${copy.update}">↻ v${PT_VERSION}</button></div><small class="pt-footer-privacy">🔒 ${copy.privacy.replaceAll('Portable Tests','PortHub')}<br>📊 ${PT_METRICS_COPY[ptLanguage()]}</small><a class="pt-footer-legal" href="${PT_CONFIG.url(`${ptLanguage()}/privacy/`)}">🛡️ ${PT_LEGAL_COPY[ptLanguage()]}</a><div class="pt-footer-bottom"><div class="pt-footer-theme"><span>Аа · ${copy.theme}</span><button class="pt-theme-choice ${theme==='normal'?'active':''}" type="button" data-pt-theme-choice="normal" aria-pressed="${theme==='normal'}">${copy.normal}</button><button class="pt-theme-choice ${theme==='readable'?'active':''}" type="button" data-pt-theme-choice="readable" aria-pressed="${theme==='readable'}">${copy.readable}</button></div></div>`;
 }
 
 function ptToast(message){
@@ -224,11 +248,28 @@ function ptToast(message){
 
 async function ptShareApp(){
   const copy=ptCopy();
-  const data={title:'PortHub',text:copy.text,url:PT_CONFIG.url(`${ptLanguage()}/`)};
-  try{
-    if(navigator.share)await navigator.share(data);
-    else{await navigator.clipboard.writeText(PT_HOME);ptToast(copy.copied)}
-  }catch(error){if(error?.name!=='AbortError')ptToast(copy.copied)}
+  return ptShareData({title:'PortHub',text:copy.text,url:PT_CONFIG.url(`${ptLanguage()}/`)},copy.copied,copy.share);
+}
+
+async function ptSharePage(){
+  const url=ptGameShareUrl();if(!url)return;
+  const copy=PT_GAME_SHARE_COPY[ptLanguage()];
+  return ptShareData({title:copy.share+' · PortHub',url},copy.copied,copy.manual);
+}
+
+async function ptShareData(data,copiedLabel,manualLabel){
+  const copy=ptCopy();
+  if(navigator.share){try{await navigator.share(data);return}catch(error){if(error?.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(data.url);ptToast(copiedLabel);return}catch{}
+  const input=document.createElement('textarea');input.value=data.url;input.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(input);input.select();
+  let copied=false;try{copied=document.execCommand('copy')}catch{}input.remove();
+  if(copied){ptToast(copiedLabel);return}
+  let dialog=document.querySelector('.pt-share-link-dialog');
+  if(!dialog){dialog=document.createElement('dialog');dialog.className='pt-install-dialog pt-share-link-dialog';document.body.append(dialog)}
+  dialog.replaceChildren();const card=document.createElement('div');card.className='pt-install-card';
+  const title=document.createElement('h2');title.textContent=manualLabel;
+  const field=document.createElement('input');field.readOnly=true;field.value=data.url;field.setAttribute('aria-label',title.textContent);field.style.cssText='width:100%;padding:12px';field.onclick=()=>field.select();
+  const close=document.createElement('button');close.textContent=copy.close;close.onclick=()=>dialog.close();card.append(title,field,close);dialog.append(card);dialog.showModal();field.focus();field.select();
 }
 
 function ptIsInstalled(){
@@ -256,7 +297,7 @@ async function ptInstallApp(){
 async function ptUpdateApp(){
   const copy=ptCopy();
   try{
-    const registration=await navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11732`,{scope:PT_ROOT,updateViaCache:'none'});
+    const registration=await navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11733`,{scope:PT_ROOT,updateViaCache:'none'});
     await registration?.update();
     const installing=registration?.installing;
     if(installing&&!['installed','redundant'].includes(installing.state))await new Promise(resolve=>{
@@ -272,7 +313,7 @@ function ptEnsurePwa(){
   if(!document.querySelector('link[rel="manifest"]')){const link=document.createElement('link');link.rel='manifest';link.href=`${PT_ROOT}manifest.webmanifest`;document.head.appendChild(link)}
   if(!document.querySelector('link[rel="apple-touch-icon"]')){const link=document.createElement('link');link.rel='apple-touch-icon';link.href=`${PT_ROOT}icon-porthub-192.png`;document.head.appendChild(link)}
   if(!document.querySelector('meta[name="apple-mobile-web-app-capable"]')){const meta=document.createElement('meta');meta.name='apple-mobile-web-app-capable';meta.content='yes';document.head.appendChild(meta)}
-  navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11732`,{scope:PT_ROOT,updateViaCache:'none'}).catch(()=>{});
+  navigator.serviceWorker?.register(`${PT_ROOT}service-worker.js?v=11733`,{scope:PT_ROOT,updateViaCache:'none'}).catch(()=>{});
 }
 
 function ptRenderFooter(){
@@ -287,10 +328,25 @@ function ptRenderFooter(){
   footer.querySelector('.pt-footer-actions').prepend(blogLink);
   const accountLink=document.createElement('a');accountLink.className='pt-footer-button';accountLink.href=PT_CONFIG.url(`${ptLanguage()}/account/`);accountLink.textContent={ru:'👤 Аккаунт и друзья',kk:'👤 Аккаунт және достар',en:'👤 Account and friends',fr:'👤 Compte et amis'}[ptLanguage()];accountLink.addEventListener('click',()=>{try{sessionStorage.setItem('ph.account.return',location.pathname+location.search+location.hash)}catch{}});footer.querySelector('.pt-footer-actions').prepend(accountLink);
   footer.querySelector('[data-pt-share]').addEventListener('click',ptShareApp);
+  footer.querySelector('[data-pt-share-page]')?.addEventListener('click',ptSharePage);
   footer.querySelector('[data-pt-install]').addEventListener('click',ptInstallApp);
   footer.querySelector('[data-pt-update]').addEventListener('click',ptUpdateApp);
   footer.querySelectorAll('[data-pt-theme-choice]').forEach(button=>button.addEventListener('click',()=>ptApplyTheme(button.dataset.ptThemeChoice)));
   ptApplyTheme(ptTheme());
+  ptMountGameShareActions();
+}
+
+function ptMountGameShareActions(){
+  // Fullscreen game shells may hide the body footer and expose a menu instead.
+  const menu=document.querySelector('.menu-list'),footer=document.querySelector('.pt-global-footer');
+  if(!menu||!footer||!ptGameShareUrl()||getComputedStyle(footer).display!=='none')return;
+  let group=menu.querySelector('[data-pt-game-share-actions]');
+  if(!group){
+    group=document.createElement('div');group.dataset.ptGameShareActions='';group.style.cssText='display:grid;gap:8px';
+    for(const [attribute,action] of [['data-pt-share',ptShareApp],['data-pt-share-page',ptSharePage]]){const button=document.createElement('button');button.type='button';button.className='pt-footer-button';button.setAttribute(attribute,'');button.onclick=action;group.append(button)}
+    menu.append(group);
+  }
+  for(const [selector,label] of [['[data-pt-share]',ptCopy().share],['[data-pt-share-page]',PT_GAME_SHARE_COPY[ptLanguage()].share]]){const button=group.querySelector(selector);if(button.textContent!=='↗ '+label)button.textContent='↗ '+label}
 }
 
 function ptFollowLanguageSelect(event){
@@ -318,7 +374,7 @@ function ptStart(){
   ptLocalizeLinks();
   document.addEventListener('change',ptFollowLanguageSelect);
   let scheduled=false;
-  const refresh=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;ptApplyBranding();ptRemoveLegacySupport();ptLocalizeLinks()})};
+  const refresh=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;ptApplyBranding();ptRemoveLegacySupport();ptLocalizeLinks();ptMountGameShareActions()})};
   new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true});
   const scrollTopButton=ptMountScrollTop();
   new MutationObserver(()=>{ptRenderFooter();scrollTopButton?.localize()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
