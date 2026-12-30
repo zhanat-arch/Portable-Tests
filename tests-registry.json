@@ -1,5 +1,114 @@
 [
 {
+  "id": "galaxy-4",
+  "title": {
+    "ru": "Пожиратель галактик",
+    "kk": "Галактикаларды жұтушы",
+    "en": "Galaxy Devourer",
+    "fr": "Dévoreur de galaxies"
+  },
+  "description": {
+    "ru": "Поглощай объекты и расти от атомов до галактик. 26 этапов, семь миров и новый круг Вселенной.",
+    "kk": "Нысандарды жұтып, атомнан галактикаға дейін өс. 26 кезең, жеті әлем және ғаламның жаңа айналымы.",
+    "en": "Eat objects and grow from atoms to galaxies. 26 stages, seven worlds and a new loop of the Universe.",
+    "fr": "Absorbez les objets et grandissez des atomes aux galaxies. 26 étapes, sept mondes et un nouveau cycle."
+  },
+  "category": "games",
+  "icon": "🌌",
+  "image": "./games/galaxy-4/cover.svg",
+  "path": "./games/galaxy-4/",
+  "time": {
+    "ru": "Играть",
+    "kk": "Ойнау",
+    "en": "Play",
+    "fr": "Jouer"
+  },
+  "tags": {
+    "ru": [
+      "galaxy",
+      "space",
+      "arcade"
+    ],
+    "kk": [
+      "galaxy",
+      "space",
+      "arcade"
+    ],
+    "en": [
+      "galaxy",
+      "space",
+      "arcade"
+    ],
+    "fr": [
+      "galaxy",
+      "space",
+      "arcade"
+    ]
+  },
+  "metrics": {
+    "isNew": true
+  }
+},
+{
+  "id": "reef-td",
+  "title": {
+    "ru": "Риф TD",
+    "kk": "Риф TD",
+    "en": "Reef TD",
+    "fr": "Récif TD"
+  },
+  "description": {
+    "ru": "Оборона базы: башни, патрули, высоты и восемь миссий. Есть адаптивные забеги и резервная графика Canvas.",
+    "kk": "Базаны қорға: мұнаралар, патрульдер, биіктік және сегіз миссия. Бейімделетін ойын мен қосалқы Canvas графикасы бар.",
+    "en": "Defend a base with towers, patrols, high ground and eight missions. Adaptive runs and Canvas fallback are included.",
+    "fr": "Défendez une base avec tours, patrouilles, relief et huit missions. Parties adaptatives et secours Canvas inclus."
+  },
+  "category": "games",
+  "icon": "🏰",
+  "image": "./games/reef-td/cover.svg",
+  "path": "./games/reef-td/",
+  "time": {
+    "ru": "Играть",
+    "kk": "Ойнау",
+    "en": "Play",
+    "fr": "Jouer"
+  },
+  "tags": {
+    "ru": [
+      "reef",
+      "tower defense",
+      "canvas"
+    ],
+    "kk": [
+      "reef",
+      "tower defense",
+      "canvas"
+    ],
+    "en": [
+      "reef",
+      "tower defense",
+      "canvas"
+    ],
+    "fr": [
+      "reef",
+      "tower defense",
+      "canvas"
+    ]
+  },
+  "metrics": {
+    "isNew": true
+  },
+  "badge": {
+    "tone": "new",
+    "label": {
+      "ru": "🏰 Новая игра",
+      "kk": "🏰 Жаңа ойын",
+      "en": "🏰 New game",
+      "fr": "🏰 Nouveau jeu"
+    }
+  }
+},
+{
   "id": "mosdoku",
   "title": {
     "ru": "Mosdoku: найди девять пазлов",

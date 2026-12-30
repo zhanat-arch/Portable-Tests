@@ -1,0 +1,3 @@
+Reef TD — original project supplied by the owner in Reef-TD-PortHub.zip, SHA256 e74c9575df6019fd05726e6e408c580a3e976aeec8b3d87496b190a26695dc84.
+Original project by zhanat-arch with Codex. Three.js r160: MIT, see THREE-LICENSE and embedded notice. Poly Haven aerial_grass_rock, dirt_floor and rocky_trail textures: CC0. Natural Earth 1:50m country boundaries: public domain. Radio Browser and external radio streams are optional remote services, not bundled music.
+PortHub modifications: isolated wrapper, shared footer, four languages, scoped robust saves, adaptive height, Canvas zero-size guard, upstream adaptive menu fix, backend endpoint adapter. Core original game mechanics retained.

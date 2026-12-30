@@ -16,8 +16,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate blog sources and navigation
-        run: node --test scripts/test-blog.mjs
+      - name: Validate blog and imported-game adapters
+        run: node --test --test-concurrency=1 scripts/test-blog.mjs scripts/test-reef-port.mjs scripts/test-reef-rooms.mjs scripts/test-galaxy-port.mjs
       - name: Generate indexes, HTML, sitemaps and public artifact
         run: node scripts/stage-pages.mjs
       - uses: actions/upload-pages-artifact@v3

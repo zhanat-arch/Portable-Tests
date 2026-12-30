@@ -9,6 +9,7 @@ const UI = {
 const state = { lang:'ru', category:'all', games:[] };
 const $ = (selector) => document.querySelector(selector);
 const arcadeLabel = {ru:'47 браузерных игр',kk:'47 браузерлік ойын',en:'47 browser games',fr:'47 jeux sur navigateur'};
+const arcadeCategory={ru:'Аркады',kk:'Аркадалар',en:'Arcade',fr:'Arcade'};
 const retroLabel = {ru:'Ретро',kk:'Ретро',en:'Retro',fr:'Rétro'};
 
 function initialLanguage(){
@@ -27,6 +28,7 @@ function renderFilters(){
   $('#filters').innerHTML = [
     ['all', t.all],
     ['puzzle', `🔢 ${t.puzzle}`],
+    ['arcade', `🌌 ${arcadeCategory[state.lang]}`],
     ['tower-defense', `🏰 ${t.towerDefense}`],
     ['retro', `🕹️ ${retroLabel[state.lang]}`]
   ].map(([id,label])=>`<button type="button" class="filter ${state.category===id?'active':''}" data-category="${id}" aria-pressed="${state.category===id}">${label}</button>`).join('');
@@ -41,7 +43,7 @@ function renderGames(){
     const upstreamVersion = typeof game.upstreamCommit === 'string' ? game.upstreamCommit.trim().slice(0,7) : '';
     const path = game.category==='retro' ? `${game.path}?lang=${state.lang}` : game.path;
     const keepPath = game.category==='retro' ? ' data-pt-keep-path' : '';
-    const category = game.category==='retro' ? `🕹️ ${retroLabel[state.lang]}`
+    const category = game.category==='arcade'?`🌌 ${arcadeCategory[state.lang]}`:game.category==='retro' ? `🕹️ ${retroLabel[state.lang]}`
       : game.category==='puzzle' ? `🔢 ${t.puzzle}` : `🏰 ${t.towerDefense}`;
     const title = copy.title || game.title;
     return `<article class="game-card">
@@ -57,8 +59,8 @@ function renderGames(){
           <summary>${escapeHtml(t.details)}</summary>
           <dl>
             <div><dt>${escapeHtml(t.author)}</dt><dd>${escapeHtml(game.author)}</dd></div>
-            <div><dt>${escapeHtml(t.source)}</dt><dd><a href="${game.source}" target="_blank" rel="noopener">GitHub ↗</a></dd></div>
-            <div><dt>${escapeHtml(t.license)}</dt><dd><a href="${game.playPath}LICENSE" target="_blank">${escapeHtml(game.license)} ↗</a></dd></div>
+            <div><dt>${escapeHtml(t.source)}</dt><dd><a href="${game.source}" target="_blank" rel="noopener">${game.source?.startsWith('https://github.com/')?'GitHub':escapeHtml(t.source)} ↗</a></dd></div>
+            <div><dt>${escapeHtml(t.license)}</dt><dd><a href="${game.licensePath||game.playPath+'LICENSE'}" target="_blank">${escapeHtml(game.license)} ↗</a></dd></div>
             ${upstreamVersion ? `<div><dt>${escapeHtml(t.version)}</dt><dd><code>${escapeHtml(upstreamVersion)}</code></dd></div>` : ''}
           </dl>
           <p><strong>${escapeHtml(t.changes)}:</strong> ${escapeHtml(copy.changes)}</p>
@@ -81,7 +83,7 @@ function renderCopy(){
   $('#title').textContent = t.title;
   $('#lead').textContent = t.lead;
   $('#catalogKicker').textContent = t.catalog;
-  $('#catalogTitle').textContent = state.category==='puzzle' ? t.puzzle : state.category==='tower-defense' ? t.towerDefense : t.all;
+  $('#catalogTitle').textContent = state.category==='arcade'?arcadeCategory[state.lang]:state.category==='puzzle' ? t.puzzle : state.category==='tower-defense' ? t.towerDefense : t.all;
   $('#principlesLabel').textContent = t.principlesLabel;
   $('#principlesTitle').textContent = t.principlesTitle;
   $('#principlesText').textContent = t.principlesText;

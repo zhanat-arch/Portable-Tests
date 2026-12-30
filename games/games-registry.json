@@ -1,5 +1,131 @@
 [
 {
+  "id": "galaxy-4",
+  "title": "Galaxy Devourer",
+  "category": "arcade",
+  "path": "/games/galaxy-4/",
+  "playPath": "/games/galaxy-4/",
+  "launchPath": "/games/galaxy-4/",
+  "image": "/games/galaxy-4/cover.svg",
+  "author": "PortHub / Codex",
+  "source": "/games/galaxy-4/play.html",
+  "license": "PortHub · Three.js MIT",
+  "licensePath": "/games/galaxy-4/NOTICE.txt",
+  "platforms": [
+    "mobile",
+    "desktop"
+  ],
+  "copy": {
+    "ru": {
+      "title": "Пожиратель галактик",
+      "description": "Поглощай объекты и расти от атомов до галактик. 26 этапов, семь миров и новый круг Вселенной.",
+      "features": [
+        "Сенсорное управление и стрелки клавиатуры",
+        "Плавный рост и переходы между мирами",
+        "Прогресс сохраняется на устройстве"
+      ],
+      "notice": "Требуется WebGL. Без регистрации.",
+      "changes": "Общая оболочка PortHub, четыре языка, изолированные сохранения и адаптивный экран."
+    },
+    "kk": {
+      "title": "Галактикаларды жұтушы",
+      "description": "Нысандарды жұтып, атомнан галактикаға дейін өс. 26 кезең, жеті әлем және ғаламның жаңа айналымы.",
+      "features": [
+        "Сенсор және пернетақта жебелері",
+        "Біртіндеп өсу және әлемдерге ауысу",
+        "Нәтиже құрылғыда сақталады"
+      ],
+      "notice": "WebGL қажет. Тіркелусіз.",
+      "changes": "Ортақ PortHub қабығы, төрт тіл, бөлек сақтау және бейімделетін экран."
+    },
+    "en": {
+      "title": "Galaxy Devourer",
+      "description": "Eat objects and grow from atoms to galaxies. 26 stages, seven worlds and a new loop of the Universe.",
+      "features": [
+        "Touch and arrow-key controls",
+        "Smooth growth and world transitions",
+        "Progress saved on your device"
+      ],
+      "notice": "Requires WebGL. No sign-up.",
+      "changes": "PortHub shell, four languages, scoped saves and responsive screen."
+    },
+    "fr": {
+      "title": "Dévoreur de galaxies",
+      "description": "Absorbez les objets et grandissez des atomes aux galaxies. 26 étapes, sept mondes et un nouveau cycle.",
+      "features": [
+        "Commandes tactiles et flèches du clavier",
+        "Croissance et transitions progressives",
+        "Progression sur votre appareil"
+      ],
+      "notice": "WebGL requis. Sans inscription.",
+      "changes": "Interface PortHub, quatre langues, sauvegardes isolées et écran adaptatif."
+    }
+  }
+},
+{
+  "id": "reef-td",
+  "title": "Reef TD",
+  "category": "tower-defense",
+  "path": "/games/reef-td/",
+  "playPath": "/games/reef-td/",
+  "launchPath": "/games/reef-td/",
+  "image": "/games/reef-td/cover.svg",
+  "author": "Reef TD / PortHub",
+  "source": "https://reef-td.amiableeel8.chatgpt.site/",
+  "license": "PortHub · MIT/CC0 assets",
+  "licensePath": "/games/reef-td/NOTICE.txt",
+  "platforms": [
+    "mobile",
+    "desktop"
+  ],
+  "copy": {
+    "ru": {
+      "title": "Риф TD",
+      "description": "Оборона базы: башни, патрули, высоты и восемь миссий. Есть адаптивные забеги и резервная графика Canvas.",
+      "features": [
+        "Одиночная кампания и адаптивный режим",
+        "Поворот, масштаб и сенсорное управление",
+        "Автоматический Canvas при недоступном WebGL"
+      ],
+      "notice": "Четыре языка. Одиночная игра, кооператив и дуэль по приглашению.",
+      "changes": "PortHub добавил отдельную оболочку, общий подвал, изоляцию сохранений и безопасную обработку старого прогресса."
+    },
+    "kk": {
+      "title": "Риф TD",
+      "description": "Базаны қорға: мұнаралар, патрульдер, биіктік және сегіз миссия. Бейімделетін ойын мен қосалқы Canvas графикасы бар.",
+      "features": [
+        "Жеке науқан және бейімделетін режим",
+        "Бұру, масштаб және сенсорлық басқару",
+        "WebGL болмаса, Canvas автоматты қосылады"
+      ],
+      "notice": "Төрт тіл. Жеке ойын, шақыру арқылы бірлескен ойын және дуэль.",
+      "changes": "PortHub бөлек қабық, ортақ төменгі мәзір, оқшауланған сақтау және ескі прогресті қауіпсіз оқу мүмкіндігін қосты."
+    },
+    "en": {
+      "title": "Reef TD",
+      "description": "Defend a base with towers, patrols, high ground and eight missions. Adaptive runs and Canvas fallback are included.",
+      "features": [
+        "Solo campaign and adaptive runs",
+        "Rotate, zoom and touch controls",
+        "Automatic Canvas when WebGL is unavailable"
+      ],
+      "notice": "Four languages. Solo play, co-op and invitation duels.",
+      "changes": "PortHub adds an isolated wrapper, shared footer, scoped saves and defensive loading of old progress."
+    },
+    "fr": {
+      "title": "Récif TD",
+      "description": "Défendez une base avec tours, patrouilles, relief et huit missions. Parties adaptatives et secours Canvas inclus.",
+      "features": [
+        "Campagne solo et parties adaptatives",
+        "Rotation, zoom et commandes tactiles",
+        "Canvas automatique si WebGL est indisponible"
+      ],
+      "notice": "Quatre langues. Solo, coopération et duels sur invitation.",
+      "changes": "PortHub ajoute une page isolée, un pied de page commun, des sauvegardes séparées et une lecture robuste de la progression."
+    }
+  }
+},
+{
   "id": "cat-mosaic",
   "title": "Mosdoku",
   "category": "puzzle",
